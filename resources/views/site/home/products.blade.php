@@ -2,6 +2,7 @@
 <section class="section products" id="urunler">
     <div class="container">
         @include('site.section-heading')
+        @include('site.home.section-cover')
         <div class="products-slider" data-products>
             <button class="carousel-arrow carousel-previous" type="button" aria-label="Önceki ürünü göster" data-product-direction="-1" hidden><x-site-icon name="chevron-left" /></button>
             <div class="product-track" data-product-track>

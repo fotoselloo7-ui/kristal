@@ -6,11 +6,13 @@ use App\Http\Controllers\SiteController;
 use App\Filament\Pages\BrandSettings;
 use App\Models\Content;
 use App\Models\Inquiry;
+use App\Models\MediaAsset;
 use App\Models\SiteRedirect;
 use App\Models\SiteSetting;
 use App\Models\User;
 use App\Support\Site;
 use App\Support\BrandAppearance;
+use App\Support\SiteSeo;
 use Illuminate\Contracts\Console\Kernel as ConsoleKernel;
 use Illuminate\Contracts\Http\Kernel as HttpKernel;
 use Illuminate\Http\Request;
@@ -18,6 +20,7 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 
 foreach ([
     'APP_ENV' => 'testing',
@@ -118,3 +121,56 @@ check(! str_contains($styles, 'display:none') && ! str_contains($styles, '9999')
 check($liveBrand->appearance->customImage('header_logo') !== null && $liveBrand->appearance->customImage('footer_logo') === null, 'Brand assets stay in their assigned upload field');
 $demoAfterBrandChange = SiteController::homeView(new Site(preview: true))->render();
 check($demoAfterBrandChange === $demo, 'Private brand settings never appear in the exported preview');
+
+$perform = function (string $path) use ($http) {
+    $request = Request::create($path);
+    $response = $http->handle($request);
+    $http->terminate($request, $response);
+
+    return $response;
+};
+$asset = MediaAsset::create(['title' => 'Kapak', 'file_path' => 'cms/library/cover.webp', 'alt_text' => 'Kütüphane alternatif metni']);
+MediaAsset::create(['title' => 'Belge', 'file_path' => 'cms/library/belge.pdf']);
+check(MediaAsset::imageOptions() === [$asset->id => 'Kapak'], 'Library image picker filters out PDFs');
+Storage::disk('public')->put($asset->file_path, 'old file');
+$draft->update(['meta' => ['library_cover' => $asset->id, 'gallery' => [['media_id' => $asset->id]]]]);
+check($asset->isInUse() && ! $editor->can('delete', $asset), 'Draft and gallery references protect library media');
+try {
+    $asset->delete();
+    check(false, 'Deleting an in-use file must fail');
+} catch (ValidationException) {
+    check($asset->fresh() !== null && Storage::disk('public')->exists($asset->file_path), 'In-use delete does not remove the asset or its file');
+}
+$newFile = 'cms/library/replacement.webp';
+Storage::disk('public')->put($newFile, 'replacement');
+$oldFile = $asset->file_path;
+$asset->update(['file_path' => $newFile]);
+$site = new Site();
+check(str_ends_with($site->cover($draft), $newFile) && $site->coverAlt($draft) === $asset->alt_text
+    && ! Storage::disk('public')->exists($oldFile), 'Replacing a media file preserves the library reference and ALT');
+$draft->update(['meta' => []]);
+$asset->delete();
+check(! Storage::disk('public')->exists($newFile), 'Unreferenced library media and file can be deleted');
+
+SiteSetting::create(['key' => 'seo_pages', 'value' => ['/iletisim' => [
+    'seo_title' => 'İletişim SEO testi', 'seo_description' => 'Özel açıklama',
+    'canonical' => '/teklif', 'noindex' => true,
+]]]);
+$contact = $perform('/iletisim')->getContent();
+check(str_contains($contact, 'İletişim SEO testi') && str_contains($contact, 'Özel açıklama')
+    && str_contains($contact, 'rel="canonical" href="http://localhost/teklif"')
+    && str_contains($contact, 'noindex,nofollow'), 'Fixed-page metadata, canonical and noindex render independently');
+check(! SiteSeo::validCanonical('//example.test') && ! SiteSeo::validCanonical('/teklif#icerik'), 'Canonical validation rejects external and fragment URLs');
+check(! str_contains($perform('/sitemap.xml')->getContent(), '/iletisim'), 'Noindex page excluded from sitemap');
+$published->update(['slug' => 'yeni-sogutma']);
+check($perform('/hizmetler/endustriyel-sogutma')->headers->get('Location') === 'http://localhost/hizmetler/yeni-sogutma'
+    && $perform('/eski-sayfa')->headers->get('Location') === 'http://localhost/hizmetler/yeni-sogutma', 'Slug edits create a 301 and update previous destinations');
+$category = Content::where('type', 'service-category')->where('slug', 'soguk-depolama')->firstOrFail();
+$category->update(['slug' => 'soguk-depo']);
+check(($published->fresh()->meta['category'] ?? null) === 'soguk-depo'
+    && $perform('/hizmetler/kategori/soguk-depolama')->getStatusCode() === 301, 'Category slug edit preserves membership and creates 301');
+$ld = $perform('/hizmetler/yeni-sogutma')->getContent();
+preg_match('~<script type="application/ld\+json">(.*?)</script>~s', $ld, $match);
+check(isset($match[1]) && json_decode($match[1], true)['@type'] === 'Service', 'Service JSON-LD is valid');
+check(str_contains($perform('/robots.txt')->getContent(), 'Sitemap: http://localhost/sitemap.xml'), 'robots.txt advertises the sitemap');
+check($perform('/kurulum')->getStatusCode() === 404, 'Web installer disabled by default');

@@ -27,6 +27,8 @@ return [
     ],
     'inquiry_recipient' => env('KRISTAL_INQUIRY_RECIPIENT'),
     'require_totp' => (bool) env('KRISTAL_REQUIRE_TOTP', false),
+    'install_enabled' => (bool) env('KRISTAL_INSTALL_ENABLED', false),
+    'install_token_hash' => env('KRISTAL_INSTALL_TOKEN_HASH'),
     'dump_binary' => env('KRISTAL_MYSQLDUMP_BINARY', 'mysqldump'),
     'analytics_id' => env('KRISTAL_ANALYTICS_ID'),
     'ads_id' => env('KRISTAL_ADS_ID'),

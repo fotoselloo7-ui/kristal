@@ -1,11 +1,14 @@
-@extends('layouts.site')
-@section('content')
+@extends('layouts.subpage')
+@section('page')
 <div class="page-content">
     <div class="container">
+        <header class="page-heading">
         <nav class="breadcrumbs" aria-label="Sayfa konumu"><a href="{{ $site->link('/') }}">Anasayfa</a></nav>
         <h1>{{ $title }}</h1>
         <p class="prose">{{ $description }}</p>
-        <div class="form-contact">
+        </header>
+        <div class="contact-grid">
+        <div class="form-contact page-panel">
             <h2>İletişim Bilgileri</h2>
             @foreach(['phone', 'mobile'] as $field)
                 @if($number = $site->setting($field))
@@ -20,6 +23,7 @@
                 <p><x-site-icon name="message-circle" /> <a href="https://wa.me/{{ ltrim($site->telephone($whatsapp), '+') }}">WhatsApp</a></p>
             @endif
         </div>
+        <div class="page-panel contact-panel">
         @if($site->preview)
             <p class="notice">Bu ön izlemede form gönderimi kapalıdır. Telefon bağlantılarını kullanarak iletişime geçebilirsiniz.</p>
         @else
@@ -42,6 +46,8 @@
                 <button class="button button-primary" type="submit">{{ $quote ? 'Teklif Talebini Gönder' : 'Mesajı Gönder' }} <x-site-icon name="arrow-right" /></button>
             </form>
         @endif
+        </div>
+        </div>
     </div>
 </div>
 @endsection

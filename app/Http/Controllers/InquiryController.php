@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Inquiry;
+use App\Support\SmtpSettings;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
 use Throwable;
 
 class InquiryController
@@ -29,14 +29,15 @@ class InquiryController
         $kind = $request->route('kind');
         $inquiry = Inquiry::create(collect($data)->except('privacy', 'website')->all() + ['kind' => $kind]);
 
-        if ($recipient = config('kristal.inquiry_recipient')) {
-            try {
-                Mail::raw("Yönetim panelinde yeni bir kayıt var.\n".url('/admin/inquiries')."\nKayıt numarası: ".$inquiry->id, function ($message) use ($recipient, $kind): void {
+        try {
+            $settings = SmtpSettings::current();
+            if ($recipient = $settings['recipient'] ?? config('kristal.inquiry_recipient')) {
+                SmtpSettings::mailer($settings)->raw("Yönetim panelinde yeni bir kayıt var.\n".url('/admin/inquiries')."\nKayıt numarası: ".$inquiry->id, function ($message) use ($recipient, $kind): void {
                     $message->to($recipient)->subject($kind === 'quote' ? 'Yeni teklif talebi' : 'Yeni iletişim mesajı');
                 });
-            } catch (Throwable $error) {
-                report($error);
             }
+        } catch (Throwable $error) {
+            report(new \RuntimeException('Talep bildirimi gönderilemedi ('.$error::class.').'));
         }
 
         return redirect()->to($kind === 'quote' ? '/teklif' : '/iletisim')->with('inquiry_received', true);

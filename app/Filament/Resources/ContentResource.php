@@ -2,7 +2,7 @@
 
 namespace App\Filament\Resources;
 
-use App\Filament\Resources\ContentResource\Pages\ManageContents;
+use App\Filament\Resources\Support\SeoFields;
 use App\Models\Content;
 use App\Models\MediaAsset;
 use App\Support\Site;
@@ -24,20 +24,44 @@ use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\File;
 use Illuminate\Validation\Rule;
 
-class ContentResource extends Resource
+abstract class ContentResource extends Resource
 {
     protected static ?string $model = Content::class;
     protected static ?string $modelLabel = 'İçerik';
-    protected static ?string $pluralModelLabel = 'İçerikler';
+    protected const CONTENT_TYPE = '';
+
+    public static function contentType(): string
+    {
+        return static::CONTENT_TYPE;
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return static::$navigationLabel ?? 'İçerikler';
+    }
+
+    public static function getEloquentQuery(): Builder
+    {
+        $query = parent::getEloquentQuery()->where('type', static::contentType());
+
+        return static::usesFixedStructure() ? $query->where('locale', 'tr') : $query;
+    }
+
+    public static function usesFixedStructure(): bool
+    {
+        return in_array(static::contentType(), ['section', 'slide', 'benefit', 'menu'], true);
+    }
 
     public static function form(Schema $schema): Schema
     {
-        $hasPublicPage = fn (Get $get): bool => array_key_exists($get('type') ?? '', config('kristal.collections'));
-        $hasVisual = fn (Get $get): bool => ! in_array($get('type'), ['benefit', 'menu'], true);
-        $hasButton = fn (Get $get): bool => in_array($get('type'), ['section', 'slide', 'menu'], true);
+        $type = static::contentType();
+        $hasPublicPage = array_key_exists($type, config('kristal.collections'));
+        $hasVisual = ! in_array($type, ['benefit', 'menu'], true);
+        $hasButton = in_array($type, ['section', 'slide', 'menu'], true);
         $linkRule = fn (): Closure => function (string $attribute, mixed $value, Closure $fail): void {
             if (! Site::internalPath($value)) {
                 $fail('Site içi bir yol girin. Örnek /hizmetler');
@@ -46,64 +70,65 @@ class ContentResource extends Resource
 
         return $schema->components([
             Section::make('İçerik')->columns(2)->schema([
-                Select::make('type')->label('Tür')->options(config('kristal.types'))->required()->live()
-                    ->rules(['in:'.implode(',', array_keys(config('kristal.types')))])
-                    ->disabledOn('edit'),
                 Select::make('locale')->label('Dil')->options(config('kristal.locales'))->required()->default('tr')
-                    ->rules(['in:tr,en'])->live()->disabledOn('edit'),
+                    ->rules(['in:tr,en'])->live()->disabledOn('edit')->visible(! static::usesFixedStructure()),
                 Select::make('status')->label('Durum')
                     ->options(fn (Get $get, ?Content $record) => ($record?->locale ?? $get('locale')) === 'en'
                         ? ['draft' => 'Taslak / gizli'] : ['draft' => 'Taslak / gizli', 'published' => 'Yayında'])
                     ->required()->default('draft')->rules(['in:draft,published']),
                 TextInput::make('title')->label('Başlık')->required()->maxLength(125),
                 TextInput::make('slug')->label('URL kısa adı')->required()->maxLength(125)
-                    ->regex('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D')
+                    ->regex('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D')->disabled(fn (string $operation): bool => $type === 'section' && $operation === 'edit')
                     ->rules([
                         fn (Get $get, ?Content $record) => Rule::unique('contents', 'slug')
-                            ->where('type', $record?->type ?? $get('type'))->where('locale', $record?->locale ?? $get('locale'))->ignore($record),
-                        fn (Get $get) => fn (string $attribute, mixed $value, Closure $fail) =>
-                            $get('type') === 'section' && ! in_array($value, config('kristal.sections'), true)
+                            ->where('type', $type)->where('locale', $record?->locale ?? $get('locale') ?? 'tr')->ignore($record),
+                        fn () => fn (string $attribute, mixed $value, Closure $fail) =>
+                            $type === 'section' && ! in_array($value, config('kristal.sections'), true)
                                 ? $fail('İzin verilen bölüm adları: '.implode(', ', config('kristal.sections'))) : null,
                     ]),
                 TextInput::make('sort_order')->label('Sıra')->integer()->minValue(0)->maxValue(10000)->default(0)->required(),
                 DateTimePicker::make('published_at')->label('Yayın zamanı')->seconds(false)->timezone('Europe/Istanbul'),
                 TextInput::make('meta.subtitle')->label('İkinci satır')->maxLength(125)
-                    ->visible(fn (Get $get) => in_array($get('type'), ['benefit', 'service', 'product', 'application', 'reference'], true)),
-                Toggle::make('meta.featured')->label('Ana sayfada göster')->visible(fn (Get $get) => in_array($get('type'), ['service', 'product', 'application', 'reference'], true)),
+                    ->visible(in_array($type, ['benefit', 'service', 'product', 'application', 'reference'], true)),
+                Toggle::make('meta.featured')->label('Ana sayfada göster')->visible(in_array($type, ['service', 'product', 'application', 'reference'], true)),
                 Textarea::make('excerpt')->label('Kısa açıklama')->maxLength(500)->columnSpanFull(),
                 Textarea::make('body')->label('İçerik metni')->maxLength(35000)->rows(5)->columnSpanFull()->visible($hasPublicPage),
                 Select::make('meta.category')->label('Kategori')
-                    ->options(fn (Get $get): array => Content::where('type', $get('type').'-category')->where('locale', 'tr')->pluck('title', 'slug')->all())
-                    ->visible(fn (Get $get) => in_array($get('type'), ['service', 'product'], true)),
+                    ->options(fn (): array => Content::where('type', $type.'-category')->where('locale', 'tr')->pluck('title', 'slug')->all())
+                    ->visible(in_array($type, ['service', 'product'], true)),
             ]),
-            Section::make('Ana sayfa ve bağlantılar')->columns(2)->visible(fn (Get $get) => in_array($get('type'), ['section', 'slide', 'menu', 'benefit'], true))->schema([
-                TextInput::make('meta.kicker')->label('Üst başlık')->maxLength(90)->visible(fn (Get $get) => in_array($get('type'), ['section', 'slide'], true)),
-                TextInput::make('meta.accent')->label('Turkuaz başlık satırı')->maxLength(85)->visible(fn (Get $get) => $get('type') === 'slide'),
-                TextInput::make('meta.button')->label('Buton metni')->maxLength(30)->visible(fn (Get $get) => in_array($get('type'), ['section', 'slide'], true)),
-                TextInput::make('meta.link')->label('Hedef sayfa')->maxLength(170)->rules([$linkRule])->required(fn (Get $get) => $get('type') === 'menu')->visible($hasButton),
-                TextInput::make('meta.secondary_button')->label('İkinci buton metni')->maxLength(30)->visible(fn (Get $get) => $get('type') === 'slide'),
-                TextInput::make('meta.secondary_link')->label('İkinci buton hedefi')->maxLength(170)->rules([$linkRule])->visible(fn (Get $get) => $get('type') === 'slide'),
-                Select::make('meta.placement')->label('Avantajın konumu')->options(['benefits' => 'Avantaj şeridi', 'about' => 'Kurumsal alan'])->rules(['in:benefits,about'])->required()->visible(fn (Get $get) => $get('type') === 'benefit'),
+            Section::make('Ana sayfa ve bağlantılar')->columns(2)->visible(static::usesFixedStructure())->schema([
+                TextInput::make('meta.kicker')->label('Üst başlık')->maxLength(90)->visible(in_array($type, ['section', 'slide'], true)),
+                Toggle::make('meta.shared_title')->label('Bu başlığı slaytlarda kullan')
+                    ->visible(fn (Get $get): bool => $type === 'section' && $get('slug') === 'hero'),
+                Toggle::make('meta.show_section_button')->label('Hizmet bölümünün butonunu göster')
+                    ->visible(fn (Get $get): bool => $type === 'section' && $get('slug') === 'services'),
+                TextInput::make('meta.accent')->label('Turkuaz başlık satırı')->maxLength(85)->visible($type === 'slide'),
+                TextInput::make('meta.button')->label('Buton metni')->maxLength(30)->visible(in_array($type, ['section', 'slide'], true)),
+                TextInput::make('meta.link')->label('Hedef sayfa')->maxLength(170)->rules([$linkRule])->required($type === 'menu')->visible($hasButton),
+                TextInput::make('meta.secondary_button')->label('İkinci buton metni')->maxLength(30)->visible($type === 'slide'),
+                TextInput::make('meta.secondary_link')->label('İkinci buton hedefi')->maxLength(170)->rules([$linkRule])->visible($type === 'slide'),
+                Select::make('meta.placement')->label('Avantajın konumu')->options(['benefits' => 'Avantaj şeridi', 'about' => 'Kurumsal alan'])->rules(['in:benefits,about'])->required()->visible($type === 'benefit'),
             ]),
-            Section::make('Görseller')->columns(2)->schema([
+            Section::make('Görseller')->columns(2)->visible($hasVisual || $type === 'benefit')->schema([
                 Select::make('cover_path')->label('Hazır görsel')
                     ->options(fn (): array => collect(File::glob(public_path('site/images/*.webp')))
                         ->mapWithKeys(fn ($file) => ['site/images/'.basename($file) => basename($file, '.webp')])->all())
                     ->visible($hasVisual),
                 static::image('meta.cover_upload', 'Kapak yükle')->visible($hasVisual),
-                Select::make('meta.library_cover')->label('Medya kitaplığından kapak')->searchable()
-                    ->options(fn (): array => MediaAsset::where(fn ($query) => $query->where('file_path', 'like', '%.webp')
-                        ->orWhere('file_path', 'like', '%.jpg')->orWhere('file_path', 'like', '%.jpeg')
-                        ->orWhere('file_path', 'like', '%.png'))->orderBy('title')->pluck('title', 'id')->all())
+                Select::make('meta.library_cover')->label('Medya kütüphanesinden kapak')->searchable()
+                    ->options(fn (): array => MediaAsset::imageOptions())
                     ->visible($hasVisual),
                 TextInput::make('meta.alt')->label('Görsel alternatif metni')->maxLength(180)->visible($hasVisual),
                 Toggle::make('meta.illustrative')->label('Temsili görsel')->visible($hasVisual),
                 Select::make('meta.icon')->label('İkon')->options(array_combine(config('kristal.icons'), config('kristal.icons')))
                     ->rules(['in:'.implode(',', config('kristal.icons'))])
-                    ->visible(fn (Get $get) => in_array($get('type'), ['benefit', 'service', 'application', 'reference'], true)),
+                    ->visible(in_array($type, ['benefit', 'service', 'application', 'reference'], true)),
                 Repeater::make('meta.gallery')->label('Galeri')->defaultItems(0)->maxItems(12)->columnSpanFull()->visible($hasPublicPage)->schema([
-                    static::image('file', 'Görsel')->required(),
-                    TextInput::make('alt')->label('Alternatif metin')->required()->maxLength(180),
+                    Select::make('media_id')->label('Kütüphaneden görsel')->searchable()
+                        ->options(fn (): array => MediaAsset::imageOptions())->live(),
+                    static::image('file', 'Görsel yükle')->required(fn (Get $get): bool => blank($get('media_id'))),
+                    TextInput::make('alt')->label('Alternatif metin')->required(fn (Get $get): bool => blank($get('media_id')))->maxLength(180),
                 ]),
             ]),
             Section::make('Sayfa ayrıntıları')->columns(2)->visible($hasPublicPage)->schema([
@@ -111,7 +136,7 @@ class ContentResource extends Resource
                     TextInput::make('heading')->label('Başlık')->required()->maxLength(125),
                     Textarea::make('text')->label('Metin')->required()->maxLength(6000),
                 ]),
-                Repeater::make('meta.specs')->label('Teknik tablo')->defaultItems(0)->maxItems(30)->columnSpanFull()->visible(fn (Get $get) => $get('type') === 'product')->schema([
+                Repeater::make('meta.specs')->label('Teknik tablo')->defaultItems(0)->maxItems(30)->columnSpanFull()->visible($type === 'product')->schema([
                     TextInput::make('name')->label('Özellik')->required()->maxLength(125),
                     TextInput::make('value')->label('Değer')->required()->maxLength(255),
                 ]),
@@ -126,11 +151,8 @@ class ContentResource extends Resource
                     Textarea::make('answer')->label('Yanıt')->required()->maxLength(2000),
                 ]),
             ]),
-            Section::make('SEO')->columns(2)->visible($hasPublicPage)->schema([
-                TextInput::make('meta.seo_title')->label('SEO başlığı')->maxLength(70),
-                Textarea::make('meta.seo_description')->label('Meta açıklaması')->maxLength(170),
-                static::image('meta.og_image', 'Paylaşım görseli (1200 × 630 önerilir)'),
-            ]),
+            Section::make('SEO')->columns(2)->visible($hasPublicPage || str_ends_with($type, '-category'))
+                ->schema(SeoFields::make('meta')),
         ]);
     }
 
@@ -145,19 +167,17 @@ class ContentResource extends Resource
     {
         return $table->columns([
             TextColumn::make('title')->label('Başlık')->searchable()->sortable(),
-            TextColumn::make('type')->label('Tür')->formatStateUsing(fn ($state) => config('kristal.types')[$state] ?? $state),
-            TextColumn::make('locale')->label('Dil')->formatStateUsing(fn ($state) => config('kristal.locales')[$state] ?? $state),
+            TextColumn::make('locale')->label('Dil')->formatStateUsing(fn ($state) => config('kristal.locales')[$state] ?? $state)->visible(! static::usesFixedStructure()),
             TextColumn::make('status')->label('Durum')->badge()->formatStateUsing(fn ($state) => $state === 'published' ? 'Yayında' : 'Taslak'),
             TextColumn::make('sort_order')->label('Sıra')->sortable(),
-        ])->defaultSort('sort_order')
+        ])->defaultSort('sort_order')->reorderable('sort_order', static::usesFixedStructure())
             ->filters([
-                SelectFilter::make('type')->label('Tür')->options(config('kristal.types')),
-                SelectFilter::make('locale')->label('Dil')->options(config('kristal.locales')),
+                SelectFilter::make('locale')->label('Dil')->options(config('kristal.locales'))->visible(! static::usesFixedStructure()),
                 SelectFilter::make('status')->label('Durum')->options(['draft' => 'Taslak', 'published' => 'Yayında']),
             ])->recordActions([
                 Action::make('preview')->label('Ön izle')->url(fn (Content $record) => route('content.preview', $record))
-                    ->openUrlInNewTab()->visible(fn (Content $record) => array_key_exists($record->type, config('kristal.collections'))),
-                EditAction::make()->mutateDataUsing(fn (array $data, Content $record) => static::keepHiddenMeta($data, $record)),
+                    ->openUrlInNewTab()->visible(fn (Content $record) => array_key_exists($record->type, config('kristal.collections')) || str_ends_with($record->type, '-category') || in_array($record->type, ['section', 'slide', 'benefit'], true)),
+                EditAction::make()->databaseTransaction()->mutateDataUsing(fn (array $data, Content $record) => static::keepHiddenMeta($data, $record)),
                 DeleteAction::make(),
             ]);
     }
@@ -169,8 +189,4 @@ class ContentResource extends Resource
         return $data;
     }
 
-    public static function getPages(): array
-    {
-        return ['index' => ManageContents::route('/')];
-    }
 }

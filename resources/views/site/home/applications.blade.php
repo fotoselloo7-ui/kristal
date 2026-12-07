@@ -2,6 +2,7 @@
 <section class="section applications" id="uygulamalar">
     <div class="container">
         @include('site.section-heading')
+        @include('site.home.section-cover')
         @if($cards->contains(fn ($card) => $card->meta['illustrative'] ?? false))
             <p class="visual-note">Temsili uygulama görselleri</p>
         @endif

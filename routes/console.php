@@ -3,8 +3,11 @@ use App\Models\User;
 use App\Http\Controllers\SiteController;
 use App\Support\Site;
 use App\Support\DatabaseBackup;
+use App\Support\MediaBackup;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rules\Password;
 Artisan::command('kristal:admin', function () {
@@ -23,30 +26,31 @@ Artisan::command('kristal:preview', function () {
         return 1;
     }
 
-    $write = function (string $path, \Illuminate\Contracts\View\View $view) use ($docs): void {
-        $directory = rtrim($docs.$path, '/');
-        File::ensureDirectoryExists($directory);
+    $write = function (string $file, \Illuminate\Contracts\View\View $view): void {
+        File::ensureDirectoryExists(dirname($file));
         $html = str_replace("\r\n", "\n", $view->render());
-        File::replace($directory.'/index.html', rtrim(preg_replace('/[ \t]+$/m', '', $html))."\n");
+        File::replace($file, rtrim(preg_replace('/[ \t]+$/m', '', $html))."\n");
     };
+    $index = fn (string $path): string => $docs.rtrim($path, '/').'/index.html';
     $demo = new Site(preview: true);
-    $write('/', SiteController::homeView($demo));
+    $write($index('/'), SiteController::homeView($demo));
     foreach (config('kristal.collections') as $type => [$slug]) {
         $path = '/'.$slug;
-        $write($path, SiteController::collectionView(new Site(preview: true, path: $path), $type));
+        $write($index($path), SiteController::collectionView(new Site(preview: true, path: $path), $type));
         foreach ($demo->records($type) as $record) {
             $detail = $demo->recordPath($record);
-            $write($detail, SiteController::detailView(new Site(preview: true, path: $detail), $record));
+            $write($index($detail), SiteController::detailView(new Site(preview: true, path: $detail), $record));
         }
         foreach ($demo->records($type.'-category') as $category) {
             $detail = $demo->recordPath($category);
-            $write($detail, SiteController::collectionView(new Site(preview: true, path: $detail), $type, $category->slug));
+            $write($index($detail), SiteController::collectionView(new Site(preview: true, path: $detail), $type, $category->slug));
         }
     }
     foreach (['/iletisim', '/teklif'] as $path) {
-        $write($path, SiteController::contactView(new Site(preview: true, path: $path)));
+        $write($index($path), SiteController::contactView(new Site(preview: true, path: $path)));
     }
-    $write('/site-haritasi', SiteController::directoryView(new Site(preview: true, path: '/site-haritasi')));
+    $write($index('/site-haritasi'), SiteController::directoryView(new Site(preview: true, path: '/site-haritasi')));
+    $write($docs.'/404.html', view('errors.404', ['site' => new Site(preview: true, path: '/404')]));
     $this->info('Statik ön izleme güncellendi.');
     return 0;
 })->purpose('Kamuya açık örnek içeriği GitHub Pages için dışa aktar');
@@ -54,3 +58,13 @@ Artisan::command('kristal:preview', function () {
 Artisan::command('kristal:backup', function (DatabaseBackup $backup) {
     $this->info($backup->create());
 })->purpose('MySQL veya MariaDB için özel bir SQL yedeği oluştur');
+
+Artisan::command('kristal:backup-media', function (MediaBackup $backup) {
+    $this->info($backup->create());
+})->purpose('Yüklenen medya dosyaları için özel bir ZIP yedeği oluştur');
+
+Artisan::command('kristal:install-token', function () {
+    $token = Str::random(48);
+    $this->line('Tek kullanımlık kurulum kodu: '.$token);
+    $this->line("KRISTAL_INSTALL_TOKEN_HASH='".Hash::make($token)."'");
+})->purpose('İlk kurulum için rastgele bir erişim kodu ve özetini üret');

@@ -3,6 +3,9 @@
     @forelse($files as $file)
         <p><x-filament::link :href="route('backups.download', ['file' => $file])">{{ $file }}</x-filament::link></p>
     @empty
-        <p>Henüz SQL yedeği oluşturulmadı.</p>
+        <p>Henüz yedek oluşturulmadı.</p>
     @endforelse
+    <x-filament::section heading="NetVera Lisans Durumu">
+        <p>{{ $licenseStatus }}</p>
+    </x-filament::section>
 </x-filament-panels::page>

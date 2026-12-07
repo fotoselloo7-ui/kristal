@@ -1,0 +1,32 @@
+.page-content{padding:clamp(24px,4.7vw,68px) 0;min-height:0}
+.page-heading{padding-block-end:clamp(14px,2vw,26px);margin-block-end:clamp(14px,2vw,26px);border-bottom:1px solid #36566b}
+.page-heading h1{margin:0;font-size:clamp(30px,4vw,55px);line-height:1.13}
+.page-heading .prose{margin-block-start:10px}
+.page-heading .breadcrumbs{font-size:clamp(11px,1.5vw,14px);margin-block-end:10px}
+.page-panel{min-width:0;padding:clamp(15px,2.1vw,30px);border:1px solid #426176;border-radius:7px;background:linear-gradient(145deg,#183448,#112634);color:var(--ink)}
+.empty-collection{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;max-width:760px}
+.page-content .page-grid{gap:clamp(10px,1.25vw,18px)}
+.page-grid .card-link{min-height:0;aspect-ratio:16/10}
+.page-grid .card-link:not(:has(img)){min-height:92px;aspect-ratio:auto}
+.page-content .visual-note{text-align:start;margin:12px 0 0;font-size:12px}
+.page-content .category-list a[aria-current=page]{border-color:#8cecf8;background:#174459}
+.page-cover{margin:16px 0 22px}
+.page-cover img,.media-gallery img{aspect-ratio:16/9;object-fit:cover}
+.page-content .prose{font-size:clamp(14px,1.5vw,17px)}
+.page-content :is(.prose,th,td,.notice){overflow-wrap:anywhere}
+.page-content .contact-grid{display:grid;grid-template-columns:minmax(195px,1fr) minmax(0,2.2fr);align-items:start;gap:clamp(12px,2vw,28px)}
+.contact-grid h2:first-child{margin-top:0}
+.contact-grid .form-contact p+p{margin-top:8px}
+.contact-grid .form-contact p{display:flex;align-items:baseline;gap:8px;overflow-wrap:anywhere}
+.contact-grid .form-contact .icon{color:var(--cyan)}
+.contact-panel .notice:first-child{margin-top:0}
+.contact-panel .notice:only-child{margin:0}
+.contact-panel .inquiry-form{gap:12px;margin-top:12px}
+.contact-panel .button{justify-self:end}
+.page-content .simple-list.page-panel{padding-inline:clamp(26px,4vw,48px);max-width:620px}
+@media(max-width:630px){
+    .page-content .contact-grid{grid-template-columns:1fr}
+    .empty-collection .button{margin-inline-start:auto}
+    .page-grid .card-link{min-height:120px}
+    .page-cover{margin:13px 0 16px}
+}

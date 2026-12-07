@@ -16,18 +16,23 @@ final class Site
     public readonly BrandAppearance $appearance;
     private ?Collection $library = null;
 
-    public function __construct(public readonly bool $preview = false, public readonly string $path = '/')
+    public function __construct(public readonly bool $preview = false, public readonly string $path = '/', array $overlays = [], bool $offline = false)
     {
-        $this->appearance = $preview ? new BrandAppearance() : BrandAppearance::current();
-        $this->settings = $preview
+        $this->appearance = ($preview || $offline) ? new BrandAppearance() : BrandAppearance::current();
+        $this->settings = ($preview || $offline)
             ? KristalContent::settings()
             : (SiteSetting::where('key', 'identity')->value('value') ?? []);
 
-        $this->content = $preview
+        $records = ($preview || $offline)
             ? collect(KristalContent::records())->map(fn (array $attributes) => new Content($attributes))->sortBy('sort_order')
             : Content::query()->where('locale', 'tr')->where('status', 'published')
                 ->where(fn ($query) => $query->whereNull('published_at')->orWhere('published_at', '<=', now()))
                 ->orderBy('sort_order')->orderBy('id')->get();
+
+        foreach ($overlays as $record) {
+            $records = $records->reject(fn (Content $published) => $published->id === $record->id)->push($record);
+        }
+        $this->content = $overlays === [] ? $records : $records->sortBy(['sort_order', 'id']);
     }
 
     public function records(string $type): Collection
@@ -87,16 +92,42 @@ final class Site
 
     public function cover(Content $record): ?string
     {
-        $libraryId = $record->meta['library_cover'] ?? null;
-        if (! $this->preview && $libraryId !== null) {
-            $this->library ??= MediaAsset::whereKey($this->content->pluck('meta.library_cover')->filter()->all())->get()->keyBy('id');
-            $asset = $this->library->get($libraryId) ?? MediaAsset::find($libraryId);
-            if ($asset !== null) {
-                return $this->media($asset->file_path);
-            }
+        return $this->libraryImage($record->meta['library_cover'] ?? null) ?? $this->media($record->cover());
+    }
+
+    public function coverAlt(Content $record): string
+    {
+        return $this->libraryAlt($record->meta['library_cover'] ?? null) ?? $record->meta['alt'] ?? $record->label();
+    }
+
+    public function libraryImage(int | string | null $id): ?string
+    {
+        $asset = $this->libraryAsset($id);
+
+        return $asset?->isImage() ? $this->media($asset->file_path) : null;
+    }
+
+    public function libraryAlt(int | string | null $id): ?string
+    {
+        return $this->libraryAsset($id)?->alt_text;
+    }
+
+    private function libraryAsset(int | string | null $id): ?MediaAsset
+    {
+        if ($this->preview || ! ctype_digit((string) $id)) {
+            return null;
         }
 
-        return $this->media($record->cover());
+        $this->library ??= MediaAsset::whereKey($this->content->flatMap(fn (Content $record) => [
+            $record->meta['library_cover'] ?? null,
+            $record->meta['og_media_id'] ?? null,
+            ...array_column($record->meta['gallery'] ?? [], 'media_id'),
+        ])->filter()->unique()->all())->get()->keyBy('id');
+        if (! $this->library->has($id)) {
+            $this->library->put($id, MediaAsset::find($id));
+        }
+
+        return $this->library->get($id);
     }
 
     public function publicPaths(): Collection
@@ -110,13 +141,19 @@ final class Site
 
     public function recordPath(Content $record): string
     {
+        return self::pathFor($record);
+    }
+
+    public static function pathFor(Content $record, ?string $slug = null): string
+    {
+        $slug ??= $record->slug;
         if (in_array($record->type, ['service-category', 'product-category'], true)) {
             $type = str($record->type)->before('-category')->toString();
 
-            return '/'.config("kristal.collections.{$type}.0").'/kategori/'.$record->slug;
+            return '/'.config("kristal.collections.{$type}.0").'/kategori/'.$slug;
         }
 
-        return '/'.config("kristal.collections.{$record->type}.0").'/'.$record->slug;
+        return '/'.config("kristal.collections.{$record->type}.0").'/'.$slug;
     }
 
     public function featured(string $type): Collection
@@ -145,6 +182,10 @@ final class Site
 
     private function prefix(): string
     {
+        if ($this->path === '/404') {
+            return '/kristal/';
+        }
+
         $directory = trim($this->path, '/');
 
         return $directory === '' ? '' : str_repeat('../', substr_count($directory, '/') + 1);

@@ -4,6 +4,9 @@
 @php
     $sections = $site->records('section')->whereIn('slug', config('kristal.sections'));
     $slides = $site->records('slide');
+    if (filled($previewSlide ?? null)) {
+        $slides = $slides->sortBy(fn ($slide) => $slide->slug === $previewSlide ? 0 : 1)->values();
+    }
 @endphp
 @if(! $sections->contains('slug', 'hero') || $slides->isEmpty())
     <h1 class="visually-hidden">{{ $site->setting('title', 'Kristal Group') }}</h1>

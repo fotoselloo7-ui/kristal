@@ -1,7 +1,7 @@
 <section class="about" id="kurumsal">
     @if($image = $site->cover($section))
         <figure class="about-photo">
-            <img src="{{ $image }}" width="900" height="450" alt="{{ $section->meta['alt'] ?? '' }}" loading="lazy" decoding="async">
+            <img src="{{ $image }}" width="900" height="450" alt="{{ $site->coverAlt($section) }}" loading="lazy" decoding="async">
             @if($section->meta['illustrative'] ?? false)<figcaption>Temsili tesis görseli</figcaption>@endif
         </figure>
     @endif

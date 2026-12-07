@@ -18,7 +18,7 @@ class UserResource extends Resource
 {
     protected static ?string $model = User::class;
     protected static ?string $modelLabel = 'Kullanıcı';
-    protected static ?string $pluralModelLabel = 'Kullanıcılar';
+    protected static ?string $pluralModelLabel = 'Kullanıcılar ve Yetkiler';
 
     public static function form(Schema $schema): Schema
     {

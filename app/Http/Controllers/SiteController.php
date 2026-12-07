@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Content;
 use App\Support\BrandAppearance;
 use App\Support\Site;
+use App\Support\SiteSeo;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -50,11 +51,18 @@ class SiteController
             abort_if($selected === null, 404);
             $items = $items->filter(fn (Content $item) => ($item->meta['category'] ?? null) === $category);
         }
+        $title = $selected?->title ?? $title;
+        $schema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'CollectionPage',
+            'name' => $title,
+            'url' => $site->link($site->path),
+        ];
 
         return view('site.collection', [
             'site' => $site, 'items' => $items, 'categories' => $categories,
             'selected' => $selected, 'collectionName' => $title, 'collectionPath' => '/'.$slug,
-            'title' => $selected?->title ?? $title, 'type' => $type,
+            'title' => $title, 'type' => $type, 'seoRecord' => $selected, 'schema' => $schema,
         ]);
     }
 
@@ -67,12 +75,29 @@ class SiteController
         return self::detailView($site, $record);
     }
 
-    public function preview(Request $request, Content $content): View
+    public function preview(Request $request, Content $content): Response
     {
         abort_unless($request->user()?->can('update', $content), 403);
-        abort_unless(array_key_exists($content->type, config('kristal.collections')), 404);
+        if (in_array($content->type, ['section', 'slide', 'benefit'], true)) {
+            $overlays = [$content];
+            if ($content->type !== 'section') {
+                $container = $content->type === 'slide' ? 'hero' : ($content->meta['placement'] ?? 'benefits');
+                if ($definition = Content::where('type', 'section')->where('locale', 'tr')->where('slug', $container)->first()) {
+                    $overlays[] = $definition;
+                }
+            }
+            $view = self::homeView(new Site(overlays: $overlays))->with([
+                'noindex' => true, 'previewSlide' => $content->type === 'slide' ? $content->slug : null,
+            ]);
+        } elseif (in_array($content->type, ['service-category', 'product-category'], true)) {
+            $view = self::collectionView(new Site(path: Site::pathFor($content), overlays: [$content]), explode('-', $content->type)[0], $content->slug)
+                ->with('noindex', true);
+        } else {
+            abort_unless(array_key_exists($content->type, config('kristal.collections')), 404);
+            $view = self::detailView(new Site(path: Site::pathFor($content)), $content, true);
+        }
 
-        return self::detailView(new Site(path: '/'.$request->path()), $content, true);
+        return response($view)->header('Cache-Control', 'private, no-store');
     }
 
     public static function detailView(Site $site, Content $record, bool $noindex = false): View
@@ -96,8 +121,8 @@ class SiteController
 
         return view('site.detail', [
             'site' => $site, 'record' => $record, 'related' => $related, 'noindex' => $noindex, 'schema' => $schema,
-            'title' => $meta['seo_title'] ?? $record->label(), 'description' => $schema['description'],
-            'ogImage' => $site->media($meta['og_image'] ?? null) ?? $cover,
+            'title' => $record->label(), 'description' => $schema['description'],
+            'seoRecord' => $record, 'ogImage' => $cover,
             'ogType' => $record->type === 'post' ? 'article' : 'website',
             'collectionName' => $collectionName, 'collectionPath' => '/'.$collectionSlug,
         ]);
@@ -110,11 +135,18 @@ class SiteController
 
     public static function contactView(Site $site): View
     {
+        $quote = $site->path === '/teklif';
+        $title = $quote ? 'Teklif Al' : 'İletişim';
+        $schema = [
+            '@context' => 'https://schema.org',
+            '@type' => $quote ? 'WebPage' : 'ContactPage',
+            'name' => $title,
+            'url' => $site->link($site->path),
+        ];
+
         return view('site.contact', [
-            'site' => $site,
-            'title' => $site->path === '/teklif' ? 'Teklif Al' : 'İletişim',
-            'quote' => $site->path === '/teklif',
-            'description' => $site->path === '/teklif' ? 'Soğutma projeniz için teklif isteyin.' : 'Kristal Group ile iletişime geçin.',
+            'site' => $site, 'title' => $title, 'quote' => $quote, 'schema' => $schema,
+            'description' => $quote ? 'Soğutma projeniz için teklif isteyin.' : 'Kristal Group ile iletişime geçin.',
         ]);
     }
 
@@ -131,15 +163,15 @@ class SiteController
     public function sitemap(): Response
     {
         $site = new Site();
-        $paths = collect(['/', '/iletisim', '/teklif', '/site-haritasi']);
+        $pages = collect(['/' => null, '/iletisim' => null, '/teklif' => null, '/site-haritasi' => null]);
         foreach (config('kristal.collections') as $type => [$slug]) {
             if ($site->records($type)->isNotEmpty()) {
-                $paths->push('/'.$slug);
+                $pages->put('/'.$slug, null);
             }
         }
         foreach ($site->content as $record) {
-            if (array_key_exists($record->type, config('kristal.collections')) || str_ends_with($record->type, '-category')) {
-                $paths->push($site->recordPath($record));
+            if (in_array($record->type, SiteSeo::types(), true)) {
+                $pages->put($site->recordPath($record), $record);
             }
         }
 
@@ -147,7 +179,12 @@ class SiteController
         $xml->openMemory();
         $xml->startDocument('1.0', 'UTF-8');
         $xml->startElementNs(null, 'urlset', 'http://www.sitemaps.org/schemas/sitemap/0.9');
-        foreach ($paths->unique() as $path) {
+        $staticSeo = SiteSeo::staticValues();
+        foreach ($pages as $path => $record) {
+            $metadata = $record?->meta ?? $staticSeo[$path] ?? [];
+            if (! empty($metadata['noindex']) || (SiteSeo::validCanonical($metadata['canonical'] ?? null) && $metadata['canonical'] !== $path)) {
+                continue;
+            }
             $xml->startElement('url');
             $xml->writeElement('loc', $site->link($path));
             $xml->endElement();
@@ -159,6 +196,6 @@ class SiteController
 
     public function robots(): Response
     {
-        return response("User-agent: *\nDisallow: /admin/\nDisallow: /onizleme/\nSitemap: ".url('/sitemap.xml')."\n", 200, ['Content-Type' => 'text/plain']);
+        return response("User-agent: *\nDisallow: /admin/\nDisallow: /onizleme/\nDisallow: /kurulum\nSitemap: ".url('/sitemap.xml')."\n", 200, ['Content-Type' => 'text/plain']);
     }
 }

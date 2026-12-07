@@ -1,7 +1,8 @@
-@extends('layouts.site')
-@section('content')
+@extends('layouts.subpage')
+@section('page')
 <article class="page-content">
     <div class="container">
+        <header class="page-heading">
         <nav class="breadcrumbs" aria-label="Sayfa konumu">
             <a href="{{ $site->link('/') }}">Anasayfa</a><span aria-hidden="true">/</span>
             <a href="{{ $site->link($collectionPath) }}">{{ $collectionName }}</a>
@@ -9,9 +10,10 @@
         @if($noindex)<p class="notice">Yönetim ön izlemesi</p>@endif
         <h1>{{ $record->label() }}</h1>
         @if($record->excerpt)<p class="prose">{{ $record->excerpt }}</p>@endif
+        </header>
         @if($cover = $site->cover($record))
             <figure class="page-cover">
-                <img src="{{ $cover }}" width="1280" height="720" alt="{{ $record->meta['alt'] ?? $record->label() }}" fetchpriority="high">
+                <img src="{{ $cover }}" width="1280" height="720" alt="{{ $site->coverAlt($record) }}" fetchpriority="high">
                 @if($record->meta['illustrative'] ?? false)<figcaption>Temsili görsel</figcaption>@endif
             </figure>
         @endif
@@ -30,8 +32,8 @@
             <h2>Galeri</h2>
             <div class="media-gallery">
                 @foreach($record->meta['gallery'] as $image)
-                    @if($url = $site->media($image['file'] ?? null))
-                        <img src="{{ $url }}" loading="lazy" decoding="async" alt="{{ $image['alt'] ?? '' }}">
+                    @if($url = $site->libraryImage($image['media_id'] ?? null) ?? $site->media($image['file'] ?? null))
+                        <img src="{{ $url }}" width="512" height="304" loading="lazy" decoding="async" alt="{{ $image['alt'] ?? $site->libraryAlt($image['media_id'] ?? null) ?? '' }}">
                     @endif
                 @endforeach
             </div>

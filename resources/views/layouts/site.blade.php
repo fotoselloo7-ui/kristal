@@ -3,22 +3,26 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ isset($title) ? $title.' | ' : '' }}{{ $site->setting('title', 'Kristal Group') }}</title>
-    <meta name="description" content="{{ $description ?? $site->setting('description') }}">
-    @if($site->preview || ($noindex ?? false))
+    @php($search = \App\Support\SiteSeo::forPage($site, $seoRecord ?? null))
+    <title>{{ isset($search['seo_title']) ? $search['seo_title'].' | ' : (isset($title) ? $title.' | ' : '') }}{{ $site->setting('title', 'Kristal Group') }}</title>
+    <meta name="description" content="{{ $search['seo_description'] ?? $description ?? $site->setting('description') }}">
+    @if($site->preview || ($noindex ?? false) || ($search['noindex'] ?? false))
         <meta name="robots" content="noindex,nofollow">
-    @else
-        <link rel="canonical" href="{{ $site->link($site->path, false) }}">
-        <link rel="alternate" hreflang="tr" href="{{ $site->link($site->path, false) }}">
+    @endif
+    @unless($site->preview || ($noindex ?? false))
+        @php($canonical = $site->link($search['canonical'] ?? $site->path, false))
+        <link rel="canonical" href="{{ $canonical }}">
+        <link rel="alternate" hreflang="tr" href="{{ $canonical }}">
         <meta property="og:locale" content="tr_TR">
         <meta property="og:type" content="{{ $ogType ?? 'website' }}">
-        <meta property="og:title" content="{{ $title ?? $site->setting('title', 'Kristal Group') }}">
-        <meta property="og:description" content="{{ $description ?? $site->setting('description') }}">
-        <meta property="og:url" content="{{ $site->link($site->path, false) }}">
-        <meta property="og:image" content="{{ $ogImage ?? $site->asset('site/images/og.webp') }}">
-    @endif
+        <meta property="og:title" content="{{ $search['seo_title'] ?? $title ?? $site->setting('title', 'Kristal Group') }}">
+        <meta property="og:description" content="{{ $search['seo_description'] ?? $description ?? $site->setting('description') }}">
+        <meta property="og:url" content="{{ $canonical }}">
+        <meta property="og:image" content="{{ $site->libraryImage($search['og_media_id'] ?? null) ?? $site->media($search['og_image'] ?? null) ?? $ogImage ?? $site->asset('site/images/og.webp') }}">
+    @endunless
     <link rel="icon" href="{{ $site->appearance->customImage('favicon') ?? $site->asset(\App\Support\BrandAppearance::DEFAULT_IMAGES['favicon']) }}">
     <link rel="stylesheet" href="{{ $site->asset('site/site.css') }}">
+    @stack('styles')
     @if($brandStyles = $site->appearance->siteCss())
         <style>:root { {{ $brandStyles }} }</style>
     @endif
