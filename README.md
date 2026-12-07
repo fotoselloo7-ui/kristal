@@ -14,7 +14,10 @@ cd kristal
 start "" docs\index.html
 ```
 
-## Laravel kurulumu (PHP 8.3+, Composer, MySQL ve gerekli PHP eklentileri)
+## Laravel kurulumu (PHP 8.3+, Composer ve MySQL)
+
+PHP'de Laravel'in gerektirdiği eklentilere ek olarak `intl`, `pdo_mysql` ve `zip` etkin olmalıdır. `composer install` kilitli bağımlılıkları kurar ve Filament panel dosyalarını `public/` altında üretir.
+
 ```bat
 composer install
 copy .env.example .env
@@ -27,7 +30,7 @@ php artisan kristal:admin
 php artisan serve
 ```
 Site: http://127.0.0.1:8000 — Yönetim: http://127.0.0.1:8000/admin
-Admin giriş iskeleti vardır; içerik kaynakları henüz geliştirilmedi. Bağımlılıklar ve çalışma zamanı henüz test edilmedi. Composer lock ilk başarılı kurulumdan sonra commit edilmeli.
+Admin giriş iskeleti vardır. İçerik kaynakları henüz geliştirilmedi.
 
 ## Ön izleme
 GitHub Settings > Pages > Deploy from a branch > main > /docs > Save.
