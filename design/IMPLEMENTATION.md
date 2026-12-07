@@ -1,0 +1,25 @@
+# KRİSTAL GROUP — Görsel uygulama şartnamesi
+## Bağlayıcı kaynaklar
+- logo-approved.png (2048 × 682): onaylı gümüş/altın serif KRİSTAL GROUP®; daireli K, taç ve turkuaz dalgalı koyu zemin. Orijinal dosya SHA-256: 5aabda6b2698ca03b57297037f5e39903951133be2f3ee1bc216e90ec210c6c0
+- homepage-reference.png (841 × 1870): seçilen koyu endüstriyel ana sayfa. Orijinal dosya SHA-256: 3d15b1f4313a5e62bc068e4bb2f5282b91286355ea5cddb12281c1888093f6cf
+Dosyaları değiştirmeden sakla; bunlar referans, webde optimizasyon için türevleri ayrı dosyaya yaz. Dosyalar eksikse kullanıcıdan referans paketini eklemesini iste.
+## Öncelik
+Kullanıcının son onayladığı logo, ana sayfa maketindeki kar tanesi logonun yerine geçer. Maketteki kurgusal bina logosu/iletişim bilgileri gerçek kabul edilmez. Kartvizitten bilinen telefonlar 0242 528 50 01 ve 0555 152 10 07; domain kristalgroups.com. Onaysız adres, e-posta, sertifika, deneyim ve proje sayısını yayınlama.
+## Uygulama hedefi
+Referansa azami görsel sadakat: yakın ekran genişliğinde blok yükseklikleri, boşluklar, oranlar, çizgiler, degrade ve renkler ölçülerek uygulanır. Pixel-perfect hedefi görsel karşılaştırma ile doğrulanır; doğrulanmadan %100 denmez.
+- Üst bar ve yatay menü; logo orijinal oranıyla, kar tanesi yok. Header için onaylı PNG'den yalnız boş dış alan kırpılabilir; işaret ve kelime biçimi asla değişmez. Şeffaf türev gerekirse logo pikselleri korunur; dalga efektinin kaldırılması için onay alınır. Footer aynı logo. Favicon için yalnız mevcut K ambleminden kırpılmış türev.
+- Hero: karanlık endüstriyel makine fotoğrafı tam genişlik, solda beyaz/turkuaz iki satır başlık, açıklama ve iki tek satır buton, altta üç slider göstergesi. Hero görseli ayrı dosya, metin gerçek HTML.
+- Dört eşit avantaj, turkuaz çizgi ikonlar, ayraçlar, ince bölüm sınırları.
+- Hizmetler: ortalı başlık ve açıklama, masaüstünde 4x2 fotoğraflı kart, alt kısımda koyu gradyan, ikon/başlık/ok; eşit ölçüler.
+- Kurumsal: solda tesis görseli, turkuaz diyagonal sınır, sağda metin ve üç avantaj; referanstaki deneyim alanının yeri korunur ancak gerçek sayı onayla yayınlanır.
+- Ürünler: ortalı başlık, dört eşit görselli kart, ok navigasyonu ve tüm ürünler butonu.
+- Uygulamalar/referanslar: dört görselli kart, tüm referanslar butonu.
+- Teklif şeridi: turkuaz vurgulu koyu endüstriyel zemin, sol metin, sağ tek satır CTA.
+- Footer: 4 kolon; marka, hızlı menü, hizmetler ve iletişim; alt telif ve yasal bağlantılar.
+## Tasarım sistemi
+Önerilen palet: #081521, #102737, #18394D, #00CDEB, #F3F7FA. Referanstan örneklenerek tonlar ince ayarlanabilir. Poppins ve Lucide SVG, sabit kart/CTA ölçüleri, tutarlı aralıklar. Düşük kontrastlı metin kullanma. Desktop 4 kolon; tablet 2; mobil 1 veya 2 (okunabilirliğe göre), 320px taşma yok. Menü mobilde gerçek çalışır. Fotoğraflar ayrı WebP, hero öncelikli; geri kalan lazy-load. Referans maketini komple sayfaya resim olarak koyma. Sahte tesis ve proje görsellerini temsili olarak işaretle veya firma onaylı gerçek fotoğrafları kullan; fotoğraf eksikliğini gizleme.
+## Teknik görev
+1. Mevcut şematik ana sayfayı referansa uygun gerçek bileşenlerle değiştir; mevcut Laravel/Filament altyapısını bozma.
+2. Ortak CSS ve JS; Blade şablonu ile docs/index.html ön izlemesi aynı görsel kaynaktan türesin. GitHub Pages için docs/ altında tüm gerekli assetler ve göreli URL'ler; PHP veya gizli veriler yok.
+3. Slider, menü ve diğer kontroller çalışır. Admin kaynakları ile başlık, açıklama, görsel, kart, CTA, sıra ve görünürlük veritabanından yönetilir; tasarım sabit bileşenlerde kalır. PROJECT.md kapsamının geri kalanını tamamla.
+4. 841px referans genişliğinde tam sayfa ekran görüntüsü ve 1440/1920/768/390/320px kontrolleri al. Referansla yan yana karşılaştır ve farkları gider; değişiklik ve test raporu ver. PHP runtime yoksa engeli açıkça belirt. Müşteriye ön izleme gönderilmeden gerçek içerik ve görseller onaylanır.
