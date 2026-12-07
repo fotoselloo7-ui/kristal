@@ -13,10 +13,12 @@ final class Site
 {
     public readonly Collection $content;
     public readonly array $settings;
+    public readonly BrandAppearance $appearance;
     private ?Collection $library = null;
 
     public function __construct(public readonly bool $preview = false, public readonly string $path = '/')
     {
+        $this->appearance = $preview ? new BrandAppearance() : BrandAppearance::current();
         $this->settings = $preview
             ? KristalContent::settings()
             : (SiteSetting::where('key', 'identity')->value('value') ?? []);

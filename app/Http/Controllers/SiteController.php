@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Content;
+use App\Support\BrandAppearance;
 use App\Support\Site;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
@@ -24,7 +25,7 @@ class SiteController
             'name' => $site->setting('title', 'Kristal Group'),
             'legalName' => $site->setting('company'),
             'url' => $site->link('/'),
-            'logo' => $site->asset('site/images/logo.webp'),
+            'logo' => $site->appearance->customImage('header_logo') ?? $site->asset(BrandAppearance::DEFAULT_IMAGES['header_logo']),
         ];
         if ($number = $site->setting('phone')) {
             $schema['telephone'] = $site->telephone($number);

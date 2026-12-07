@@ -1,7 +1,7 @@
 <footer class="site-footer">
     <div class="container footer-grid">
         <div class="footer-brand">
-            <a class="brand" href="{{ $site->link('/') }}"><img src="{{ $site->asset('site/images/logo.webp') }}" width="612" height="152" alt="Kristal Group"></a>
+            <a class="brand" href="{{ $site->link('/') }}">@include('site.brand-image', ['position' => 'footer'])</a>
             <p>{{ $site->setting('company') }}</p>
             <p>{{ $site->setting('description') }}</p>
         </div>

@@ -19,3 +19,10 @@ Fotoğraflar temsili üretimlerdir. Onaylı daireli K logosu başlıkta ve alt b
 ## Üretim için bekleyenler
 
 Yayımlanacak gerçek tesis ve proje görselleri, müşteri referansları, katalog dosyaları, yasal metinler ve dil çevirileri onay bekliyor. Gerçek SMTP gönderimi, cPanel kurulumu, önceki URL envanteri ve üretim performansı ayrı ortam verileri gerektirir.
+
+## Marka ve görünüm
+
+- Tarayıcıda yönetici girişi, dört görsel yükleme ve ön izleme, logo değiştirme ve varsayılanlara dönme doğrulandı. Eski yüklemeler değiştirme ve sıfırlama sonrasında depodan kaldırıldı. Yetki testi editör erişimini reddetti.
+- Yerel PHP sitesindeki 37 sayfa özel ayarlarla kontrol edildi. Altı ekran genişliğinde logo sınırları, renkler, favicon ve yatay taşma kontrol edildi. Varsayılan görünümde ana sayfa bölümlerinin sırası ve yükseklikleri korundu.
+- Onaylı logo dosyasının dış pikselleri yaklaşık #00050F ile #001520 aralığındadır. Yumuşak kenar maskesi ile header ve footer geçişi CSS üzerinden uygulandı. Onaylı PNG ve WebP dosyalarının baytları korundu.
+- Yerel marka ayarları etkinken dışa aktarım çalıştırıldı. Statik ana sayfanın sağlama toplamı aynı kaldı.

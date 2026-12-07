@@ -17,8 +17,11 @@
         <meta property="og:url" content="{{ $site->link($site->path, false) }}">
         <meta property="og:image" content="{{ $ogImage ?? $site->asset('site/images/og.webp') }}">
     @endif
-    <link rel="icon" href="{{ $site->asset('site/images/favicon.webp') }}" type="image/webp">
+    <link rel="icon" href="{{ $site->appearance->customImage('favicon') ?? $site->asset(\App\Support\BrandAppearance::DEFAULT_IMAGES['favicon']) }}">
     <link rel="stylesheet" href="{{ $site->asset('site/site.css') }}">
+    @if($brandStyles = $site->appearance->siteCss())
+        <style>:root { {{ $brandStyles }} }</style>
+    @endif
     <script src="{{ $site->asset('site/site.js') }}" defer></script>
     @isset($schema)
         @unless($site->preview)

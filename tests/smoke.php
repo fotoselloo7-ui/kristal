@@ -3,16 +3,21 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\SiteController;
+use App\Filament\Pages\BrandSettings;
 use App\Models\Content;
 use App\Models\Inquiry;
 use App\Models\SiteRedirect;
+use App\Models\SiteSetting;
 use App\Models\User;
 use App\Support\Site;
+use App\Support\BrandAppearance;
 use Illuminate\Contracts\Console\Kernel as ConsoleKernel;
 use Illuminate\Contracts\Http\Kernel as HttpKernel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 foreach ([
     'APP_ENV' => 'testing',
@@ -87,3 +92,29 @@ check($editor->getAppAuthenticationSecret() === null, 'Existing users can start 
 
 $demo = SiteController::homeView(new Site(preview: true))->render();
 check(str_contains($demo, 'noindex,nofollow') && ! str_contains($demo, 'Test Soğutma') && ! str_contains($demo, $draft->title), 'Static preview is independent of the live database');
+
+Auth::setUser($editor);
+check(! BrandSettings::canAccess(), 'Brand settings are unavailable to editors');
+Auth::setUser($admin);
+check(BrandSettings::canAccess(), 'Administrators can manage brand settings');
+Auth::forgetGuards();
+
+Storage::fake('public');
+$customHeader = 'cms/branding/header_logo/brand-test.webp';
+Storage::disk('public')->put($customHeader, file_get_contents(public_path('site/images/logo.webp')));
+SiteSetting::create(['key' => BrandAppearance::SETTING_KEY, 'value' => [
+    'header_logo' => $customHeader,
+    'footer_logo' => $customHeader,
+    'header_background' => '#f5f5f5',
+    'accent' => 'red;display:none',
+    'header_logo_mobile_width' => 146,
+    'header_logo_desktop_height' => 9999,
+]]);
+$liveBrand = new Site();
+$styles = $liveBrand->appearance->siteCss();
+check(str_contains($styles, '--brand-header-background:#f5f5f5') && str_contains($styles, '--brand-header-text:#071019')
+    && str_contains($styles, '--brand-header-logo-mobile-width:146px'), 'Validated brand colors, foreground contrast and responsive sizes');
+check(! str_contains($styles, 'display:none') && ! str_contains($styles, '9999'), 'Malformed stored CSS values are ignored');
+check($liveBrand->appearance->customImage('header_logo') !== null && $liveBrand->appearance->customImage('footer_logo') === null, 'Brand assets stay in their assigned upload field');
+$demoAfterBrandChange = SiteController::homeView(new Site(preview: true))->render();
+check($demoAfterBrandChange === $demo, 'Private brand settings never appear in the exported preview');

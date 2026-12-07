@@ -1,6 +1,8 @@
 <?php
 namespace App\Providers\Filament;
 use App\Filament\Pages\Backups;
+use App\Filament\Pages\BrandSettings;
+use App\Support\BrandAppearance;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -22,10 +24,18 @@ class AdminPanelProvider extends PanelProvider
     {
         return $panel->default()->id('admin')->path('admin')->login()
             ->brandName('Kristal Group | Yönetim')
+            ->brandLogo(function () {
+                $appearance = BrandAppearance::current();
+                $source = $appearance->customImage('admin_logo');
+
+                return $source ? view('filament.brand-logo', compact('appearance', 'source')) : null;
+            })
+            ->brandLogoHeight('auto')
+            ->favicon(fn () => BrandAppearance::current()->customImage('favicon') ?? asset(BrandAppearance::DEFAULT_IMAGES['favicon']))
             ->multiFactorAuthentication([AppAuthentication::make()->recoverable()], isRequired: config('kristal.require_totp'))
             ->colors(['primary' => Color::Cyan])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
-            ->pages([Dashboard::class, Backups::class])
+            ->pages([Dashboard::class, Backups::class, BrandSettings::class])
             ->middleware([EncryptCookies::class, AddQueuedCookiesToResponse::class, StartSession::class,
                 AuthenticateSession::class, ShareErrorsFromSession::class, VerifyCsrfToken::class,
                 SubstituteBindings::class, DisableBladeIconComponents::class, DispatchServingFilamentEvent::class])

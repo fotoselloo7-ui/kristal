@@ -24,7 +24,7 @@
 <header class="site-header">
     <div class="container header-inner">
         <a class="brand" href="{{ $site->link('/') }}" aria-label="Kristal Group anasayfa">
-            <img src="{{ $site->asset('site/images/logo.webp') }}" width="612" height="152" alt="Kristal Group">
+            @include('site.brand-image', ['position' => 'header'])
         </a>
         <button class="menu-toggle" type="button" aria-label="Ana menüyü aç" aria-expanded="false" aria-controls="main-navigation"><x-site-icon name="menu" /></button>
         <nav id="main-navigation" class="main-nav" aria-label="Ana menü">
