@@ -1,0 +1,2 @@
+# NetVera geliştirme kuralları
+Önce PROJECT.md oku. Seçilen referansı değiştirme. Orijinal daireli K logosunu kullan, kar tanesi logo ekleme. Kapsam dışı değişiklik yok. Gerçek bilgi uydurma. public repoya sır veya müşteri verisi ekleme. Her özellikte validasyon, yetki ve test. PHP/Blade/Filament mimarisini koru, ağır SPA ve gereksiz paket ekleme. İşlevi bitmeden tamamlandı deme. Müşteri ön izlemesini docs/ altında güncel tut; özel bilgileri dışarıda bırak. Küçük anlamlı commitler kullan.

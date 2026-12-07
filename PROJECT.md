@@ -1,0 +1,22 @@
+# KRİSTAL GROUP — Proje anayasası
+## Amaç
+Tam yönetilebilir, hızlı, özgün ve responsive kurumsal site. NetVera Corporate CMS yeniden kullanılabilir çekirdeği; müşteriye özgü tema. E-ticaret veya ağır SPA yok.
+
+## Tasarım (onaylı referans)
+7 Aralık 2026'da seçilen koyu endüstriyel ana sayfa: üst iletişim barı, logo ve menü; tam genişlikte kompresör görselli slider (sol metin, sağ fotoğraf); 4 avantaj; 8 görselli hizmet kartı 4x2; sol bina fotoğrafı ve sağ kurumsal metin; 4 ürün kartı; 4 uygulama/referans kartı; turkuaz teklif CTA; çok kolonlu footer. Bu sıra ve görsel dil korunur. Renkler #081521 #102737 #18394D #00CDEB #F3F7FA. Poppins, Lucide SVG; sabit tek satırlı butonlar, tutarlı kartlar, mobil taşma yok. Referans PNG henüz repoda değil; kullanıcı tarafından eklenecek. Fotoğraflar doğrulanmadan gerçek tesis veya referans diye sunulmaz.
+## Marka
+Kartvizitteki orijinal daire içindeki K, serif KRİSTAL GROUP® ve altın taç detayı korunur. Alt satır: Soğutma Proje Taahhüt LTD. ŞTİ. Yeni kar tanesi/dişli logo üretilmez. Koyu zeminde gümüş/beyaz + altın tercih; kesin logo dosyası kullanıcı onayından sonra eklenir. Kartvizitteki numaralar: 0242 528 50 01, 0555 152 10 07. Domain: kristalgroups.com. E-posta, adres, proje sayısı, sertifika ve deneyim iddiaları onaylanmadan yayınlanmaz.
+## Mimari
+PHP 8.3+ (8.4 önerilir), Laravel 13, Filament 5, MySQL/MariaDB, Blade, hafif CSS/JS. cPanel dağıtımında web root public/, bağımlılıklar paketlenebilir. Node runtime gerekmiyor. Tek SQL dağıtım opsiyonu ve .env.example; güvenli kurulum ve NetVera lisans entegrasyonu sonraki geliştirme işleri.
+## Sayfalar
+Ana sayfa; kurumsal (hakkımızda, vizyon/misyon, kalite, belgeler); hizmet kategori ve detay; ürün kategori ve detay; uygulama alanları; projeler; referanslar; blog; e-katalog; iletişim; teklif; yasal sayfalar.
+## Admin
+Ana sayfa bölüm sıralama/görünürlük; slider; avantajlar; sayfalar; hizmetler; ürünler ve teknik tablolar; projeler ve referanslar; blog; medya; menüler; diller; ayarlar; teklifler/mesajlar; kullanıcı/roller; SEO ve yönlendirme; yedekleme; işlem kayıtları. Her içerikte başlık, açıklama, slug, kapak, galeri, video/PDF, ilişkili içerik, SSS, SEO, taslak/yayın, sıra ve ön izleme. Tasarım sabit bileşenler üzerinden yönetilir; serbest HTML builder yok.
+## İş kuralları
+Teklif kaydedilir, SMTP ile bildirilir, panelde durumu takip edilir. Telegram opsiyonel. Telefon/WhatsApp doğrudan bağlantı. Spam koruması, CSRF, yetki, validasyon, güvenli yükleme ve TOTP. Dil: TR varsayılan; EN altyapısı; RU/UK opsiyonel. Yalnız tamamlanan diller yayınlanır.
+## SEO / performans
+Tek H1, semantik SSR, canonical, sitemap, robots, hreflang, 301, JSON-LD sayfa türüne göre, OG 1200x630, kapak 1280x720 WebP, ALT, lazy loading (hero hariç), yerel fontlar, analytics/Ads consent. Eski URL envanteri ve 301 eşlemesi. İçerik gerektirdiğinde 4–8 H2 ve kapsamlı özgün anlatım; cannibalization yok. Lighthouse mobil 95+ ve SEO 100 hedef; LCP <=2.5s, INP <=200ms, CLS <=0.1 hedef. Ölçülmeden gerçekleşti denmez.
+## Kabul
+320–1920px test, tüm formlar/CRUD/roller, güvenlik, gerçek içerik onayı, cPanel kurulumu, yedekten dönüş, SEO doğrulama, performans ölçümü. GitHub Pages yalnız statik müşteri demosu; canlı admin ayrı PHP sunucusunda. Repo public; özel veri asla eklenmez.
+## Durum
+Başlangıç iskeleti: framework giriş noktaları, admin kimlik doğrulama çekirdeği, içerik/ayar/teklif başlangıç şeması, şematik ana sayfa. Tam CMS kaynakları, medya, dil, SEO, lisans ve testler henüz tamamlanmadı.
