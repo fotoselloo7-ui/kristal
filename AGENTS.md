@@ -2,3 +2,13 @@
 Önce PROJECT.md ve design/IMPLEMENTATION.md dosyalarını oku. Ardından design/logo-approved.png ve design/homepage-reference.png dosyalarını görüntü olarak incele. Eksiklerse tasarımı varsayma veya yeniden üretme; dosyaları eklemesini iste.
 Bu iki görsel 7 Aralık 2026 tarihinde kullanıcı tarafından kesin referans olarak seçilmiştir. Logo yeniden çizilmez, fontu, daireli K amblemi, altın detayları ve oranları değiştirilmez; kar tanesi/dişli amblem kullanılmaz. Ana sayfa referansındaki eski kar tanesi logosunun yerine onaylı logo kullanılır. Referansın kompozisyonu, renkleri, fotoğraf yaklaşımı ve bölüm sırası korunur. Tek ekran görüntüsünü web sitesi diye kullanma; gerçek responsive HTML/Blade/CSS bileşenlerini oluştur.
 Mevcut PHP/Laravel/Filament ve GitHub Pages mimarisini koru. Gerçek bilgi uydurma. Public repoya sır veya müşteri verisi ekleme. Kapsam dışı değişiklik yok. Her özellikte validasyon, yetki ve test. Ağır SPA ve gereksiz paket ekleme. İşlevi bitmeden tamamlandı deme. Müşteri ön izlemesini docs/ altında güncel tut; göreli asset yollarını ve GitHub Pages /kristal/ alt yolunu test et. Küçük anlamlı commitler kullan.
+
+## Mobil tasarım
+
+- Slider içeriğini üstten hizala. İçerik üst boşluğunu yaklaşık 20–25 px tut.
+- İçeriğe göre yükseklik kullan ve gereksiz dikey boşlukları kaldır.
+- Bilgilendirme ve teklif kartlarında başlık, açıklama ve buton hizalarını tutarlı yap.
+- Buton metinlerini tek satırda tut.
+- Mobil footer'ı tam genişlikte tek kolon olarak düzenle.
+- Gerektiğinde kart butonlarını sağ alt köşeye hizala.
+- Dar ekranlar için içeriğe uygun ayrı yerleşim kur. Onaylı masaüstü yerleşimini koru.
