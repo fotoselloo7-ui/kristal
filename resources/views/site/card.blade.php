@@ -1,0 +1,14 @@
+<article class="content-card">
+    <a href="{{ $site->link($site->recordPath($item)) }}" class="card-link">
+        @if($image = $site->cover($item))
+            <img src="{{ $image }}" width="512" height="304" alt="{{ $item->meta['alt'] ?? '' }}" loading="lazy" decoding="async">
+        @endif
+        <div class="card-caption">
+            @if(in_array($item->meta['icon'] ?? '', config('kristal.icons'), true))
+                <x-site-icon :name="$item->meta['icon']" class="card-icon" />
+            @endif
+            <h3>{{ $item->title }}@if($item->meta['subtitle'] ?? null)<span>{{ $item->meta['subtitle'] }}</span>@endif</h3>
+            <x-site-icon name="arrow-right" class="card-arrow" />
+        </div>
+    </a>
+</article>

@@ -1,0 +1,145 @@
+<?php
+
+namespace Database\Seeders;
+
+final class KristalContent
+{
+    public static function settings(): array
+    {
+        return [
+            'title' => 'Kristal Group',
+            'company' => 'Soğutma Proje Taahhüt LTD. ŞTİ.',
+            'phone' => '0242 528 50 01',
+            'mobile' => '0555 152 10 07',
+            'domain' => 'kristalgroups.com',
+            'description' => 'Endüstriyel soğutma ve iklimlendirme için projelendirme, ekipman ve uygulama çözümleri.',
+            'email' => null,
+            'address' => null,
+            'whatsapp' => null,
+        ];
+    }
+
+    public static function records(): array
+    {
+        $sections = [
+            ['hero', 'Ana Sayfa Slaytları'],
+            ['benefits', 'Avantajlar'],
+            ['services', 'Hizmet Alanlarımız', 'ÇÖZÜMLERİMİZ', 'Endüstriyel soğutma ve iklimlendirme ihtiyaçlarınıza, projeden devreye almaya kadar uygun çözümler.', null, '/hizmetler', 'Hizmetleri İncele'],
+            ['about', 'KRİSTAL GROUP', 'HAKKIMIZDA', 'Endüstriyel soğutma alanında gıda, lojistik, tarım ve sanayinin farklı ihtiyaçlarına yönelik projelendirme ve uygulama çözümleri.', 'building.webp', '/kurumsal/hakkimizda', 'Kurumsal Bilgi'],
+            ['products', 'Ürünlerimiz', 'ÜRÜNLERİMİZ', 'Endüstriyel soğutma sistemlerinde farklı kapasite ve kullanım ihtiyaçlarına yönelik ekipmanları inceleyin.', null, '/urunler', 'Tüm Ürünleri İncele'],
+            ['applications', 'Uygulama ve Referanslarımız', 'UYGULAMALAR', 'Endüstriyel soğutma çözümlerinin farklı sektörlerdeki uygulama alanlarını inceleyin.', null, '/referanslar', 'Tüm Referansları Gör'],
+            ['cta', 'Doğru Soğutma Çözümünü Birlikte Planlayalım.', 'Projeniz İçin', 'Projenizin ihtiyaçlarını paylaşın, uygun soğutma seçeneklerini birlikte değerlendirelim.', 'cta.webp', '/teklif', 'Hemen Teklif Al'],
+        ];
+
+        $slides = [
+            ['tazelik', 'Zaman Durur,', 'Tazelik Kalır', 'Endüstriyel Soğutma Sistemleri ile Üretiminizde Verimlilik, Ürünlerinizde Maksimum Tazelik.', 'hero.webp', '/teklif', 'Teklif Al', '/hizmetler', 'Hizmetleri İncele'],
+            ['soguk-odalar', 'Soğuk Odalar', 'Projeye Özel', 'Depolama hacmine, ürün türüne ve sıcaklık gereksinimlerine göre soğutma çözümleri.', 'slide-cold.webp', '/hizmetler/endustriyel-sogutma', 'Hizmeti İncele', '/teklif', 'Teklif Al'],
+            ['projelendirme', 'Projelendirme', 've Uygulama', 'Tesisinizin ihtiyaçlarına göre ekipman seçimi, kurulum ve devreye alma.', 'slide-project.webp', '/hizmetler/proje-muhendislik', 'Hizmeti İncele', '/teklif', 'Teklif Al'],
+        ];
+
+        $benefits = [
+            ['verimlilik', 'Yüksek Verimlilik', 'Düşük Enerji Maliyeti', 'shield-check', 'benefits'],
+            ['muhendislik', 'Projeye Özel', 'Mühendislik Çözümleri', 'settings', 'benefits'],
+            ['kurulum', 'Anahtar Teslim', 'Kurulum ve Devreye Alma', 'handshake', 'benefits'],
+            ['teknik', 'Teknik Servis', 've Destek', 'headset', 'benefits'],
+            ['ekip', 'Mühendislik', 've Projelendirme', 'users', 'about'],
+            ['kalite', 'Kalite Odaklı', 'Ekipman Seçimi', 'award', 'about'],
+            ['enerji', 'Enerji Verimli', 'Çözümler', 'leaf', 'about'],
+        ];
+
+        $services = [
+            ['endustriyel-sogutma', 'Endüstriyel Soğutma', 'Soğuk Odalar', 'cold-room.webp', 'snowflake', 'soguk-depolama', 'Soğuk oda tasarımında ürün türü, hedef sıcaklık ve giriş çıkış sıklığı birlikte değerlendirilir. Yalıtım ve soğutma kapasitesi, bu işletme koşullarına göre belirlenir.'],
+            ['sogutma-makine-sistemleri', 'Soğutma', 'Makine Sistemleri', 'plant.webp', 'cpu', 'makine-sistemleri', 'Soğutma makine grupları, tesisin kapasite ihtiyacına ve çalışma sıcaklıklarına göre seçilir. Kontrol, servis erişimi ve yük değişimleri projelendirme sırasında ele alınır.'],
+            ['hava-sogutmali-kondenserler', 'Hava Soğutmalı', 'Kondenserler', 'condensers.webp', 'fan', 'makine-sistemleri', 'Hava soğutmalı kondenser seçiminde dış ortam sıcaklığı, hava akışı ve ses koşulları dikkate alınır. Yerleşim planı, bakım erişimini ve havalandırmayı desteklemelidir.'],
+            ['iklimlendirme', 'İklimlendirme', '(HVAC) Sistemleri', 'hvac.webp', 'wind', 'makine-sistemleri', 'Endüstriyel iklimlendirme tasarımı, hedef sıcaklık ve nem koşullarını, taze hava ihtiyacını ve mekânın çalışma düzenini birlikte ele alır.'],
+            ['depolama-muhafaza', 'Depolama ve', 'Muhafaza Sistemleri', 'produce.webp', 'warehouse', 'soguk-depolama', 'Muhafaza koşulları ürünün sıcaklık ve nem toleransına göre planlanır. Raf yerleşimi ve hava dolaşımı, deponun kullanım düzenine göre değerlendirilir.'],
+            ['atmosfer-kontrollu-depolama', 'Atmosfer Kontrollü', 'Depolama (CA)', 'controlled.webp', 'cloud', 'soguk-depolama', 'Atmosfer kontrollü depolamada sıcaklığın yanı sıra oda içindeki gaz bileşimi izlenir. Oda sızdırmazlığı ve ölçüm bileşenleri uygulamanın temel parçalarıdır.'],
+            ['soklama', 'Şoklama ve', 'Hızlı Soğutma', 'freezing.webp', 'thermometer-snowflake', 'soguk-depolama', 'Hızlı soğutma ve şoklama kapasitesi, ürünün giriş sıcaklığına, parti yüküne ve hedef soğutma süresine göre belirlenir.'],
+            ['proje-muhendislik', 'Proje, Mühendislik', 've Anahtar Teslim Kurulum', 'engineering.webp', 'drafting-compass', 'makine-sistemleri', 'Projelendirme, tesis verilerinin ve kullanım koşullarının değerlendirilmesiyle başlar. Ekipman seçimi, tesisat güzergâhı, montaj ve devreye alma adımları bu plana göre ele alınır.'],
+        ];
+
+        $products = [
+            ['sogutma-gruplari', 'Soğutma Grupları', '(Kondenser & Evaporatör)', 'unit.webp', 'sogutma-ekipmanlari', 'Soğutma grubu seçiminde kapasite, çalışma sıcaklıkları ve montaj alanı dikkate alınır.'],
+            ['sogutma-kompresorleri', 'Soğutma Kompresörleri', null, 'compressor.webp', 'sogutma-ekipmanlari', 'Kompresör seçimi ortam şartlarına, soğutucu akışkana, yük aralığına ve çalışma koşullarına bağlıdır.'],
+            ['evaporatorler', 'Evaporatörler', '(Hava Soğutucular)', 'evaporator.webp', 'sogutma-ekipmanlari', 'Evaporatör seçiminde hava debisi, nem, defrost gereksinimi ve ürünün soğutma sıcaklığı değerlendirilir.'],
+            ['soguk-oda-panelleri', 'Soğuk Oda Panelleri', 've Kapıları', 'panels.webp', 'oda-bilesenleri', 'Panel kalınlığı, kapı tipi ve sızdırmazlık, oda sıcaklığına ve erişim düzenine göre seçilir.'],
+        ];
+
+        $applications = [
+            ['gida-tarim-depolama', 'Gıda ve', 'Tarım Depolama', 'food.webp', 'apple', 'Hasat sonrası depolamada ürün türüne uygun sıcaklık ve nem koşulları, yükleme düzeniyle birlikte planlanır.'],
+            ['soguk-zincir', 'Soğuk Zincir', 'Lojistiği', 'logistics.webp', 'truck', 'Soğuk zincir depolarında yükleme, kısa süreli bekleme ve depolama alanları arasındaki sıcaklık sürekliliği değerlendirilir.'],
+            ['et-urunleri', 'Et ve Et Ürünleri', 'İşleme Tesisleri', 'meat.webp', 'beef', 'Et işleme tesislerinde hazırlık, işleme, muhafaza ve sevkiyat alanları farklı soğutma koşulları gerektirebilir.'],
+            ['sut-urunleri', 'Süt ve Süt Ürünleri', 'Tesisleri', 'dairy.webp', 'milk', 'Süt ve süt ürünlerinde proses soğutması ile bitmiş ürün muhafazası ayrı sıcaklık gereksinimlerine göre planlanır.'],
+        ];
+
+        $records = [];
+        foreach ($sections as $order => $row) {
+            [$slug, $title, $kicker, $excerpt, $cover, $link, $button] = array_pad($row, 7, null);
+            $records[] = self::record('section', $slug, $title, $order, $excerpt, null, $cover, compact('kicker', 'link', 'button'));
+        }
+        foreach ($slides as $order => [$slug, $title, $accent, $excerpt, $cover, $link, $button, $secondary_link, $secondary_button]) {
+            $records[] = self::record('slide', $slug, $title, $order, $excerpt, null, $cover, compact('accent', 'link', 'button', 'secondary_link', 'secondary_button') + ['kicker' => 'ENDÜSTRİYEL SOĞUTMA ÇÖZÜMLERİ']);
+        }
+        foreach ($benefits as $order => [$slug, $title, $subtitle, $icon, $placement]) {
+            $records[] = self::record('benefit', $slug, $title, $order, meta: compact('subtitle', 'icon', 'placement'));
+        }
+        foreach ($services as $order => [$slug, $title, $subtitle, $cover, $icon, $category, $body]) {
+            $records[] = self::record('service', $slug, $title, $order, null, $body, $cover, compact('subtitle', 'icon', 'category') + ['featured' => true]);
+        }
+        foreach ($products as $order => [$slug, $title, $subtitle, $cover, $category, $body]) {
+            $records[] = self::record('product', $slug, $title, $order, null, $body, $cover, compact('subtitle', 'category') + ['featured' => true]);
+        }
+        foreach ($applications as $order => [$slug, $title, $subtitle, $cover, $icon, $body]) {
+            $records[] = self::record('application', $slug, $title, $order, null, $body, $cover, compact('subtitle', 'icon') + ['featured' => true]);
+        }
+        foreach ([
+            ['page', 'hakkimizda', 'Hakkımızda', 'Kristal Group Soğutma Proje Taahhüt LTD. ŞTİ., endüstriyel soğutma ihtiyaçlarına yönelik projelendirme ve taahhüt çözümleri sunar.'],
+            ['page', 'vizyon-misyon', 'Vizyon ve Misyon', 'Proje ihtiyaçlarının belirlenmesi, uygun ekipmanın seçilmesi ve enerji kullanımının tasarımın başından itibaren değerlendirilmesi çalışma yaklaşımımızı oluşturur.'],
+            ['page', 'kalite', 'Kalite', 'Soğutma uygulamalarında ekipman seçimi, bakım erişimi ve devreye alma kontrolleri tesisin kullanım koşullarıyla birlikte ele alınır.'],
+            ['page', 'belgeler', 'Belgeler', 'Yayımlanmış kurumsal belge bulunmuyor.'],
+            ['service-category', 'soguk-depolama', 'Soğuk Depolama', null],
+            ['service-category', 'makine-sistemleri', 'Makine Sistemleri', null],
+            ['product-category', 'sogutma-ekipmanlari', 'Soğutma Ekipmanları', null],
+            ['product-category', 'oda-bilesenleri', 'Soğuk Oda Bileşenleri', null],
+        ] as $order => [$type, $slug, $title, $body]) {
+            $records[] = self::record($type, $slug, $title, $order, body: $body);
+        }
+        foreach ([
+            ['anasayfa', 'Anasayfa', '/'],
+            ['kurumsal', 'Kurumsal', '/kurumsal'],
+            ['hizmetler', 'Hizmet Alanlarımız', '/hizmetler'],
+            ['urunler', 'Ürünler', '/urunler'],
+            ['uygulamalar', 'Uygulamalar', '/uygulamalar'],
+            ['referanslar', 'Referanslar', '/referanslar'],
+            ['iletisim', 'İletişim', '/iletisim'],
+        ] as $order => [$slug, $title, $link]) {
+            $records[] = self::record('menu', $slug, $title, $order, meta: compact('link'));
+        }
+
+        return $records;
+    }
+
+    private static function record(string $type, string $slug, string $title, int $sort_order, ?string $excerpt = null, ?string $body = null, ?string $cover = null, array $meta = []): array
+    {
+        if ($cover !== null) {
+            $meta['illustrative'] = true;
+            $meta['alt'] = match ($cover) {
+                'hero.webp', 'plant.webp' => 'Endüstriyel soğutma makine dairesi ve turkuaz kompresör',
+                'slide-cold.webp', 'cold-room.webp' => 'Yalıtımlı kapıların sıralandığı soğuk oda koridoru',
+                'slide-project.webp', 'engineering.webp' => 'Baret ve endüstriyel tesis proje çizimleri',
+                'building.webp' => 'Mavi saat ışığında cam ve metal cepheli temsili tesis',
+                'food.webp', 'produce.webp' => 'Soğuk depoda kasalar içinde taze meyveler',
+                'logistics.webp' => 'Soğuk zincir lojistik deposunda yükleme rampaları',
+                'meat.webp' => 'Soğutulan et işleme alanı',
+                'dairy.webp' => 'Süt şişelerinin dolum hattı',
+                default => trim($title.' '.($meta['subtitle'] ?? '')),
+            };
+        }
+
+        return compact('type', 'slug', 'title', 'sort_order', 'excerpt', 'body', 'meta') + [
+            'cover_path' => $cover === null ? null : 'site/images/'.$cover,
+            'locale' => 'tr',
+            'status' => 'published',
+        ];
+    }
+}

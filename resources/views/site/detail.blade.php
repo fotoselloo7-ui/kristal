@@ -1,0 +1,62 @@
+@extends('layouts.site')
+@section('content')
+<article class="page-content">
+    <div class="container">
+        <nav class="breadcrumbs" aria-label="Sayfa konumu">
+            <a href="{{ $site->link('/') }}">Anasayfa</a><span aria-hidden="true">/</span>
+            <a href="{{ $site->link($collectionPath) }}">{{ $collectionName }}</a>
+        </nav>
+        @if($noindex)<p class="notice">Yönetim ön izlemesi</p>@endif
+        <h1>{{ $record->label() }}</h1>
+        @if($record->excerpt)<p class="prose">{{ $record->excerpt }}</p>@endif
+        @if($cover = $site->cover($record))
+            <figure class="page-cover">
+                <img src="{{ $cover }}" width="1280" height="720" alt="{{ $record->meta['alt'] ?? $record->label() }}" fetchpriority="high">
+                @if($record->meta['illustrative'] ?? false)<figcaption>Temsili görsel</figcaption>@endif
+            </figure>
+        @endif
+        @if($record->body)<div class="prose">{!! nl2br(e($record->body)) !!}</div>@endif
+        @foreach($record->meta['blocks'] ?? [] as $block)
+            <section class="prose"><h2>{{ $block['heading'] }}</h2><p>{!! nl2br(e($block['text'])) !!}</p></section>
+        @endforeach
+        @if($record->meta['specs'] ?? [])
+            <h2>Teknik Özellikler</h2>
+            <table>
+                <thead><tr><th scope="col">Özellik</th><th scope="col">Değer</th></tr></thead>
+                <tbody>@foreach($record->meta['specs'] as $line)<tr><th scope="row">{{ $line['name'] }}</th><td>{{ $line['value'] }}</td></tr>@endforeach</tbody>
+            </table>
+        @endif
+        @if($record->meta['gallery'] ?? [])
+            <h2>Galeri</h2>
+            <div class="media-gallery">
+                @foreach($record->meta['gallery'] as $image)
+                    @if($url = $site->media($image['file'] ?? null))
+                        <img src="{{ $url }}" loading="lazy" decoding="async" alt="{{ $image['alt'] ?? '' }}">
+                    @endif
+                @endforeach
+            </div>
+        @endif
+        @if($url = $site->media($record->meta['pdf'] ?? null))
+            <h2>Belge</h2>
+            <p><a class="text-link" href="{{ $url }}">PDF dosyasını aç</a></p>
+        @endif
+        @if(($video = $record->meta['video'] ?? null) && str_starts_with($video, 'https://'))
+            <h2>Video</h2>
+            <p><a class="text-link" href="{{ $video }}" rel="noopener noreferrer">Videoyu izle</a></p>
+        @endif
+        @if($record->meta['faq'] ?? [])
+            <h2>Sık Sorulan Sorular</h2>
+            @foreach($record->meta['faq'] as $item)
+                <details class="prose"><summary>{{ $item['question'] }}</summary><p>{{ $item['answer'] }}</p></details>
+            @endforeach
+        @endif
+        @if($related->isNotEmpty())
+            <h2>İlgili İçerikler</h2>
+            <ul class="simple-list">@foreach($related as $item)<li><a class="text-link" href="{{ $site->link($site->recordPath($item)) }}">{{ $item->label() }}</a></li>@endforeach</ul>
+        @endif
+        @if(in_array($record->type, ['service', 'product', 'application'], true))
+            <div class="category-list"><a class="button button-primary" href="{{ $site->link('/teklif') }}">Teklif Al <x-site-icon name="arrow-right" /></a></div>
+        @endif
+    </div>
+</article>
+@endsection

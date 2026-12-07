@@ -1,40 +1,39 @@
-# Kristal Group — NetVera Corporate CMS
+# Kristal Group · NetVera Corporate CMS
 
-Laravel 13 / PHP 8.3+ / MySQL / Filament 5 kurumsal site başlangıcı.
-- PROJECT.md: bağlayıcı tasarım ve proje kapsamı.
-- AGENTS.md: kodlama ajanı kuralları.
-- docs/: GitHub Pages statik ön izleme (PHP ve admin çalışmaz).
-- resources/views/: Blade şablonları.
+Laravel 13, Filament 5, Blade ve MySQL/MariaDB ile kurumsal web sitesi. [Proje şartnamesi](PROJECT.md) ve [görsel uygulama şartnamesi](design/IMPLEMENTATION.md) tasarım ve yayın kurallarını içerir.
 
-## Windows CMD
-```bat
-cd /d "%USERPROFILE%\Desktop"
-git clone https://github.com/fotoselloo7-ui/kristal.git
-cd kristal
-start "" docs\index.html
-```
+## Yerel ve cPanel kurulumu
 
-## Laravel kurulumu (PHP 8.3+, Composer ve MySQL)
+PHP 8.3 veya üstü, Composer, MySQL/MariaDB ve Laravel'in PHP eklentileri gereklidir. Filament ve veritabanı için intl, pdo_mysql ve zip eklentilerini etkinleştirin.
 
-PHP'de Laravel'in gerektirdiği eklentilere ek olarak `intl`, `pdo_mysql` ve `zip` etkin olmalıdır. `composer install` kilitli bağımlılıkları kurar ve Filament panel dosyalarını `public/` altında üretir.
+1. Klonlanan projede composer install çalıştırın.
+2. .env.example dosyasını .env adıyla kopyalayın. Veritabanı bilgilerini ve APP_URL adresini ayarlayın.
+3. Yeni kurulumda php artisan key:generate, php artisan migrate --seed ve php artisan kristal:admin komutlarını çalıştırın. Mevcut kurulumda APP_KEY ve yönetici hesabını koruyup php artisan migrate --seed çalıştırın. Tohumlama mevcut içerikleri korur.
+4. Medya yüklemelerinin sunulabilmesi için php artisan storage:link çalıştırın.
+5. Yerel ön izleme için php artisan serve çalıştırın. Yönetim paneli /admin adresindedir.
 
-```bat
-composer install
-copy .env.example .env
-php artisan key:generate
-```
-MySQL'de kristal veritabanını oluşturup .env içindeki DB bilgilerini güncelle. Ardından:
-```bat
-php artisan migrate
-php artisan kristal:admin
-php artisan serve
-```
-Site: http://127.0.0.1:8000 — Yönetim: http://127.0.0.1:8000/admin
-Admin giriş iskeleti vardır. İçerik kaynakları henüz geliştirilmedi.
+cPanel'de site kökünü public/ klasörüne yönlendirin. Canlı ortamda APP_ENV=production, APP_DEBUG=false ve HTTPS kullanın. Uygulamanın storage/ ve bootstrap/cache/ klasörlerine yazma yetkisi gerekir. Dağıtımda Composer kurulumundan sonra php artisan migrate --seed --force ve php artisan optimize kullanılabilir.
 
-## Ön izleme
-GitHub Settings > Pages > Deploy from a branch > main > /docs > Save.
-`php artisan kristal:preview` Blade ana sayfasından docs/index.html üretir. Özel veri ve gerçek formlar ön izlemeye eklenmez. Tasarım şimdilik şematik; gerçek logo ve fotoğraflar bekleniyor.
+## Yayın
 
-## Güvenlik
-Repo public. .env, vendor, müşteri verileri, özel belgeler, SQL yedekleri ve anahtarlar commit edilmez. Canlıda web kökü public/ olmalı. APP_DEBUG=false ve HTTPS zorunlu.
+- Filament’te **İçerikler** ekranından tür filtresiyle ana sayfa bölümleri, slayt, avantaj, menü, hizmet, ürün ve diğer içerikleri yönetin. Ana sayfa bölümlerinde sıra sayısı yerleşimi, durum ise görünürlüğü belirler. Kartları ana sayfaya almak için ilgili içeriğin **Ana sayfada göster** seçeneğini açın.
+- **Site Ayarları** bölümünde yayınlanması doğrulanmış iletişim bilgilerini kullanın. İngilizce kayıtlar taslak olarak düzenlenebilir. Sitenin yayındaki dili Türkçedir.
+- İletişim ve teklif formları kayıtları **Teklif ve Mesajlar** ekranına alır. SMTP için MAIL_MAILER=smtp, MAIL_HOST, MAIL_PORT, MAIL_USERNAME, MAIL_PASSWORD, MAIL_FROM_ADDRESS ve KRISTAL_INQUIRY_RECIPIENT değerlerini sunucuda ayarlayın.
+- Yönetici ve editör girişinde uygulama tabanlı iki aşamalı doğrulamayı etkinleştirebilirsiniz. Kurulum zorunluluğu için KRISTAL_REQUIRE_TOTP=true ayarlayın ve yapılandırma önbelleğini yenileyin. Doğrulama sırları mevcut APP_KEY ile şifrelenir.
+- **301 Yönlendirmeleri** ekranına eski URL envanterinden doğrulanan eşlemeleri girin. /sitemap.xml ve /robots.txt uçları yayın durumunu esas alır. Ölçüm etiketleri etkinleştirilecekse KRISTAL_ANALYTICS_ID veya KRISTAL_ADS_ID değerlerini tanımlayın. Etiketler tarayıcıda izin verildikten sonra yüklenir.
+
+## SQL yedeği
+
+php artisan kristal:backup veya panelde **Veritabanı Yedekleri** üzerinden tek SQL dosyası oluşturun. Sunucuda mysqldump veya mariadb-dump bulunmalıdır. Gerekirse tam yolu KRISTAL_MYSQLDUMP_BINARY ile ayarlayın. Yedekler storage/app/private/backups altında saklanır ve yönetici oturumuyla indirilebilir.
+
+Geri yüklemeyi önce boş, ayrı bir veritabanında sınayın. Uygulamanın APP_KEY değerini ve yüklenen medya dosyalarını kendi özel yedeklerinizden koruyun. SQL yedeği ve yüklemeler depoya veya GitHub Pages dizinine eklenmez.
+
+## Müşteri ön izlemesi
+
+php artisan kristal:preview komutu Blade şablonlarından HTML ve gerekli dosyaları docs/ altına çıkarır. Dışa aktarım yalnızca depodaki örnek içerikleri kullanır. Form gönderimi ve yönetim işlemleri PHP sunucusunda çalışır.
+
+[GitHub Pages ön izlemesi](https://fotoselloo7-ui.github.io/kristal/) · [Görsel kaynaklar](design/ASSETS.md)
+
+## Test
+
+php tests/smoke.php komutu için pdo_sqlite gereklidir. Test, geçici bellek veritabanında çalışır. Masaüstü ve mobil kabul kontrolleri için 320, 390, 768, 841, 1440 ve 1920 piksel genişliklerini kullanın.

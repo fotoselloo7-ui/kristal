@@ -1,5 +1,7 @@
 <?php
 namespace App\Providers\Filament;
+use App\Filament\Pages\Backups;
+use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -20,9 +22,10 @@ class AdminPanelProvider extends PanelProvider
     {
         return $panel->default()->id('admin')->path('admin')->login()
             ->brandName('Kristal Group | Yönetim')
+            ->multiFactorAuthentication([AppAuthentication::make()->recoverable()], isRequired: config('kristal.require_totp'))
             ->colors(['primary' => Color::Cyan])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
-            ->pages([Dashboard::class])
+            ->pages([Dashboard::class, Backups::class])
             ->middleware([EncryptCookies::class, AddQueuedCookiesToResponse::class, StartSession::class,
                 AuthenticateSession::class, ShareErrorsFromSession::class, VerifyCsrfToken::class,
                 SubstituteBindings::class, DisableBladeIconComponents::class, DispatchServingFilamentEvent::class])

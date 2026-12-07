@@ -1,0 +1,14 @@
+<?php
+
+namespace App\Policies;
+
+use App\Models\User;
+
+class UserPolicy
+{
+    public function viewAny(User $user): bool { return $user->is_admin === true; }
+    public function view(User $user, User $record): bool { return $user->is_admin === true; }
+    public function create(User $user): bool { return $user->is_admin === true; }
+    public function update(User $user, User $record): bool { return $user->is_admin && (! $record->is_admin || $user->is($record)); }
+    public function delete(User $user, User $record): bool { return $user->is_admin && ! $record->is_admin && ! $user->is($record); }
+}

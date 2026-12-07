@@ -19,4 +19,4 @@ Tek H1, semantik SSR, canonical, sitemap, robots, hreflang, 301, JSON-LD sayfa t
 ## Kabul
 320–1920px test, tüm formlar/CRUD/roller, güvenlik, gerçek içerik onayı, cPanel kurulumu, yedekten dönüş, SEO doğrulama, performans ölçümü. GitHub Pages yalnız statik müşteri demosu; canlı admin ayrı PHP sunucusunda. Repo public; özel veri asla eklenmez.
 ## Durum
-Başlangıç iskeleti: framework giriş noktaları, admin kimlik doğrulama çekirdeği, içerik/ayar/teklif başlangıç şeması, şematik ana sayfa. Tam CMS kaynakları, medya, dil, SEO, lisans ve testler henüz tamamlanmadı.
+Onaylı ana sayfa, alt sayfalar ve Filament içerik yönetimi uygulandı. Statik müşteri ön izlemesi Blade şablonlarından üretilir. Testler design/VERIFICATION.md dosyasında kayıtlıdır. Yayımlanacak kurumsal içerik, gerçek SMTP ve cPanel kurulumu ile NetVera lisans entegrasyonu ayrıca tamamlanacaktır.

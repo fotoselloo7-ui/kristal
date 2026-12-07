@@ -1,12 +1,34 @@
 <?php
+
 namespace App\Models;
+
+use Filament\Auth\MultiFactor\App\Concerns\InteractsWithAppAuthentication;
+use Filament\Auth\MultiFactor\App\Concerns\InteractsWithAppAuthenticationRecovery;
+use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthentication;
+use Filament\Auth\MultiFactor\App\Contracts\HasAppAuthenticationRecovery;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-class User extends Authenticatable implements FilamentUser
+
+class User extends Authenticatable implements FilamentUser, HasAppAuthentication, HasAppAuthenticationRecovery
 {
-    protected $fillable = ['name','email','password'];
-    protected $hidden = ['password','remember_token'];
-    protected function casts(): array { return ['password'=>'hashed','is_admin'=>'boolean']; }
-    public function canAccessPanel(Panel $panel): bool { return $this->is_admin === true; }
+    use InteractsWithAppAuthentication, InteractsWithAppAuthenticationRecovery;
+
+    protected $fillable = ['name', 'email', 'password', 'cms_role'];
+    protected $hidden = ['password', 'remember_token'];
+
+    protected function casts(): array
+    {
+        return ['password' => 'hashed', 'is_admin' => 'boolean'];
+    }
+
+    public function canAccessPanel(Panel $panel): bool
+    {
+        return $this->canManageContent();
+    }
+
+    public function canManageContent(): bool
+    {
+        return $this->is_admin === true || $this->cms_role === 'editor';
+    }
 }
