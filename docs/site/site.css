@@ -243,11 +243,12 @@ button:not(:disabled){cursor:pointer}
 @media(max-width:535px){
     .topbar-inner{position:relative;justify-content:space-between;gap:6px}
     .topbar-inner .topbar-end{display:none}
-    .hero-slide{min-height:365px;align-items:end}
+    .hero-slide{min-height:365px;align-items:center}
     .hero-image{object-position:right 39%;height:68%}
     .hero-slide::after{background:linear-gradient(0deg,#081521 6%,#081521e8 28%,#0815218a 62%,#08152106 91%)}
-    .hero-inner{padding:124px 0 37px}
+    .hero-inner{padding:24px 0 40px}
     .hero-kicker{margin-bottom:6px}
+    .hero-kicker::before{content:none}
     .hero-title{font-size:clamp(35px,9.25vw,47px)}
     .hero-text{font-size:13px;margin-top:8px}
     .hero-actions{gap:6px;margin-top:12px}
@@ -264,6 +265,7 @@ button:not(:disabled){cursor:pointer}
     .about-photo{min-height:168px;clip-path:none;border-bottom:1px solid #41bfd6}
     .about-photo img{clip-path:none;object-position:center 42%}
     .about-content{padding:17px var(--edge);gap:12px}
+    .about-action{place-self:end}
     .cta-inner{grid-template-columns:1fr;gap:9px;padding:15px 2px 15px 29px}
     .cta-copy::before{left:-15px}
     .cta .button{justify-self:start}
