@@ -1,2 +1,5 @@
-# Onaylı görsel kaynakları
-Kullanıcının seçtiği 7 Aralık 2026 koyu endüstriyel ana sayfa referansı ve orijinal kartvizit logosu buraya eklenecek. Şimdilik yalnızca PROJECT.md içindeki tasarım tanımı mevcut. Yayın izni olan dosyaları kullanın.
+# Kesin tasarım kaynakları
+- `logo-approved.png`: Kullanıcının onayladığı logo.
+- `homepage-reference.png`: Kullanıcının onayladığı tam sayfa tasarım.
+- `IMPLEMENTATION.md`: Codex uygulama ve görsel kabul kriterleri.
+PNG dosyaları referans paketinden bu dizine eklenmelidir; repoda yoksa geliştirme ajanı tahmin ederek üretmez. Orijinal kaynakları değiştirme.
