@@ -4,6 +4,7 @@ namespace App\Support;
 
 use App\Models\Content;
 use App\Models\SiteSetting;
+use Illuminate\Support\Str;
 
 final class SiteSeo
 {
@@ -39,6 +40,81 @@ final class SiteSeo
         }
 
         return $settings;
+    }
+
+    public static function description(Site $site, ?Content $record = null, ?string $fallback = null, ?string $title = null): string
+    {
+        if ($record) {
+            $text = $record->excerpt ?: $record->body;
+            if (filled($text)) {
+                return Str::limit(Str::squish($text), 157, '…', preserveWords: true);
+            }
+        }
+        if (filled($fallback)) {
+            return $fallback;
+        }
+        if ($site->locale === 'tr') {
+            $descriptions = [
+                '/kurumsal' => 'Kristal Group’un endüstriyel soğutma, projelendirme ve ekipman seçimine yaklaşımını inceleyin.',
+                '/hizmetler' => 'Soğuk odalar, hızlı soğutma, atmosfer kontrollü depolama ve iklimlendirme çözümlerini inceleyin.',
+                '/urunler' => 'Soğutma grupları, kompresörler, evaporatörler, soğuk oda panelleri ve kapıları hakkında bilgi alın.',
+                '/uygulamalar' => 'Gıda, tarım, soğuk zincir, et ve süt üretiminde endüstriyel soğutma uygulamalarını inceleyin.',
+                '/referanslar' => 'Kristal Group’un yayıma açılan referanslarına bu bölümden ulaşabilirsiniz.',
+                '/projeler' => 'Kristal Group’un yayıma açılan soğutma projelerine bu bölümden ulaşabilirsiniz.',
+                '/blog' => 'Endüstriyel soğutma hakkında yayıma açılan Kristal Group yazılarını bulun.',
+                '/e-katalog' => 'Kristal Group’un yayıma açılan ürün ve hizmet kataloglarına ulaşın.',
+                '/yasal' => 'Kristal Group sitesinde yayıma açılan yasal bilgilere ulaşın.',
+                '/site-haritasi' => 'Kristal Group hizmetleri, ürünleri, uygulamaları ve iletişim sayfalarının dizini.',
+                '/404' => 'Aradığınız sayfa bulunamadı. Kristal Group ana sayfasından mevcut bölümlere ulaşabilirsiniz.',
+            ];
+            if ($record && str_ends_with($record->type, '-category')) {
+                return $record->label().' kategorisindeki Kristal Group çözümlerini ve seçeneklerini inceleyin.';
+            }
+            if (isset($descriptions[$site->path])) {
+                return $descriptions[$site->path];
+            }
+        }
+
+        return $title && $site->path !== '/' ? $title.' | '.$site->setting('title', 'Kristal Group') : ($site->setting('description') ?? 'Kristal Group');
+    }
+
+    public static function emptyCollection(Site $site, string $path, ?Content $record = null): bool
+    {
+        if ($record?->type && str_ends_with($record->type, '-category')) {
+            $type = substr($record->type, 0, -strlen('-category'));
+
+            return $site->records($type)->every(fn (Content $item) => ($item->meta['category'] ?? null) !== $record->slug);
+        }
+        if ($record === null) {
+            foreach (config('kristal.collections') as $type => [$slug]) {
+                if ($path === '/'.$slug) {
+                    return $site->records($type)->isEmpty() && $site->records($type.'-category')->isEmpty();
+                }
+            }
+        }
+
+        return false;
+    }
+
+    public static function breadcrumbs(Site $site, string $title, ?array $parent = null): array
+    {
+        $crumbs = [[$site->text('search_home'), '/']];
+        if ($parent !== null) {
+            $crumbs[] = $parent;
+        }
+        $crumbs[] = [$title, $site->path];
+
+        return [
+            '@context' => 'https://schema.org',
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => array_map(
+                fn (array $crumb, int $index) => [
+                    '@type' => 'ListItem', 'position' => $index + 1, 'name' => $crumb[0], 'item' => $site->seoLink($crumb[1]),
+                ],
+                $crumbs,
+                array_keys($crumbs),
+            ),
+        ];
     }
 
     public static function settingKey(string $locale): string

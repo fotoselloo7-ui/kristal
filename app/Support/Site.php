@@ -97,6 +97,14 @@ final class Site
         return $this->preview ? $this->prefix().$path : asset($path);
     }
 
+    public function seoLink(string $path, bool $canonical = false): string
+    {
+        $publishedPath = $canonical ? SiteSeo::canonicalPath($path, $this->locale, $this->languages)
+            : SiteLanguages::path($path, $this->locale, $this->language);
+
+        return app()->isProduction() ? rtrim((string) config('app.url'), '/').$publishedPath : url($publishedPath);
+    }
+
     public function media(?string $path): ?string
     {
         if ($path === null) {
@@ -219,10 +227,12 @@ final class Site
                 }
                 $path = $other->canLink('/') ? '/' : '/site-haritasi';
             }
-            if ($indexedOnly && ! SiteSeo::indexable($path, $code, $translated, $seo[$code] ?? null)) {
+            if ($indexedOnly && (SiteSeo::emptyCollection($other, $path, $translated)
+                || ! SiteSeo::indexable($path, $code, $translated, $seo[$code] ?? null))) {
                 continue;
             }
-            $links[$code] = ['href' => $other->link($path), 'name' => $language['name'], 'flag' => $language['flag'] ?? strtoupper($code)];
+            $links[$code] = ['href' => $indexedOnly ? $other->seoLink($path) : $other->link($path),
+                'name' => $language['name'], 'flag' => $language['flag'] ?? strtoupper($code)];
         }
 
         return $links;

@@ -38,8 +38,8 @@
                 @forelse($recent as $activity)
                     <li>{{ $activity->created_at?->timezone('Europe/Istanbul')->format('d.m.Y H:i') }}
                         · {{ $activity->actor ?? 'Silinmiş hesap' }}
-                        · {{ ['created' => 'oluşturdu', 'updated' => 'güncelledi', 'deleted' => 'sildi'][$activity->event] ?? $activity->event }}
-                        {{ $activity->subject_type }} #{{ $activity->subject_id }}</li>
+                        · {{ $activity->subjectLabel() }} #{{ $activity->subject_id }}
+                        · {{ $activity->eventLabel() }}</li>
                 @empty
                     <li>Henüz yönetim işlemi kaydı yok.</li>
                 @endforelse

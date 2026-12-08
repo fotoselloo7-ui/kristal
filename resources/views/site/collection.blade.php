@@ -22,7 +22,12 @@
             @if($items->contains(fn ($item) => $item->meta['illustrative'] ?? false))
                 <p class="visual-note">{{ $site->text('sample_images') }}</p>
             @endif
-            <div class="card-grid page-grid">@foreach($items as $item) @include('site.card') @endforeach</div>
+            <h2 class="visually-hidden">{{ $title }} · {{ $site->text('content_list') }}</h2>
+            <div class="card-grid page-grid">
+                @foreach($items as $item)
+                    @include('site.card', ['priorityImage' => $loop->first])
+                @endforeach
+            </div>
         @else
             <div class="page-panel empty-collection">
                 <p>{{ $site->text('empty') }}</p>

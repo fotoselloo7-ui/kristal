@@ -73,4 +73,5 @@ return [
     'collection_post' => 'Блог',
     'collection_catalog' => 'Электронный каталог',
     'collection_legal' => 'Правовая информация',
+    'content_list' => 'Материалы',
 ];

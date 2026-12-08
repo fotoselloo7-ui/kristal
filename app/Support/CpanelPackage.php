@@ -13,7 +13,7 @@ final class CpanelPackage
     private const DIRECTORIES = ['app', 'config', 'database/migrations', 'database/seeders', 'lang', 'resources/views', 'routes', 'public/site'];
     private const FILES = [
         '.env.example', 'artisan', 'bootstrap/app.php', 'bootstrap/providers.php', 'composer.json', 'composer.lock',
-        'deploy/install.sql', 'deploy/README.md', 'public/.htaccess', 'public/index.php',
+        'deploy/install.sql', 'deploy/README.md', 'KURULUM.md', 'ADMIN-KULLANIM.md', 'CHANGELOG.md', 'public/.htaccess', 'public/index.php',
     ];
     private const WRITABLE = [
         'bootstrap/cache', 'storage/app/private', 'storage/app/public', 'storage/framework/cache/data',
@@ -27,7 +27,7 @@ final class CpanelPackage
         }
         $workspace = sys_get_temp_dir().'/kristal-cpanel-'.Str::uuid();
         $out = storage_path('app/private/releases');
-        $name = 'kristal-cpanel-'.now()->format('Ymd-His').'-'.Str::lower(Str::random(6)).'.zip';
+        $name = 'netvera-kristal-group-v'.config('kristal.version').'.zip';
         File::makeDirectory($workspace, 0700);
         try {
             foreach (self::DIRECTORIES as $dir) {

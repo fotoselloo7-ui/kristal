@@ -73,4 +73,5 @@ return [
     'collection_post' => 'Blog',
     'collection_catalog' => 'E-catalogue',
     'collection_legal' => 'Legal information',
+    'content_list' => 'Contents',
 ];

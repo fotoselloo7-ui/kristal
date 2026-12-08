@@ -26,7 +26,7 @@ class SiteController
             '@type' => 'Organization',
             'name' => $site->setting('title', 'Kristal Group'),
             'legalName' => $site->setting('company'),
-            'url' => $site->link('/'),
+            'url' => $site->seoLink('/'),
             'logo' => $site->appearance->customImage('header_logo') ?? $site->asset(BrandAppearance::DEFAULT_IMAGES['header_logo']),
         ];
         if ($number = $site->setting('phone')) {
@@ -43,8 +43,8 @@ class SiteController
 
     public static function collectionView(Site $site, string $type, ?string $category = null): View
     {
-        [$slug, $title] = config("kristal.collections.{$type}");
-        $title = $site->text('collection_'.$type);
+        [$slug] = config("kristal.collections.{$type}");
+        $collectionName = $site->text('collection_'.$type);
         $items = $site->records($type);
         $categories = $site->records($type.'-category');
         $selected = null;
@@ -53,18 +53,19 @@ class SiteController
             abort_if($selected === null, 404);
             $items = $items->filter(fn (Content $item) => ($item->meta['category'] ?? null) === $category);
         }
-        $title = $selected?->title ?? $title;
+        $title = $selected?->title ?? $collectionName;
         $schema = [
             '@context' => 'https://schema.org',
             '@type' => 'CollectionPage',
             'name' => $title,
-            'url' => $site->link($site->path),
+            'url' => $site->seoLink($site->path),
         ];
 
         return view('site.collection', [
             'site' => $site, 'items' => $items, 'categories' => $categories,
-            'selected' => $selected, 'collectionName' => $title, 'collectionPath' => '/'.$slug,
+            'selected' => $selected, 'collectionName' => $collectionName, 'collectionPath' => '/'.$slug,
             'title' => $title, 'type' => $type, 'seoRecord' => $selected, 'schema' => $schema,
+            'breadcrumbs' => SiteSeo::breadcrumbs($site, $title, $selected ? [$collectionName, '/'.$slug] : null),
         ]);
     }
 
@@ -104,7 +105,7 @@ class SiteController
 
     public static function detailView(Site $site, Content $record, bool $noindex = false): View
     {
-        [$collectionSlug, $collectionName] = config("kristal.collections.{$record->type}");
+        [$collectionSlug] = config("kristal.collections.{$record->type}");
         $collectionName = $site->text('collection_'.$record->type);
         $meta = $record->meta ?? [];
         $related = $site->content->filter(fn (Content $item) => in_array($item->id, $meta['related'] ?? []) && array_key_exists($item->type, config('kristal.collections')));
@@ -116,7 +117,7 @@ class SiteController
             },
             'name' => $record->label(),
             'description' => $meta['seo_description'] ?? $record->excerpt ?? $record->body,
-            'url' => $site->link($site->path),
+            'url' => $site->seoLink($site->path),
         ];
         if ($cover !== null) {
             $schema['image'] = $cover;
@@ -128,6 +129,7 @@ class SiteController
             'seoRecord' => $record, 'ogImage' => $cover,
             'ogType' => $record->type === 'post' ? 'article' : 'website',
             'collectionName' => $collectionName, 'collectionPath' => '/'.$collectionSlug,
+            'breadcrumbs' => SiteSeo::breadcrumbs($site, $record->label(), [$collectionName, '/'.$collectionSlug]),
         ]);
     }
 
@@ -144,18 +146,25 @@ class SiteController
             '@context' => 'https://schema.org',
             '@type' => $quote ? 'WebPage' : 'ContactPage',
             'name' => $title,
-            'url' => $site->link($site->path),
+            'url' => $site->seoLink($site->path),
         ];
 
         return view('site.contact', [
             'site' => $site, 'title' => $title, 'quote' => $quote, 'schema' => $schema,
+            'breadcrumbs' => SiteSeo::breadcrumbs($site, $title),
             'description' => $site->text($quote ? 'quote_intro' : 'contact_intro'),
         ]);
     }
 
     public static function directoryView(Site $site): View
     {
-        return view('site.directory', ['site' => $site, 'title' => $site->text('search_map')]);
+        $title = $site->text('search_map');
+
+        return view('site.directory', [
+            'site' => $site, 'title' => $title,
+            'schema' => ['@context' => 'https://schema.org', '@type' => 'CollectionPage', 'name' => $title, 'url' => $site->seoLink($site->path)],
+            'breadcrumbs' => SiteSeo::breadcrumbs($site, $title),
+        ]);
     }
 
     public function directory(): View
@@ -181,15 +190,9 @@ class SiteController
         }
         foreach ($sites as $locale => $site) {
             foreach ($site->pages() as $path => $record) {
-                if ($locale === 'tr' && $record === null && $path !== '/' && array_key_exists($path, SiteSeo::paths())) {
-                    $collection = collect(config('kristal.collections'))->search(fn (array $entry) => '/'.$entry[0] === $path);
-                    if ($collection !== false && $site->records($collection)->isEmpty()) {
-                        continue;
-                    }
-                }
-                if (SiteSeo::indexable($path, $locale, $record, $seo[$locale])) {
+                if (! SiteSeo::emptyCollection($site, $path, $record) && SiteSeo::indexable($path, $locale, $record, $seo[$locale])) {
                     $xml->startElement('url');
-                    $xml->writeElement('loc', $site->link($path));
+                    $xml->writeElement('loc', $site->seoLink($path));
                     if (count($sites) > 1) {
                         $alternates = $site->languageLinks($record, indexedOnly: true, pagePath: $path, sites: $sites, seo: $seo);
                         if (count($alternates) > 1 && isset($alternates['tr'])) {
@@ -214,6 +217,8 @@ class SiteController
 
     public function robots(): Response
     {
-        return response("User-agent: *\nDisallow: /admin/\nDisallow: /onizleme/\nDisallow: /kurulum\nSitemap: ".url('/sitemap.xml')."\n", 200, ['Content-Type' => 'text/plain']);
+        $sitemap = app()->isProduction() ? rtrim((string) config('app.url'), '/').'/sitemap.xml' : url('/sitemap.xml');
+
+        return response("User-agent: *\nDisallow: /admin/\nDisallow: /onizleme/\nDisallow: /kurulum\nSitemap: ".$sitemap."\n", 200, ['Content-Type' => 'text/plain']);
     }
 }

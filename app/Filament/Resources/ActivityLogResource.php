@@ -18,8 +18,8 @@ class ActivityLogResource extends Resource
     {
         return $table->columns([
             TextColumn::make('actor_id')->label('Kullanıcı No'),
-            TextColumn::make('event')->label('İşlem'),
-            TextColumn::make('subject_type')->label('Kayıt Türü'),
+            TextColumn::make('event')->label('İşlem')->formatStateUsing(fn (ActivityLog $record) => $record->eventLabel()),
+            TextColumn::make('subject_type')->label('Kayıt Türü')->formatStateUsing(fn (ActivityLog $record) => $record->subjectLabel()),
             TextColumn::make('subject_id')->label('Kayıt No'),
             TextColumn::make('created_at')->label('Tarih')->dateTime('d.m.Y H:i'),
         ])->defaultSort('created_at', 'desc');

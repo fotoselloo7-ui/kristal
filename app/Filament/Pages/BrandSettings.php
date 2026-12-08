@@ -93,6 +93,7 @@ class BrandSettings extends Page
             Action::make('preview')->label('Siteyi Ön İzle')->url(route('home'))->openUrlInNewTab(),
             Action::make('resetBrand')->label('Varsayılan Ayarlara Dön')->color('gray')->requiresConfirmation()
                 ->modalDescription('Yüklenen marka görselleri ve özel renk ve ölçü seçimleri kaldırılacak.')
+                ->modalSubmitActionLabel('Varsayılanları uygula')
                 ->action(function (): void {
                     abort_unless(static::canAccess(), 403);
                     $this->store([]);

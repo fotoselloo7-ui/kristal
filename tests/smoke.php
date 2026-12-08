@@ -192,6 +192,20 @@ $ld = $perform('/hizmetler/yeni-sogutma')->getContent();
 preg_match('~<script type="application/ld\+json">(.*?)</script>~s', $ld, $match);
 check(isset($match[1]) && json_decode($match[1], true)['@type'] === 'Service', 'Service JSON-LD is valid');
 check(str_contains($perform('/robots.txt')->getContent(), 'Sitemap: http://localhost/sitemap.xml'), 'robots.txt advertises the sitemap');
+foreach ([
+    '/hizli-sogutma-soklama-odalari' => '/hizmetler/soklama',
+    '/lojistik-amacli-soguk-odalar' => '/uygulamalar/soguk-zincir',
+    '/yas-meyve-sebze-muhafaza-odasi' => '/uygulamalar/gida-tarim-depolama',
+] as $source => $destination) {
+    $response = $perform($source);
+    check($response->getStatusCode() === 301 && $response->headers->get('Location') === 'http://localhost'.$destination,
+        'Legacy content redirects to an equivalent page '.$source);
+}
+check(str_contains($perform('/projeler')->getContent(), 'content="noindex,nofollow"')
+    && ! str_contains($perform('/sitemap.xml')->getContent(), '/projeler'), 'Empty collections are excluded from indexing');
+$collection = $perform('/urunler')->getContent();
+check(str_contains($collection, 'BreadcrumbList') && str_contains($collection, 'Soğutma grupları, kompresörler')
+    && ! str_contains($collection, 'content="noindex,nofollow"'), 'Published collection has descriptive metadata and structured breadcrumbs');
 check($perform('/kurulum')->getStatusCode() === 404, 'Web installer disabled by default');
 
 check($perform('/en/services')->getStatusCode() === 404, 'Foreign locale starts unpublished');
@@ -252,6 +266,16 @@ check($license->activate('FIXTURE-KEY-ONLY') === 'active' && $network[0][0] === 
 $stored = SiteSetting::where('key', 'netvera_license')->value('value');
 check(! str_contains(json_encode($stored), 'FIXTURE-KEY-ONLY') && $license->details()['kind'] === 'lifetime', 'Mock key is encrypted and lifetime is recorded');
 check($license->check() === 'active' && count($network) === 1, 'Verification cache does not call the mock again within 24 hours');
+config(['app.url' => 'https://www.localhost']);
+$app->instance('env', 'production');
+$indexable = $perform('/hizmetler');
+check($indexable->getStatusCode() === 200
+    && str_contains($indexable->getContent(), 'rel="canonical" href="https://www.localhost/hizmetler"')
+    && ! str_contains($indexable->getContent(), 'noindex,nofollow')
+    && str_contains($perform('/sitemap.xml')->getContent(), '<loc>https://www.localhost/hizmetler</loc>'),
+    'Licensed production uses the configured canonical origin and exposes indexable pages');
+$app->instance('env', 'testing');
+config(['app.url' => 'http://localhost']);
 $reply = ['license_status' => 'revoked'];
 $httpStatus = 403;
 check($license->check(force: true) === 'revoked', 'Explicit revocation is applied');

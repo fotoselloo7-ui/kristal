@@ -4,15 +4,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @php($search = \App\Support\SiteSeo::forPage($site, $seoRecord ?? null))
+    @php($metaDescription = $search['seo_description'] ?? \App\Support\SiteSeo::description($site, $seoRecord ?? null, $description ?? null, $title ?? null))
+    @php($excludeFromIndex = ($search['noindex'] ?? false) || \App\Support\SiteSeo::emptyCollection($site, $site->path, $seoRecord ?? null))
     <title>{{ isset($search['seo_title']) ? $search['seo_title'].' | ' : (isset($title) ? $title.' | ' : '') }}{{ $site->setting('title', 'Kristal Group') }}</title>
-    <meta name="description" content="{{ $search['seo_description'] ?? $description ?? $site->setting('description') }}">
-    @if($site->preview || ($noindex ?? false) || ($search['noindex'] ?? false))
+    <meta name="description" content="{{ $metaDescription }}">
+    @if($site->preview || ($noindex ?? false) || $excludeFromIndex)
         <meta name="robots" content="noindex,nofollow">
     @endif
     @unless($site->preview || ($noindex ?? false))
-        @php($canonical = isset($search['canonical']) ? url(\App\Support\SiteSeo::canonicalPath($search['canonical'], $site->locale, $site->languages)) : $site->link($site->path, false))
+        @php($canonical = $site->seoLink($search['canonical'] ?? $site->path, canonical: isset($search['canonical'])))
         <link rel="canonical" href="{{ $canonical }}">
-        @if(empty($search['noindex']) && $canonical === $site->link($site->path, false))
+        @if(! $excludeFromIndex && $canonical === $site->seoLink($site->path))
             @php($alternates = $site->languageLinks($seoRecord ?? null, indexedOnly: true))
             @foreach($alternates as $locale => $language)
                 <link rel="alternate" hreflang="{{ $locale }}" href="{{ $language['href'] }}">
@@ -24,7 +26,7 @@
         <meta property="og:locale" content="{{ $site->locale }}_{{ $site->language['flag'] ?? strtoupper($site->locale) }}">
         <meta property="og:type" content="{{ $ogType ?? 'website' }}">
         <meta property="og:title" content="{{ $search['seo_title'] ?? $title ?? $site->setting('title', 'Kristal Group') }}">
-        <meta property="og:description" content="{{ $search['seo_description'] ?? $description ?? $site->setting('description') }}">
+        <meta property="og:description" content="{{ $metaDescription }}">
         <meta property="og:url" content="{{ $canonical }}">
         <meta property="og:image" content="{{ $site->libraryImage($search['og_media_id'] ?? null) ?? $site->media($search['og_image'] ?? null) ?? $ogImage ?? $site->asset('site/images/og.webp') }}">
     @endunless
@@ -35,11 +37,11 @@
         <style>:root { {{ $brandStyles }} }</style>
     @endif
     <script src="{{ $site->asset('site/site.js') }}" defer></script>
-    @isset($schema)
-        @unless($site->preview)
+    @unless($site->preview || ($noindex ?? false) || $excludeFromIndex)
+        @foreach(array_filter([$schema ?? null, $breadcrumbs ?? null]) as $schema)
             <script type="application/ld+json">{!! json_encode($schema, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
-        @endunless
-    @endisset
+        @endforeach
+    @endunless
 </head>
 <body>
 {!! file_get_contents(public_path('site/icons.svg')) !!}

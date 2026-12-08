@@ -9,12 +9,12 @@
 
 ## Hazır ZIP üretimi
 
-Geliştirme veya derleme makinesinde `php artisan kristal:package` çalıştırın. Composer PATH üzerinde yoksa `--composer=/tam/yol/composer.phar` verin. Komut kilitli üretim bağımlılıklarını ve Filament varlıklarını ayrı bir çalışma dizininde hazırlar. Çıktı `storage/app/private/releases/` altına yazılır. Arşivde hazır `vendor/`, kaynak dosyaları, derlenmiş statik dosyalar, tek SQL şeması ve örnek ortam yapılandırması bulunur.
+Geliştirme veya derleme makinesinde `php artisan kristal:package` çalıştırın. Composer PATH üzerinde yoksa `--composer=/tam/yol/composer.phar` verin. Komut kilitli üretim bağımlılıklarını ve Filament varlıklarını ayrı bir çalışma dizininde hazırlar. Çıktı `storage/app/private/releases/netvera-kristal-group-v1.0.0.zip` yoluna yazılır. Arşivde hazır `vendor/`, kaynak dosyaları, derlenmiş statik dosyalar, tek SQL şeması ve örnek ortam yapılandırması bulunur. [Hızlı kurulum kılavuzu](../KURULUM.md)
 
 ## Temiz kurulum
 
 1. cPanel'de boş bir MySQL/MariaDB veritabanı ve yalnızca o veritabanına yetkili kullanıcı oluşturun.
-2. `deploy/install.sql` dosyasını boş veritabanına içe aktarın. Paket şemayı ve Laravel migrasyon kayıtlarını içerir. Kurulum ekranı başlangıç içeriğini yükler. Mevcut sitenin yükseltmesinde bunun yerine yedek alın ve `php artisan migrate --force` çalıştırın.
+2. İsteğe bağlı olarak `deploy/install.sql` dosyasını boş veritabanına aktarın. Bu dosya şemayı ve Laravel migrasyon kayıtlarını içerir. Boş veritabanında web kurulumu şemayı kendisi oluşturabilir ve başlangıç içeriğini yükler. Mevcut sitenin yükseltmesinde yedek alın ve `php artisan migrate --force` çalıştırın.
 3. `.env.example` dosyasından özel bir `.env` oluşturun. `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL` için HTTPS adresi, `SESSION_SECURE_COOKIE=true` ve cPanel veritabanı değerlerini girin. `php artisan key:generate` çalıştırarak uygulama anahtarını oluşturun. Mevcut kurulumu taşırken mevcut uygulama anahtarını güvenli biçimde aktarın.
 4. `php artisan kristal:install-token` komutunu çalıştırın. Üretilen özet satırını (tek tırnaklar dahil) özel `.env` dosyasına ekleyin ve `KRISTAL_INSTALL_ENABLED=true` ayarlayın. Düz metin kodu yalnız HTTPS üzerinden `/kurulum` formuna girin. Konfigürasyon önbelleği varsa önce `php artisan config:clear` çalıştırın.
 5. Kurulum ekranında sunucu kontrollerini doğrulayın ve ilk yönetici hesabını oluşturun. Yönetici veya tamamlanma kaydı bulunan veritabanında kurulum ekranı kapanır. Ardından `KRISTAL_INSTALL_ENABLED=false` yapın, özet satırını temizleyin ve `php artisan config:cache` çalıştırın. Komut satırıyla kurulum yapmak için `php artisan migrate --force`, `php artisan db:seed --force` ve `php artisan kristal:admin` komutlarını sırayla çalıştırın.

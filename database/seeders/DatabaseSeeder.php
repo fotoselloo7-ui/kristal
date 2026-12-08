@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
                 Content::firstOrCreate($key, $record);
             }
             SiteSetting::firstOrCreate(['key' => 'initial_content_installed'], ['value' => ['installed' => true]]);
+            $this->call(LegacyRedirectSeeder::class);
         });
     }
 }

@@ -1,0 +1,19 @@
+# Kristal Group · Yönetim kılavuzu
+
+Panel adresi sitenin HTTPS alan adı altında `/admin`. **Profil** bölümünden güncel parolanızla parola değiştirebilir ve TOTP ayarlarını yönetebilirsiniz. Kurtarma kodlarını parola kasasında tutun.
+
+| Menü | İşlem |
+|---|---|
+| Yönetim Merkezi | Yayımdaki içerikler, eksikler, talepler, lisans ve yedek durumunu görün. |
+| Ana Sayfa Yönetimi / Slider Yönetimi / Avantajlar | Mevcut bölümleri, slaytları ve avantajları düzenleyin. Sıra, yayın durumu ve ön izlemeyi kontrol edin. |
+| Kurumsal, Hizmetler, Ürünler, Uygulamalar, Projeler, Referanslar, Blog ve Katalog | İlgili listede kayıt oluşturun. Kapak, başlık, bağlam ve SEO alanlarını tamamlayın. Taslak ön izlemesini kontrol edip onaylanan kaydı yayımlayın. |
+| Medya Kütüphanesi | Dosya yükleyin, ALT metnini düzenleyin ve içeriğe kütüphaneden bağlayın. Kullanılan bir dosyayı silmek için önce ilgili bağlantıyı kaldırın veya dosyayı değiştirin. |
+| Marka ve Görünüm Ayarları | Onaylı logo, renk ve ölçü ayarlarını yönetin. Ön izlemeyi kullanın. Varsayılana dönüş yalnız marka tercihlerini sıfırlar. |
+| Menü Yönetimi / Dil Yönetimi | Menü bağlantılarını yayımdaki sayfalara yöneltin. Dil yayımlanmadan önce sistem metinlerini, içerikleri ve hedef adresleri tamamlayın. Ana sayfa ve formlar dil bazında ayrı koşullara tabidir. |
+| SEO Yönetim Merkezi | Eksik SEO kayıtlarına, sabit sayfalara, site haritasına ve 301 yönlendirmelerine ulaşın. Canonical ve indeksleme değişikliklerini yayımdaki sayfada doğrulayın. |
+| Teklif ve Mesajlar | Gelen talebi inceleyin, durumunu güncelleyin ve sonuçlandırın. |
+| Kullanıcılar ve Yetkiler | Editör hesabı oluşturun ve kanıtlanmış ihtiyaç kadar yetki verin. Ayrılan kullanıcıların erişimini kapatın. |
+| Yedekleme ve Sistem / SMTP Ayarları | SQL ve medya yedeklerini oluşturun, saklayın ve ayrı ortamda geri yükleyin. SMTP kaydını yetkili alıcıyla sınayın. |
+| Lisans Yönetimi | Alan adı ve lisans süresini kontrol edin. Merkezce doğrulanmış ürüne ait lisansla aktivasyon ve gerektiğinde manuel kontrol yapın. |
+
+Editör içerikleri ve medya kütüphanesini yönetebilir. Kullanıcılar, marka ayarları, talepler, SMTP, lisans ve yedekler yöneticiyle sınırlıdır. Proje görsellerini gerçek tesise ait oldukları ve kullanım izni doğrulandığında yükleyin. Müşteriye açık statik ön izleme onaylı demo içeriğini kullanır. Panel değişiklikleri canlı PHP sitesinde görülür.

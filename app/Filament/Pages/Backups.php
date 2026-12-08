@@ -36,6 +36,7 @@ class Backups extends Page
     {
         return [
             Action::make('createBackup')->label('SQL Yedeği Oluştur')->requiresConfirmation()
+                ->modalSubmitActionLabel('SQL yedeğini oluştur')
                 ->action(function (DatabaseBackup $backup): void {
                     abort_unless(static::canAccess(), 403);
                     try {
@@ -51,6 +52,7 @@ class Backups extends Page
                     }
                 }),
             Action::make('createMediaBackup')->label('Medya Yedeği Oluştur')->requiresConfirmation()
+                ->modalSubmitActionLabel('Medya yedeğini oluştur')
                 ->action(function (MediaBackup $backup): void {
                     abort_unless(static::canAccess(), 403);
                     try {

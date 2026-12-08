@@ -32,7 +32,8 @@ Referansa azami görsel sadakat: yakın ekran genişliğinde blok yükseklikleri
 3. Slider, menü ve diğer kontroller çalışır. Admin kaynakları ile başlık, açıklama, görsel, kart, CTA, sıra ve görünürlük veritabanından yönetilir; tasarım sabit bileşenlerde kalır. PROJECT.md kapsamının geri kalanını tamamla.
 4. 841px referans genişliğinde tam sayfa ekran görüntüsü ve 1440/1920/768/390/320px kontrolleri al. Referansla yan yana karşılaştır ve farkları gider; değişiklik ve test raporu ver. PHP runtime yoksa engeli açıkça belirt. Müşteriye ön izleme gönderilmeden gerçek içerik ve görseller onaylanır.
 
-## Hizmet kartları (8 Aralık 2026 kullanıcı onayı)
-- Ana sayfadaki Hizmet Alanlarımız kartlarında mevcut SVG ikonlar görselin üst iç kenarında yatay ortalanmış beyaz daire içinde siyah olarak gösterilir. Daireler eşit boyutlu ve responsive olmalıdır; başlık ve ok alt konumlarında kalır.
-- Fare üstüne geldiğinde kartın tüm çevresinde yönetilebilir marka vurgu rengi (`--cyan`, varsayılan turkuaz) ile ince çerçeve ve yumuşak dış ışık oluşur; klavye odağında da görünür vurgu vardır. Kart boyutu değişmez. Dokunmatik ekranlarda kalıcı hover efekti kullanılmaz.
+## Sabitlenen hizmet kartları
+- Kullanıcı onaylı temel sürüm `15efeb1`. Ana sayfadaki Hizmet Alanlarımız kartlarında siyah SVG ikonları, görselin üst iç kenarında yatay ortalanan beyaz daire içinde görünür. Daireler `clamp(30px, 3.5vw, 50px)` çapındadır ve ikonların stroke kalınlığı `1.5` değerindedir.
+- Normal durumda daire kenarında yönetilebilir marka vurgu renginde (`--cyan`, varsayılan turkuaz) hafif ışık vardır. Fare ile üzerine gelindiğinde kartın dış çerçevesiyle daire kenarı birlikte parlar. Aynı vurgu klavye odağında da görünür. Dokunmatik ekranda kalıcı hover uygulanmaz ve azaltılmış hareket tercihinde geçiş kapatılır.
+- Kart ve görsel ölçüsü ile başlık ve ok yerleşimi onaylı düzende kalır. Ana sayfa, alt sayfalar, logo ve mobil düzenler kullanıcı onayıyla değiştirilebilir.
 - Bu değişiklik yalnız ana sayfa hizmet kartlarına uygulanır; ürünler, referanslar ve diğer sayfalar korunur. PHP ve statik ön izleme CSS dosyaları eşleşir.
