@@ -26,6 +26,7 @@ class UserResource extends Resource
             TextInput::make('name')->label('Ad')->required()->maxLength(100),
             TextInput::make('email')->label('E-posta')->email()->required()->maxLength(254)->unique(ignoreRecord: true),
             TextInput::make('password')->label('Parola')->password()->autocomplete('new-password')->rule(Password::min(12))
+                ->hidden(fn (?User $record) => $record?->is(auth()->user()) ?? false)
                 ->maxLength(72)->required(fn (string $operation) => $operation === 'create')->dehydrated(fn ($state) => filled($state)),
             Select::make('cms_role')->label('Rol')->options(['editor' => 'Editör', 'viewer' => 'Panel erişimi yok'])
                 ->rules(['in:editor,viewer'])->required()->default('editor')->hidden(fn (?User $record) => $record?->is_admin ?? false),

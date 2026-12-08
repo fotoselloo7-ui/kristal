@@ -7,12 +7,14 @@ use App\Filament\Resources\Support\SeoFields;
 use App\Models\Content;
 use App\Support\Site;
 use App\Support\SiteSeo;
+use App\Support\SiteLanguages;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\Filter;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Validation\Rule;
@@ -29,7 +31,7 @@ class SeoResource extends Resource
 
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()->whereIn('type', SiteSeo::types())->where('locale', 'tr');
+        return parent::getEloquentQuery()->whereIn('type', SiteSeo::types());
     }
 
     public static function form(Schema $schema): Schema
@@ -46,12 +48,15 @@ class SeoResource extends Resource
     {
         return $table->columns([
             TextColumn::make('title')->label('Sayfa')->searchable(),
+            TextColumn::make('locale')->label('Dil')->formatStateUsing(fn (string $state) => SiteLanguages::options()[$state] ?? $state),
             TextColumn::make('type')->label('Tür')->formatStateUsing(fn ($state) => config('kristal.types')[$state] ?? $state),
-            TextColumn::make('slug')->label('Sayfa yolu')->formatStateUsing(fn (Content $record) => Site::pathFor($record))->searchable(),
+            TextColumn::make('slug')->label('Sayfa yolu')->formatStateUsing(fn (Content $record) =>
+                SiteLanguages::path(Site::pathFor($record), $record->locale, SiteLanguages::all()[$record->locale] ?? []))->searchable(),
             TextColumn::make('meta.seo_title')->label('SEO başlığı')->placeholder('Eksik'),
             TextColumn::make('meta.seo_description')->label('Açıklama')->placeholder('Eksik')->limit(55),
             TextColumn::make('meta.noindex')->label('Dizin')->getStateUsing(fn (Content $record) => ($record->meta['noindex'] ?? false) ? 'Kapalı' : 'Açık'),
         ])->filters([
+            SelectFilter::make('locale')->label('Dil')->options(fn () => SiteLanguages::options()),
             Filter::make('missing')->label('Başlığı veya açıklaması eksik')->query(fn (Builder $query) => $query->where(fn (Builder $query) => $query
                 ->whereNull('meta->seo_title')->orWhereNull('meta->seo_description')
                 ->orWhere('meta->seo_title', '')->orWhere('meta->seo_description', ''))),

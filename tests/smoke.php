@@ -19,7 +19,14 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
+use App\Support\SiteLanguages;
+use App\Support\NetveraClient;
+use App\Support\NetveraLicense;
+use App\Support\MediaOptimizer;
+use Livewire\Features\SupportFileUploads\FileUploadConfiguration;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Illuminate\Validation\ValidationException;
 
 foreach ([
@@ -151,6 +158,18 @@ check(str_ends_with($site->cover($draft), $newFile) && $site->coverAlt($draft) =
 $draft->update(['meta' => []]);
 $asset->delete();
 check(! Storage::disk('public')->exists($newFile), 'Unreferenced library media and file can be deleted');
+Storage::fake('tmp-for-tests');
+$temporary = FileUploadConfiguration::directory();
+Storage::disk('tmp-for-tests')->put($temporary.'/fixture.webp', file_get_contents(public_path('site/images/unit.webp')));
+$webp = MediaOptimizer::store(new TemporaryUploadedFile('fixture.webp', 'tmp-for-tests'));
+check(getimagesize(Storage::disk('public')->path($webp))['mime'] === 'image/webp', 'Media pipeline produces a valid WebP image');
+Storage::disk('tmp-for-tests')->put($temporary.'/renamed.jpg', '<html>Unsupported content with an image extension</html>');
+try {
+    MediaOptimizer::store(new TemporaryUploadedFile('renamed.jpg', 'tmp-for-tests'));
+    check(false, 'A fake extension must be rejected');
+} catch (ValidationException) {
+    check(true, 'Media pipeline rejects an invalid image body despite a JPG extension');
+}
 
 SiteSetting::create(['key' => 'seo_pages', 'value' => ['/iletisim' => [
     'seo_title' => 'İletişim SEO testi', 'seo_description' => 'Özel açıklama',
@@ -174,3 +193,87 @@ preg_match('~<script type="application/ld\+json">(.*?)</script>~s', $ld, $match)
 check(isset($match[1]) && json_decode($match[1], true)['@type'] === 'Service', 'Service JSON-LD is valid');
 check(str_contains($perform('/robots.txt')->getContent(), 'Sitemap: http://localhost/sitemap.xml'), 'robots.txt advertises the sitemap');
 check($perform('/kurulum')->getStatusCode() === 404, 'Web installer disabled by default');
+
+check($perform('/en/services')->getStatusCode() === 404, 'Foreign locale starts unpublished');
+$localeSettings = SiteSetting::create(['key' => SiteLanguages::SETTING, 'value' => [
+    'en' => ['enabled' => true, 'forms' => true],
+    'de' => ['enabled' => true],
+    'ru' => ['enabled' => true],
+]]);
+foreach (['en' => 'cooling-check', 'de' => 'kaelte-test', 'ru' => 'test-ohlazhdeniya'] as $locale => $slug) {
+    Content::create([
+        'type' => 'service', 'locale' => $locale, 'slug' => $slug, 'title' => '<script>Fixture content</script>',
+        'meta' => ['translation_of' => $published->id], 'status' => 'published',
+    ]);
+}
+Content::create(['type' => 'post', 'locale' => 'en', 'slug' => 'hidden-translation', 'title' => 'Hidden draft', 'status' => 'draft']);
+check($perform('/en')->getStatusCode() === 404, 'Untranslated foreign homepage returns 404');
+check($perform('/en/blog/hidden-translation')->getStatusCode() === 404, 'Draft foreign detail is hidden');
+$localizedPaths = ['/en/services/cooling-check', '/de/leistungen/kaelte-test', '/ru/uslugi/test-ohlazhdeniya'];
+foreach ($localizedPaths as $path) {
+    $response = $perform($path);
+    $html = $response->getContent();
+    $locale = substr($path, 1, 2);
+    check($response->getStatusCode() === 200 && str_contains($html, '<html lang="'.$locale.'">')
+        && str_contains($html, 'rel="canonical" href="http://localhost'.$path.'"')
+        && str_contains($html, 'hreflang="tr" href="http://localhost/hizmetler/yeni-sogutma"')
+        && ! str_contains($html, '<script>Fixture content</script>')
+        && str_contains($html, '&lt;script&gt;Fixture content&lt;/script&gt;'), 'Localized detail, hreflang, canonical and Blade escaping '.$path);
+}
+$sitemap = $perform('/sitemap.xml')->getContent();
+check(simplexml_load_string($sitemap) !== false && str_contains($sitemap, 'xhtml:link rel="alternate" hreflang="de"')
+    && str_contains($sitemap, '/ru/uslugi/test-ohlazhdeniya') && ! str_contains($sitemap, 'hidden-translation'), 'Sitemap contains public translations and matching alternate links');
+check(str_contains($perform('/en/contact')->getContent(), 'Full name') && $perform('/de/kontakt')->getStatusCode() === 404,
+    'Localized form labels require a published form translation');
+$translated = Content::where('slug', 'cooling-check')->firstOrFail();
+$translated->update(['slug' => 'cooling-new', 'meta' => ['translation_of' => $published->id, 'canonical' => '/en/services/cooling-new']]);
+check($perform('/en/services/cooling-check')->headers->get('Location') === 'http://localhost/en/services/cooling-new'
+    && str_contains($perform('/en/services/cooling-new')->getContent(), 'href="http://localhost/en/services/cooling-new"'),
+    'Localized URL edits keep 301 and support an explicit translated canonical');
+$localeSettings->update(['value' => ['en' => ['enabled' => false]]]);
+check($perform('/en/services/cooling-new')->getStatusCode() === 404
+    && ! str_contains($perform('/sitemap.xml')->getContent(), '/en/services/'), 'Disabling a language hides its pages and sitemap URLs');
+check(SiteController::homeView(new Site(preview: true))->render() === $demo, 'Static preview ignores live translations');
+
+$license = app(NetveraLicense::class);
+$network = [];
+$reply = ['license_status' => 'active', 'license_type' => 'Lifetime'];
+$httpStatus = 200;
+Http::preventStrayRequests();
+Http::fake([NetveraClient::BASE.'*' => function ($request) use (&$network, &$reply, &$httpStatus) {
+    $network[] = [$request->url(), $request['domain'], $request['install_id']];
+
+    return Http::response($reply, $httpStatus);
+}]);
+check($license->activate('FIXTURE-KEY-ONLY') === 'product_unconfirmed' && $network === [], 'Missing product code sends no live request');
+config(['kristal.license_product' => 'fixture-mock-product', 'app.url' => 'http://localhost']);
+check($license->activate('FIXTURE-KEY-ONLY') === 'active' && $network[0][0] === NetveraClient::BASE.'activate'
+    && $network[0][1] === 'localhost' && strlen($network[0][2]) === 32, 'Mock activation binds a unique installation and domain');
+$stored = SiteSetting::where('key', 'netvera_license')->value('value');
+check(! str_contains(json_encode($stored), 'FIXTURE-KEY-ONLY') && $license->details()['kind'] === 'lifetime', 'Mock key is encrypted and lifetime is recorded');
+check($license->check() === 'active' && count($network) === 1, 'Verification cache does not call the mock again within 24 hours');
+$reply = ['license_status' => 'revoked'];
+$httpStatus = 403;
+check($license->check(force: true) === 'revoked', 'Explicit revocation is applied');
+$reply = [];
+$httpStatus = 503;
+check($license->check(force: true) === 'unreachable' && $license->details()['status'] !== 'grace', 'An outage cannot restore an explicitly revoked license');
+check($perform('/')->getStatusCode() === 503 && $perform('/admin/login')->getStatusCode() === 200,
+    'Rejected license gates the public site while leaving the login screen available');
+$reply = ['license_status' => 'active', 'license_type' => 'term', 'expires_at' => now()->addDays(10)->toIso8601String()];
+$httpStatus = 200;
+check($license->activate('FIXTURE-KEY-ONLY') === 'active' && $license->details()['kind'] === 'term', 'Mock limited license records expiry');
+$reply = [];
+$httpStatus = 503;
+check($license->check(force: true) === 'grace' && $network[0][2] === $network[count($network) - 1][2], 'Outage tolerance uses the verified installation');
+\Illuminate\Support\Carbon::setTestNow(now()->addHours(72));
+check($license->details()['status'] === 'unreachable' && $license->check(force: true) === 'unreachable', 'Outage tolerance ends after 72 hours');
+\Illuminate\Support\Carbon::setTestNow();
+$reply = ['success' => true];
+$httpStatus = 200;
+check($license->deactivate() === 'deactivated' && ! $license->details()['hasKey'], 'Confirmed mock deactivation clears the secret');
+config(['kristal.license_product' => null]);
+$app->instance('env', 'production');
+check($perform('/')->getStatusCode() === 503 && $perform('/admin/login')->getStatusCode() === 200,
+    'Production does not expose an unconfigured site and preserves admin recovery');
+$app->instance('env', 'testing');

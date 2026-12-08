@@ -6,7 +6,7 @@
             $site = new \App\Support\Site(path: '/404', offline: true);
         }
     }
-    $title = 'Sayfa bulunamadı';
+    $title = $site->text('not_found');
     $noindex = true;
 @endphp
 @extends('layouts.subpage')
@@ -15,11 +15,13 @@
     <div class="container">
         <header class="page-heading">
             <p class="kicker">404</p>
-            <h1>Sayfa bulunamadı</h1>
+            <h1>{{ $title }}</h1>
         </header>
         <div class="page-panel empty-collection">
-            <p>Aradığınız sayfa taşınmış veya kaldırılmış olabilir.</p>
-            <a class="button button-primary" href="{{ $site->link('/') }}">Ana Sayfa <x-site-icon name="arrow-right" /></a>
+            <p>{{ $site->text('not_found_body') }}</p>
+            @if($site->canLink('/') || $site->canLink('/site-haritasi'))
+            <a class="button button-primary" href="{{ $site->link('/') }}">{{ $site->text('search_home') }} <x-site-icon name="arrow-right" /></a>
+            @endif
         </div>
     </div>
 </div>

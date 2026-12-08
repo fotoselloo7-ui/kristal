@@ -13,7 +13,7 @@ abstract class ManageContents extends ManageRecords
             CreateAction::make()->label('Yeni kayıt')->databaseTransaction()->mutateDataUsing(function (array $data): array {
                 $resource = static::getResource();
                 $data['type'] = $resource::contentType();
-                $data['locale'] = $resource::usesFixedStructure() ? 'tr' : ($data['locale'] ?? 'tr');
+                $data['locale'] ??= 'tr';
 
                 return $data;
             }),

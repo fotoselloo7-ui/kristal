@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Content;
 use App\Support\BrandAppearance;
 use App\Support\Site;
+use App\Support\SiteLanguages;
 use App\Support\SiteSeo;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
@@ -43,6 +44,7 @@ class SiteController
     public static function collectionView(Site $site, string $type, ?string $category = null): View
     {
         [$slug, $title] = config("kristal.collections.{$type}");
+        $title = $site->text('collection_'.$type);
         $items = $site->records($type);
         $categories = $site->records($type.'-category');
         $selected = null;
@@ -82,19 +84,19 @@ class SiteController
             $overlays = [$content];
             if ($content->type !== 'section') {
                 $container = $content->type === 'slide' ? 'hero' : ($content->meta['placement'] ?? 'benefits');
-                if ($definition = Content::where('type', 'section')->where('locale', 'tr')->where('slug', $container)->first()) {
+                if ($definition = Content::where('type', 'section')->where('locale', $content->locale)->where('slug', $container)->first()) {
                     $overlays[] = $definition;
                 }
             }
-            $view = self::homeView(new Site(overlays: $overlays))->with([
+            $view = self::homeView(new Site(overlays: $overlays, locale: $content->locale))->with([
                 'noindex' => true, 'previewSlide' => $content->type === 'slide' ? $content->slug : null,
             ]);
         } elseif (in_array($content->type, ['service-category', 'product-category'], true)) {
-            $view = self::collectionView(new Site(path: Site::pathFor($content), overlays: [$content]), explode('-', $content->type)[0], $content->slug)
+            $view = self::collectionView(new Site(path: Site::pathFor($content), overlays: [$content], locale: $content->locale), explode('-', $content->type)[0], $content->slug)
                 ->with('noindex', true);
         } else {
             abort_unless(array_key_exists($content->type, config('kristal.collections')), 404);
-            $view = self::detailView(new Site(path: Site::pathFor($content)), $content, true);
+            $view = self::detailView(new Site(path: Site::pathFor($content), locale: $content->locale), $content, true);
         }
 
         return response($view)->header('Cache-Control', 'private, no-store');
@@ -103,6 +105,7 @@ class SiteController
     public static function detailView(Site $site, Content $record, bool $noindex = false): View
     {
         [$collectionSlug, $collectionName] = config("kristal.collections.{$record->type}");
+        $collectionName = $site->text('collection_'.$record->type);
         $meta = $record->meta ?? [];
         $related = $site->content->filter(fn (Content $item) => in_array($item->id, $meta['related'] ?? []) && array_key_exists($item->type, config('kristal.collections')));
         $cover = $site->cover($record);
@@ -136,7 +139,7 @@ class SiteController
     public static function contactView(Site $site): View
     {
         $quote = $site->path === '/teklif';
-        $title = $quote ? 'Teklif Al' : 'İletişim';
+        $title = $site->text($quote ? 'search_quote' : 'search_contact');
         $schema = [
             '@context' => 'https://schema.org',
             '@type' => $quote ? 'WebPage' : 'ContactPage',
@@ -146,13 +149,13 @@ class SiteController
 
         return view('site.contact', [
             'site' => $site, 'title' => $title, 'quote' => $quote, 'schema' => $schema,
-            'description' => $quote ? 'Soğutma projeniz için teklif isteyin.' : 'Kristal Group ile iletişime geçin.',
+            'description' => $site->text($quote ? 'quote_intro' : 'contact_intro'),
         ]);
     }
 
     public static function directoryView(Site $site): View
     {
-        return view('site.directory', ['site' => $site, 'title' => 'Site Haritası']);
+        return view('site.directory', ['site' => $site, 'title' => $site->text('search_map')]);
     }
 
     public function directory(): View
@@ -162,32 +165,47 @@ class SiteController
 
     public function sitemap(): Response
     {
-        $site = new Site();
-        $pages = collect(['/' => null, '/iletisim' => null, '/teklif' => null, '/site-haritasi' => null]);
-        foreach (config('kristal.collections') as $type => [$slug]) {
-            if ($site->records($type)->isNotEmpty()) {
-                $pages->put('/'.$slug, null);
-            }
-        }
-        foreach ($site->content as $record) {
-            if (in_array($record->type, SiteSeo::types(), true)) {
-                $pages->put($site->recordPath($record), $record);
-            }
-        }
-
         $xml = new XMLWriter();
         $xml->openMemory();
         $xml->startDocument('1.0', 'UTF-8');
         $xml->startElementNs(null, 'urlset', 'http://www.sitemaps.org/schemas/sitemap/0.9');
-        $staticSeo = SiteSeo::staticValues();
-        foreach ($pages as $path => $record) {
-            $metadata = $record?->meta ?? $staticSeo[$path] ?? [];
-            if (! empty($metadata['noindex']) || (SiteSeo::validCanonical($metadata['canonical'] ?? null) && $metadata['canonical'] !== $path)) {
+        $xml->writeAttribute('xmlns:xhtml', 'http://www.w3.org/1999/xhtml');
+        $languages = SiteLanguages::all();
+        $sites = $seo = [];
+        foreach ($languages as $locale => $language) {
+            if (! SiteLanguages::published($locale, $language)) {
                 continue;
             }
-            $xml->startElement('url');
-            $xml->writeElement('loc', $site->link($path));
-            $xml->endElement();
+            $sites[$locale] = new Site(locale: $locale, languages: $languages);
+            $seo[$locale] = SiteSeo::staticValues($locale);
+        }
+        foreach ($sites as $locale => $site) {
+            foreach ($site->pages() as $path => $record) {
+                if ($locale === 'tr' && $record === null && $path !== '/' && array_key_exists($path, SiteSeo::paths())) {
+                    $collection = collect(config('kristal.collections'))->search(fn (array $entry) => '/'.$entry[0] === $path);
+                    if ($collection !== false && $site->records($collection)->isEmpty()) {
+                        continue;
+                    }
+                }
+                if (SiteSeo::indexable($path, $locale, $record, $seo[$locale])) {
+                    $xml->startElement('url');
+                    $xml->writeElement('loc', $site->link($path));
+                    if (count($sites) > 1) {
+                        $alternates = $site->languageLinks($record, indexedOnly: true, pagePath: $path, sites: $sites, seo: $seo);
+                        if (count($alternates) > 1 && isset($alternates['tr'])) {
+                            $alternates['x-default'] = $alternates['tr'];
+                        }
+                        foreach (count($alternates) > 1 ? $alternates : [] as $code => $alternate) {
+                            $xml->startElement('xhtml:link');
+                            $xml->writeAttribute('rel', 'alternate');
+                            $xml->writeAttribute('hreflang', $code);
+                            $xml->writeAttribute('href', $alternate['href']);
+                            $xml->endElement();
+                        }
+                    }
+                    $xml->endElement();
+                }
+            }
         }
         $xml->endDocument();
 

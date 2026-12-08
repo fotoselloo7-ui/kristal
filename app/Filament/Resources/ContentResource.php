@@ -6,6 +6,8 @@ use App\Filament\Resources\Support\SeoFields;
 use App\Models\Content;
 use App\Models\MediaAsset;
 use App\Support\Site;
+use App\Support\SiteLanguages;
+use App\Support\SiteSeo;
 use Closure;
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
@@ -48,7 +50,7 @@ abstract class ContentResource extends Resource
     {
         $query = parent::getEloquentQuery()->where('type', static::contentType());
 
-        return static::usesFixedStructure() ? $query->where('locale', 'tr') : $query;
+        return $query;
     }
 
     public static function usesFixedStructure(): bool
@@ -70,11 +72,10 @@ abstract class ContentResource extends Resource
 
         return $schema->components([
             Section::make('İçerik')->columns(2)->schema([
-                Select::make('locale')->label('Dil')->options(config('kristal.locales'))->required()->default('tr')
-                    ->rules(['in:tr,en'])->live()->disabledOn('edit')->visible(! static::usesFixedStructure()),
+                Select::make('locale')->label('Dil')->options(fn () => SiteLanguages::options())->required()->default('tr')
+                    ->live()->disabledOn('edit'),
                 Select::make('status')->label('Durum')
-                    ->options(fn (Get $get, ?Content $record) => ($record?->locale ?? $get('locale')) === 'en'
-                        ? ['draft' => 'Taslak / gizli'] : ['draft' => 'Taslak / gizli', 'published' => 'Yayında'])
+                    ->options(['draft' => 'Taslak / gizli', 'published' => 'Yayında'])
                     ->required()->default('draft')->rules(['in:draft,published']),
                 TextInput::make('title')->label('Başlık')->required()->maxLength(125),
                 TextInput::make('slug')->label('URL kısa adı')->required()->maxLength(125)
@@ -94,8 +95,19 @@ abstract class ContentResource extends Resource
                 Textarea::make('excerpt')->label('Kısa açıklama')->maxLength(500)->columnSpanFull(),
                 Textarea::make('body')->label('İçerik metni')->maxLength(35000)->rows(5)->columnSpanFull()->visible($hasPublicPage),
                 Select::make('meta.category')->label('Kategori')
-                    ->options(fn (): array => Content::where('type', $type.'-category')->where('locale', 'tr')->pluck('title', 'slug')->all())
+                    ->options(fn (Get $get, ?Content $record): array => Content::where('type', $type.'-category')
+                        ->where('locale', $record?->locale ?? $get('locale') ?? 'tr')->pluck('title', 'slug')->all())
                     ->visible(in_array($type, ['service', 'product'], true)),
+                Select::make('meta.translation_of')->label('Türkçe kaynak sayfa')->searchable()
+                    ->visible(fn (Get $get, ?Content $record) => in_array($type, SiteSeo::types(), true) && ($record?->locale ?? $get('locale') ?? 'tr') !== 'tr')
+                    ->options(function (Get $get, ?Content $record) use ($type): array {
+                        $taken = Content::where('type', $type)->where('locale', $record?->locale ?? $get('locale'))
+                            ->when($record, fn ($query) => $query->whereKeyNot($record->id))->pluck('meta')
+                            ->map(fn ($meta) => $meta['translation_of'] ?? null)->filter();
+
+                        return Content::where('type', $type)->where('locale', 'tr')->whereNotIn('id', $taken)
+                            ->orderBy('title')->pluck('title', 'id')->all();
+                    }),
             ]),
             Section::make('Ana sayfa ve bağlantılar')->columns(2)->visible(static::usesFixedStructure())->schema([
                 TextInput::make('meta.kicker')->label('Üst başlık')->maxLength(90)->visible(in_array($type, ['section', 'slide'], true)),
@@ -167,12 +179,13 @@ abstract class ContentResource extends Resource
     {
         return $table->columns([
             TextColumn::make('title')->label('Başlık')->searchable()->sortable(),
-            TextColumn::make('locale')->label('Dil')->formatStateUsing(fn ($state) => config('kristal.locales')[$state] ?? $state)->visible(! static::usesFixedStructure()),
+            TextColumn::make('locale')->label('Dil')->formatStateUsing(fn ($state) => SiteLanguages::options()[$state] ?? $state),
             TextColumn::make('status')->label('Durum')->badge()->formatStateUsing(fn ($state) => $state === 'published' ? 'Yayında' : 'Taslak'),
             TextColumn::make('sort_order')->label('Sıra')->sortable(),
         ])->defaultSort('sort_order')->reorderable('sort_order', static::usesFixedStructure())
             ->filters([
-                SelectFilter::make('locale')->label('Dil')->options(config('kristal.locales'))->visible(! static::usesFixedStructure()),
+                SelectFilter::make('locale')->label('Dil')->options(fn () => SiteLanguages::options())
+                    ->default(static::usesFixedStructure() ? 'tr' : null),
                 SelectFilter::make('status')->label('Durum')->options(['draft' => 'Taslak', 'published' => 'Yayında']),
             ])->recordActions([
                 Action::make('preview')->label('Ön izle')->url(fn (Content $record) => route('content.preview', $record))

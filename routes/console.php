@@ -3,10 +3,13 @@ use App\Models\User;
 use App\Http\Controllers\SiteController;
 use App\Support\Site;
 use App\Support\DatabaseBackup;
+use App\Support\CpanelPackage;
 use App\Support\MediaBackup;
+use App\Support\NetveraLicense;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Schedule;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rules\Password;
@@ -68,3 +71,16 @@ Artisan::command('kristal:install-token', function () {
     $this->line('Tek kullanımlık kurulum kodu: '.$token);
     $this->line("KRISTAL_INSTALL_TOKEN_HASH='".Hash::make($token)."'");
 })->purpose('İlk kurulum için rastgele bir erişim kodu ve özetini üret');
+
+Artisan::command('kristal:license-check {--force}', function (NetveraLicense $license) {
+    $status = $license->check((bool) $this->option('force'));
+    $this->line($license->statusMessage());
+
+    return in_array($status, ['active', 'grace', 'not_configured', 'product_unconfirmed'], true) ? 0 : 1;
+})->purpose('Süresi gelen NetVera lisans kontrolünü çalıştır');
+
+Schedule::command('kristal:license-check')->everyFifteenMinutes()->withoutOverlapping();
+
+Artisan::command('kristal:package {--composer=composer : Composer çalıştırılabilir dosyası veya .phar yolu}', function (CpanelPackage $package) {
+    $this->info($package->build((string) $this->option('composer'), fn (string $step) => $this->line($step)));
+})->purpose('Üretim bağımlılıkları ve derlenmiş varlıklarla özel cPanel ZIP paketi hazırla');

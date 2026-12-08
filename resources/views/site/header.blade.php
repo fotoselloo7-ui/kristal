@@ -1,5 +1,5 @@
 @php
-    $menu = $site->records('menu');
+    $menu = $site->records('menu')->filter(fn ($item) => $site->canLink($item->meta['link'] ?? '/'));
     $submenus = [
         '/kurumsal' => $site->records('page'),
         '/hizmetler' => $site->records('service-category'),
@@ -19,15 +19,16 @@
         @elseif($domain = $site->setting('domain'))
             <span class="topbar-end"><x-site-icon name="globe" />{{ $domain }}</span>
         @endif
+        @include('site.language-chooser')
     </div>
 </div>
 <header class="site-header">
     <div class="container header-inner">
-        <a class="brand" href="{{ $site->link('/') }}" aria-label="Kristal Group anasayfa">
+        <a class="brand" href="{{ $site->link('/') }}" aria-label="{{ $site->locale === 'tr' ? 'Kristal Group anasayfa' : 'Kristal Group · '.$site->text('home') }}">
             @include('site.brand-image', ['position' => 'header'])
         </a>
-        <button class="menu-toggle" type="button" aria-label="Ana menüyü aç" aria-expanded="false" aria-controls="main-navigation"><x-site-icon name="menu" /></button>
-        <nav id="main-navigation" class="main-nav" aria-label="Ana menü">
+        <button class="menu-toggle" type="button" aria-label="{{ $site->text('nav_open') }}" @if($site->locale !== 'tr') data-open-label="{{ $site->text('nav_open') }}" data-close-label="{{ $site->text('nav_close') }}" @endif aria-expanded="false" aria-controls="main-navigation"><x-site-icon name="menu" /></button>
+        <nav id="main-navigation" class="main-nav" aria-label="{{ $site->text('nav') }}">
             @foreach($menu as $item)
                 @php
                     $link = $item->meta['link'] ?? '/';
@@ -49,6 +50,6 @@
                 @endif
             @endforeach
         </nav>
-        <a class="button button-primary header-cta" href="{{ $site->link('/teklif') }}">TEKLİF AL <x-site-icon name="arrow-right" /></a>
+        @if($site->canLink('/teklif'))<a class="button button-primary header-cta" href="{{ $site->link('/teklif') }}">{{ $site->text('quote_cta') }} <x-site-icon name="arrow-right" /></a>@endif
     </div>
 </header>

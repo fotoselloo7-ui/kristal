@@ -1,12 +1,25 @@
 const header = document.querySelector('.site-header');
 const menuToggle = header?.querySelector('.menu-toggle');
 const navigation = header?.querySelector('.main-nav');
+const languages = document.querySelector('.language-chooser');
+
+if (languages) {
+    document.addEventListener('click', (event) => {
+        if (!languages.contains(event.target)) languages.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && languages.open) {
+            languages.open = false;
+            languages.querySelector('summary')?.focus();
+        }
+    });
+}
 
 if (menuToggle && navigation) {
     header.classList.add('js-enabled');
     const setMenu = (open) => {
         menuToggle.setAttribute('aria-expanded', String(open));
-        menuToggle.setAttribute('aria-label', open ? 'Ana menüyü kapat' : 'Ana menüyü aç');
+        menuToggle.setAttribute('aria-label', open ? (menuToggle.dataset.closeLabel || 'Ana menüyü kapat') : (menuToggle.dataset.openLabel || 'Ana menüyü aç'));
         navigation.classList.toggle('is-open', open);
         if (!open) {
             navigation.querySelectorAll('details[open]').forEach((item) => { item.open = false; });
@@ -84,6 +97,7 @@ if (consent) {
     const settings = document.querySelector('[data-consent-settings]');
     let trackingLoaded = false;
     let preference;
+    let pageviewSent = false;
     try { preference = localStorage.getItem(storageKey); } catch { preference = null; }
 
     const storageChoices = {
@@ -99,6 +113,7 @@ if (consent) {
             return;
         }
         const ids = [consent.dataset.analytics, consent.dataset.ads].filter(Boolean);
+        if (ids.length === 0) return;
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () { window.dataLayer.push(arguments); };
         window.gtag('consent', 'default', storageChoices);
@@ -110,9 +125,36 @@ if (consent) {
         document.head.append(script);
         trackingLoaded = true;
     };
+    const metric = (event) => {
+        if (!consent.dataset.metrics) return Promise.resolve(false);
+        const body = new URLSearchParams({event, _token: consent.dataset.csrf});
+        return fetch(consent.dataset.metrics, {method:'POST', body, credentials:'same-origin', keepalive:true})
+            .then(response => response.ok).catch(() => false);
+    };
+    const measure = async () => {
+        if (!pageviewSent && await metric('grant') && preference === 'granted') {
+            pageviewSent = true;
+            await metric('pageviews');
+        }
+    };
+    if (navigator.globalPrivacyControl === true && preference === 'granted') {
+        preference = 'denied';
+        metric('revoke');
+    }
+    document.addEventListener('click', (event) => {
+        const link = event.target.closest('a[href]');
+        if (!link || preference !== 'granted' || !pageviewSent) return;
+        if (link.protocol === 'tel:') metric('phone');
+        else if (link.hostname === 'wa.me' || link.hostname === 'api.whatsapp.com') metric('whatsapp');
+        else if (link.href === consent.dataset.quote) metric('quote');
+        else if (link.href === consent.dataset.contact) metric('contact');
+    });
 
     consent.hidden = ['granted', 'denied'].includes(preference);
-    if (preference === 'granted') loadTracking();
+    if (preference === 'granted') {
+        loadTracking();
+        measure();
+    }
     settings?.addEventListener('click', () => {
         consent.hidden = false;
         consent.querySelector('[data-consent-choice]')?.focus();
@@ -120,9 +162,16 @@ if (consent) {
     consent.addEventListener('click', (event) => {
         const button = event.target.closest('[data-consent-choice]');
         if (!button) return;
-        const next = button.dataset.consentChoice;
+        const next = navigator.globalPrivacyControl === true ? 'denied' : button.dataset.consentChoice;
+        preference = next;
         try { localStorage.setItem(storageKey, next); } catch { /* Choice applies to the current page. */ }
-        if (next === 'granted') loadTracking();
+        if (next === 'granted') {
+            loadTracking();
+            if (pageviewSent) metric('grant');
+            else measure();
+        } else {
+            metric('revoke');
+        }
         if (next === 'denied' && trackingLoaded) {
             if (consent.dataset.analytics) window['ga-disable-' + consent.dataset.analytics] = true;
             window.gtag('consent', 'update', {

@@ -5,6 +5,7 @@ namespace App\Filament\Pages;
 use App\Filament\Resources\Support\SeoFields;
 use App\Models\SiteSetting;
 use App\Support\SiteSeo;
+use App\Support\SiteLanguages;
 use Filament\Forms\Components\Select;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
@@ -23,6 +24,8 @@ class StaticSeo extends Page
 
     #[Locked]
     public ?string $pagePath = null;
+    #[Locked]
+    public string $locale = 'tr';
     public array $data = [];
 
     public static function canAccess(): bool
@@ -38,7 +41,7 @@ class StaticSeo extends Page
 
     public function form(Schema $schema): Schema
     {
-        $saved = SiteSeo::staticValues();
+        $saved = SiteSeo::staticValues($this->locale);
         $pages = collect(SiteSeo::paths())->map(function (string $title, string $path) use ($saved): string {
             $meta = $saved[$path] ?? [];
 
@@ -47,11 +50,18 @@ class StaticSeo extends Page
         })->all();
 
         return $schema->statePath('data')->components([
+            Select::make('locale')->label('Dil')->options(fn () => SiteLanguages::options())->required()->live()
+                ->afterStateUpdated(function (?string $state): void {
+                    if (isset(SiteLanguages::options()[$state])) {
+                        $this->locale = $state;
+                        $this->loadPath($this->pagePath ?? '/');
+                    }
+                }),
             Select::make('path')->label('Sayfa')->options($pages)->required()
                 ->live()->afterStateUpdated(fn (?string $state) => $this->loadPath($state)),
             Section::make('Arama ve paylaşım')->columns(2)->schema(SeoFields::make(
                 'meta',
-                fn (string $file): bool => $file === (SiteSeo::staticValues()[$this->pagePath]['og_image'] ?? null),
+                fn (string $file): bool => $file === (SiteSeo::staticValues($this->locale)[$this->pagePath]['og_image'] ?? null),
             )),
         ]);
     }
@@ -63,16 +73,16 @@ class StaticSeo extends Page
             return;
         }
         $this->pagePath = $path;
-        $this->form->fill(['path' => $path, 'meta' => SiteSeo::staticValues()[$path] ?? []]);
+        $this->form->fill(['path' => $path, 'locale' => $this->locale, 'meta' => SiteSeo::staticValues($this->locale)[$path] ?? []]);
     }
 
     public function save(): void
     {
         abort_unless(static::canAccess(), 403);
         $data = $this->form->getState();
-        abort_unless($data['path'] === $this->pagePath && array_key_exists($data['path'], SiteSeo::paths()), 422);
+        abort_unless($data['locale'] === $this->locale && $data['path'] === $this->pagePath && array_key_exists($data['path'], SiteSeo::paths()), 422);
         DB::transaction(function () use ($data): void {
-            $row = SiteSetting::firstOrCreate(['key' => 'seo_pages'], ['value' => []]);
+            $row = SiteSetting::firstOrCreate(['key' => SiteSeo::settingKey($this->locale)], ['value' => []]);
             $row = SiteSetting::whereKey($row->id)->lockForUpdate()->firstOrFail();
             $value = $row->value ?? [];
             $value[$data['path']] = $data['meta'] ?? [];

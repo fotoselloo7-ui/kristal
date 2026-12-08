@@ -4,7 +4,12 @@
 
 - MultiPHP Manager üzerinden alan adının PHP sürümünü 8.3 veya üzeri seçin. PHP CLI ve web sürümlerinin eşleştiğini kontrol edin. Gerekli eklentiler curl, DOM, Fileinfo, GD (WebP desteğiyle), Intl, Mbstring, OpenSSL, PDO MySQL, XML, XMLWriter ve ZIP.
 - Laravel proje dizinini örneğin `/home/HESAP/apps/kristal` altında tutun. Alan adının Document Root değerini `/home/HESAP/apps/kristal/public` olarak ayarlayın. cPanel ana alan adının Document Root alanını kilitliyorsa hosting sağlayıcısından bu eşlemeyi yapmasını isteyin. [cPanel alan adı dizinleri](https://docs.cpanel.net/knowledge-base/cpanel-product/how-domains-serve-content/)
-- Proje kökünde `composer install --no-dev --optimize-autoloader`, ardından `php artisan storage:link` çalıştırın. PHP kullanıcısına `storage/` ve `bootstrap/cache/` yazma yetkisi verin. HTTPS sertifikasını etkinleştirin.
+- Hazır ZIP kullanılıyorsa arşivi proje köküne çıkarın ve `php artisan storage:link` çalıştırın. Kaynak depodan kurulumda önce `composer install --no-dev --optimize-autoloader` çalıştırın. HTTPS sertifikasını etkinleştirin.
+- cPanel arşiv açıcı izinleri uygulamıyorsa dosya sahibini cPanel hesabı olarak ayarlayın. Uygulama dosyaları 0644, normal dizinler 0755, `storage/` ve `bootstrap/cache/` 0750, `storage/app/private/` 0700, gerçek `.env` 0600 olmalıdır. Farklı PHP kullanıcılarıyla çalışan hostinglerde sağlayıcının önerdiği sahiplik ve yetkileri kullanın.
+
+## Hazır ZIP üretimi
+
+Geliştirme veya derleme makinesinde `php artisan kristal:package` çalıştırın. Composer PATH üzerinde yoksa `--composer=/tam/yol/composer.phar` verin. Komut kilitli üretim bağımlılıklarını ve Filament varlıklarını ayrı bir çalışma dizininde hazırlar. Çıktı `storage/app/private/releases/` altına yazılır. Arşivde hazır `vendor/`, kaynak dosyaları, derlenmiş statik dosyalar, tek SQL şeması ve örnek ortam yapılandırması bulunur.
 
 ## Temiz kurulum
 
@@ -23,4 +28,12 @@ Panelden veya komut satırından `php artisan kristal:backup` ve `php artisan kr
 
 ## NetVera lisansı
 
-NetVera tarafından onaylanan sözleşme geldiğinde uygulamanın `App\Contracts\LicenseAdapter` bağına gerçek bağdaştırıcıyı kaydedin. **Yedekleme ve Sistem** ekranı bu bağın durum metnini gösterir. Varsayılan kurulum lisans için ağ isteği göndermez. Uzak protokol, kimlik doğrulama ve lisans kuralları doğrulanmış sözleşme üzerinden eklenir.
+Laravel istemcisi referanstaki `/api/v1/activate`, `/api/v1/verify` ve `/api/v1/deactivate` istek sözleşmesini kullanır. Kristal Group veya Corporate CMS ürün kodunu NetVera operatörü ile doğrulayın ve yalnız doğrulandıktan sonra özel `.env` dosyasına `NETVERA_LICENSE_PRODUCT` olarak girin. `APP_URL` gerçek HTTPS alan adını içermelidir. Yönetici **Lisans Yönetimi** ekranından lisansı etkinleştirir. [NetVera referans istemcisi](https://github.com/fotoselloo7-ui/smm-panel-yazilimi/blob/5e637753cb4bea1f019b9adea7511d448266df68/application/libraries/Netvera_license.php)
+
+cPanel cron üzerinden her 15 dakikada bir proje kökünde `php artisan schedule:run` komutunu çalıştırın. Başarılı kontrolden sonra sonraki kontrol 24 saat içinde yapılır. Geçici sunucu hatasında 72 saatlik süre son başarılı doğrulamadan hesaplanır ve lisansın bitiş tarihini aşmaz. Açık ret veya iptal toleransı sona erdirir. Üretimde halka açık PHP sayfaları doğrulanmış lisans ister. Yönetim girişi ve lisans ekranı kurtarma için erişilebilir kalır. GitHub Pages lisans istemcisinden bağımsızdır.
+
+## Diller ve isteğe bağlı ölçüm
+
+Türkçe kök adresleri kullanır. Dil Yönetimi'nde yabancı dili yayımlayın, sonra ilgili dilin içeriklerini kendi yönetim menülerinden yayımlayın. İçerikteki **Türkçe kaynak sayfa** alanı aynı sayfanın hreflang bağlantısını kurar. Türkçe dışındaki ana sayfa için yayımlanmış menü, hero bölümü ve slayt gerekir. Teklif ve iletişim formları dil bazında ayrıca etkinleştirilir. Çeviri kaynakları müşteri onayından sonra yayımlanır.
+
+`KRISTAL_METRICS_ENABLED=true` ile birinci taraf ölçüm açılabilir. Sayaçlar açık izin sonrası günlük toplamları saklar. IP adresi, form alanları, kullanıcı kimliği ve ziyaret edilen URL ölçüm verisine yazılmaz. Oturum sayıları tarayıcı oturumlarını temsil eder. Kişi sayısı olarak değerlendirilmemelidir. Üretimde gizlilik metnini ve kullanılan üçüncü taraf etiketlerini yayın öncesinde doğrulayın.

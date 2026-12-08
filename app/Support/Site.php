@@ -14,10 +14,18 @@ final class Site
     public readonly Collection $content;
     public readonly array $settings;
     public readonly BrandAppearance $appearance;
+    public readonly array $languages;
+    public readonly array $language;
+    private readonly array $labels;
     private ?Collection $library = null;
+    private ?Collection $availablePages = null;
 
-    public function __construct(public readonly bool $preview = false, public readonly string $path = '/', array $overlays = [], bool $offline = false)
+    public function __construct(public readonly bool $preview = false, public readonly string $path = '/', array $overlays = [],
+        bool $offline = false, public readonly string $locale = 'tr', ?array $languages = null)
     {
+        $this->languages = $languages ?? (($preview || $offline) ? SiteLanguages::defaults() : SiteLanguages::all());
+        $this->language = $this->languages[$locale] ?? [];
+        $this->labels = SiteLanguages::dictionary($locale, $this->language['labels'] ?? []);
         $this->appearance = ($preview || $offline) ? new BrandAppearance() : BrandAppearance::current();
         $this->settings = ($preview || $offline)
             ? KristalContent::settings()
@@ -25,7 +33,7 @@ final class Site
 
         $records = ($preview || $offline)
             ? collect(KristalContent::records())->map(fn (array $attributes) => new Content($attributes))->sortBy('sort_order')
-            : Content::query()->where('locale', 'tr')->where('status', 'published')
+            : Content::query()->where('locale', $locale)->where('status', 'published')
                 ->where(fn ($query) => $query->whereNull('published_at')->orWhere('published_at', '<=', now()))
                 ->orderBy('sort_order')->orderBy('id')->get();
 
@@ -47,7 +55,18 @@ final class Site
 
     public function setting(string $key, mixed $default = null): mixed
     {
+        if ($this->locale !== 'tr' && in_array($key, ['description', 'address'], true)) {
+            return $this->language[$key] ?? $default;
+        }
+
         return $this->settings[$key] ?? $default;
+    }
+
+    public function text(string $key, array $replace = []): string
+    {
+        $text = $this->labels[$key] ?? SiteLanguages::dictionary('tr')[$key] ?? '';
+
+        return $replace === [] ? $text : strtr($text, $replace);
     }
 
     public function link(string $path, bool $fragment = true): string
@@ -57,7 +76,10 @@ final class Site
         }
 
         if (! $this->preview) {
-            return url($path);
+            if ($path === '/' && $this->locale !== 'tr' && ! $this->canLink('/') && $this->canLink('/site-haritasi')) {
+                $path = '/site-haritasi';
+            }
+            return url(SiteLanguages::path($path, $this->locale, $this->language));
         }
 
         [$route, $anchor] = array_pad(explode('#', $path, 2), 2, null);
@@ -132,11 +154,78 @@ final class Site
 
     public function publicPaths(): Collection
     {
-        $collections = collect(config('kristal.collections'));
-        $paths = collect(['/', '/iletisim', '/teklif', '/site-haritasi'])->concat($collections->map(fn ($entry) => '/'.$entry[0]));
-        return $paths->concat($this->content
-            ->filter(fn (Content $record) => $collections->has($record->type) || in_array($record->type, ['service-category', 'product-category'], true))
-            ->map(fn (Content $record) => $this->recordPath($record)));
+        return $this->pages()->keys();
+    }
+
+    public function pages(): Collection
+    {
+        if ($this->availablePages !== null) {
+            return $this->availablePages;
+        }
+        $pages = collect();
+        if ($this->locale === 'tr' || ($this->record('section', 'hero') && $this->records('slide')->isNotEmpty() && $this->records('menu')->isNotEmpty())) {
+            $pages->put('/', null);
+        }
+        if ($this->locale === 'tr' || ! empty($this->language['forms'])) {
+            $pages->put('/iletisim', null)->put('/teklif', null);
+        }
+        foreach (config('kristal.collections') as $type => [$slug]) {
+            if ($this->locale === 'tr' || $this->records($type)->isNotEmpty() || $this->records($type.'-category')->isNotEmpty()) {
+                $pages->put('/'.$slug, null);
+            }
+        }
+        foreach ($this->content as $record) {
+            if (in_array($record->type, SiteSeo::types(), true)) {
+                $pages->put($this->recordPath($record), $record);
+            }
+        }
+        if ($pages->isNotEmpty()) {
+            $pages->put('/site-haritasi', null);
+        }
+
+        return $this->availablePages = $pages;
+    }
+
+    public function canLink(string $path): bool
+    {
+        return self::internalPath($path) && ($this->locale === 'tr' || $this->pages()->has(explode('#', $path, 2)[0]));
+    }
+
+    public function languageLinks(?Content $record = null, bool $indexedOnly = false, ?string $pagePath = null, array $sites = [], array $seo = []): array
+    {
+        if ($this->preview || $this->path === '/404') {
+            return [];
+        }
+        $languages = $this->languages;
+        uksort($languages, fn (string $left, string $right) => ($languages[$left]['order'] ?? 0) <=> ($languages[$right]['order'] ?? 0));
+        $links = [];
+        foreach ($languages as $code => $language) {
+            if (! SiteLanguages::published($code, $language)) {
+                continue;
+            }
+            $other = $sites[$code] ?? ($code === $this->locale ? $this : new self(locale: $code, languages: $this->languages));
+            $path = $pagePath ?? $this->path;
+            $translated = null;
+            if ($record !== null) {
+                $source = $record->locale === 'tr' ? $record->id : ($record->meta['translation_of'] ?? null);
+                $translated = $code === $this->locale ? $record : $other->records($record->type)->first(
+                    fn (Content $candidate): bool => $source !== null && (int) $source === (int) ($code === 'tr' ? $candidate->id : ($candidate->meta['translation_of'] ?? 0)),
+                );
+                $path = $translated ? $other->recordPath($translated) : null;
+            }
+            if ($path === null || ! $other->publicPaths()->contains($path)) {
+                if ($indexedOnly || ! $other->canLink('/site-haritasi')) {
+                    continue;
+                }
+                $path = $other->canLink('/') ? '/' : '/site-haritasi';
+            }
+            if ($indexedOnly && ! SiteSeo::indexable($path, $code, $translated, $seo[$code] ?? null)) {
+                continue;
+            }
+            $links[$code] = ['href' => $other->link($path), 'name' => $language['name'], 'flag' => $language['flag'] ?? strtoupper($code)];
+        }
+
+        return $links;
     }
 
     public function recordPath(Content $record): string
@@ -178,6 +267,11 @@ final class Site
             'analytics' => preg_match('/^G-[A-Z0-9]{4,20}$/D', config('kristal.analytics_id') ?? '') ? config('kristal.analytics_id') : null,
             'ads' => preg_match('/^AW-[0-9]{5,20}$/D', config('kristal.ads_id') ?? '') ? config('kristal.ads_id') : null,
         ]);
+    }
+
+    public function measuresInteractions(): bool
+    {
+        return ! $this->preview && $this->path !== '/404' && (bool) config('kristal.metrics_enabled');
     }
 
     private function prefix(): string

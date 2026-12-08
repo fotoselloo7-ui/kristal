@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="{{ $site->locale }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,10 +10,18 @@
         <meta name="robots" content="noindex,nofollow">
     @endif
     @unless($site->preview || ($noindex ?? false))
-        @php($canonical = $site->link($search['canonical'] ?? $site->path, false))
+        @php($canonical = isset($search['canonical']) ? url(\App\Support\SiteSeo::canonicalPath($search['canonical'], $site->locale, $site->languages)) : $site->link($site->path, false))
         <link rel="canonical" href="{{ $canonical }}">
-        <link rel="alternate" hreflang="tr" href="{{ $canonical }}">
-        <meta property="og:locale" content="tr_TR">
+        @if(empty($search['noindex']) && $canonical === $site->link($site->path, false))
+            @php($alternates = $site->languageLinks($seoRecord ?? null, indexedOnly: true))
+            @foreach($alternates as $locale => $language)
+                <link rel="alternate" hreflang="{{ $locale }}" href="{{ $language['href'] }}">
+                @if($locale === 'tr' && count($alternates) > 1)
+                    <link rel="alternate" hreflang="x-default" href="{{ $language['href'] }}">
+                @endif
+            @endforeach
+        @endif
+        <meta property="og:locale" content="{{ $site->locale }}_{{ $site->language['flag'] ?? strtoupper($site->locale) }}">
         <meta property="og:type" content="{{ $ogType ?? 'website' }}">
         <meta property="og:title" content="{{ $search['seo_title'] ?? $title ?? $site->setting('title', 'Kristal Group') }}">
         <meta property="og:description" content="{{ $search['seo_description'] ?? $description ?? $site->setting('description') }}">
@@ -35,16 +43,21 @@
 </head>
 <body>
 {!! file_get_contents(public_path('site/icons.svg')) !!}
-<a class="skip-link" href="#ana-icerik">Ana içeriğe geç</a>
+<a class="skip-link" href="#ana-icerik">{{ $site->text('skip') }}</a>
 @include('site.header')
 <main id="ana-icerik">@yield('content')</main>
 @include('site.footer')
-@if($tracking = $site->trackingIds())
-    <section class="cookie-consent" aria-label="Çerez tercihleri" data-analytics="{{ $tracking['analytics'] ?? '' }}" data-ads="{{ $tracking['ads'] ?? '' }}" hidden>
-        <p>İzin verirseniz etkin olan analiz ve reklam araçları bu sitedeki kullanım bilgilerini işler.</p>
+@php($tracking = $site->trackingIds())
+@if($tracking || $site->measuresInteractions())
+    <section class="cookie-consent" aria-label="{{ $site->text('cookies') }}" data-analytics="{{ $tracking['analytics'] ?? '' }}" data-ads="{{ $tracking['ads'] ?? '' }}"
+        @if($site->measuresInteractions())
+            data-metrics="{{ route('site.metrics') }}" data-csrf="{{ csrf_token() }}"
+            data-quote="{{ $site->link('/teklif') }}" data-contact="{{ $site->link('/iletisim') }}"
+        @endif hidden>
+        <p>{{ $site->text('cookie_notice') }}</p>
         <div>
-            <button class="button button-outline" type="button" data-consent-choice="denied">Reddet</button>
-            <button class="button button-primary" type="button" data-consent-choice="granted">İzin ver</button>
+            <button class="button button-outline" type="button" data-consent-choice="denied">{{ $site->text('deny') }}</button>
+            <button class="button button-primary" type="button" data-consent-choice="granted">{{ $site->text('allow') }}</button>
         </div>
     </section>
 @endif

@@ -9,6 +9,6 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [RedirectLegacyPaths::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        $exceptions->dontFlash(['install_token']);
+        $exceptions->dontFlash(['install_token', 'license_key']);
     })
     ->create();

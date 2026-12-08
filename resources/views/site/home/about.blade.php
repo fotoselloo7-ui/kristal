@@ -2,7 +2,7 @@
     @if($image = $site->cover($section))
         <figure class="about-photo">
             <img src="{{ $image }}" width="900" height="450" alt="{{ $site->coverAlt($section) }}" loading="lazy" decoding="async">
-            @if($section->meta['illustrative'] ?? false)<figcaption>Temsili tesis görseli</figcaption>@endif
+            @if($section->meta['illustrative'] ?? false)<figcaption>{{ $site->text('sample_building') }}</figcaption>@endif
         </figure>
     @endif
     <div class="about-content">
