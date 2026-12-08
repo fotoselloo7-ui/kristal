@@ -326,25 +326,32 @@ html:not([lang=tr]) .hero-title{overflow-wrap:anywhere}
 }
 
 /* Service cards: centered icon badge and brand-accent perimeter glow. */
-.services .content-card{transition:border-color .2s ease,box-shadow .2s ease}
+.services .content-card{
+    --service-badge-ring:38%;--service-badge-glow:24%;
+    transition:border-color .2s ease,box-shadow .2s ease;
+}
 .services .card-caption{position:static}
 .services .card-caption .card-icon{
     position:absolute;top:clamp(8px,1.05vw,16px);left:50%;transform:translateX(-50%);
-    width:clamp(34px,4vw,58px);height:clamp(34px,4vw,58px);
-    padding:clamp(8px,1vw,14px);margin:0;box-sizing:border-box;
-    border-radius:50%;background:#fff;color:#080b0e;stroke-width:1.8;
-    box-shadow:0 2px 8px #0005;z-index:1;pointer-events:none;
+    width:clamp(30px,3.5vw,50px);height:clamp(30px,3.5vw,50px);
+    padding:clamp(7px,.88vw,12px);margin:0;box-sizing:border-box;
+    border-radius:50%;background:#fff;color:#080b0e;stroke-width:1.5;
+    box-shadow:0 0 0 1px color-mix(in srgb,var(--cyan) var(--service-badge-ring),transparent),
+        0 0 9px color-mix(in srgb,var(--cyan) var(--service-badge-glow),transparent),0 2px 8px #0005;
+    transition:box-shadow .2s ease;z-index:1;pointer-events:none;
 }
 .services .content-card:focus-within{
+    --service-badge-ring:88%;--service-badge-glow:64%;
     border-color:var(--cyan);
     box-shadow:0 0 0 1px var(--cyan),0 0 14px color-mix(in srgb,var(--cyan) 50%,transparent),0 3px 10px #0005;
 }
 @media(hover:hover) and (pointer:fine){
     .services .content-card:hover{
+        --service-badge-ring:88%;--service-badge-glow:64%;
         border-color:var(--cyan);
         box-shadow:0 0 0 1px var(--cyan),0 0 14px color-mix(in srgb,var(--cyan) 50%,transparent),0 0 24px color-mix(in srgb,var(--cyan) 22%,transparent),0 3px 10px #0005;
     }
 }
 @media(prefers-reduced-motion:reduce){
-    .services .content-card{transition:none}
+    .services .content-card,.services .card-caption .card-icon{transition:none}
 }
