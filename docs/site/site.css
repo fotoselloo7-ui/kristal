@@ -306,3 +306,21 @@ button:not(:disabled){cursor:pointer}
 @media(prefers-reduced-motion:reduce){
     *,*::after,*::before{scroll-behavior:auto!important;transition:none!important}
 }
+
+.topbar:has(.language-chooser){position:relative;z-index:20}
+.language-chooser{position:relative;flex:none;margin-inline-start:auto}
+.topbar-inner .topbar-end:has(+ .language-chooser) + .language-chooser{margin-inline-start:0}
+.language-chooser summary{cursor:pointer;list-style:none;display:flex;gap:.35em;align-items:center;padding:4px}
+.language-chooser summary::-webkit-details-marker{display:none}
+.language-chooser ul{position:absolute;inset-inline-end:0;min-width:9rem;max-height:65vh;overflow:auto;z-index:3;margin:0;padding:.35rem;list-style:none;background:var(--brand-header-background,#0b1e2d);border:1px solid #477488;border-radius:4px}
+.language-chooser a{display:flex;gap:.5rem;padding:.45rem .6rem;align-items:center}
+.language-chooser a:hover,.language-chooser a[aria-current]{color:var(--cyan)}
+html:not([lang=tr]) .main-nav{min-width:0}
+html:not([lang=tr]) .main-nav .nav-link{white-space:normal;overflow-wrap:anywhere}
+html:not([lang=tr]) .hero-title{overflow-wrap:anywhere}
+@media(max-width:799px){
+    html:not([lang=tr]) .header-inner .brand{flex-shrink:1;min-width:85px}
+    html:not([lang=tr]) .menu-toggle{flex:none}
+    html:not([lang=tr]) .header-cta{padding-inline:8px}
+    html:not([lang=tr]) .main-nav .nav-link{max-width:100%}
+}
