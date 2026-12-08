@@ -36,3 +36,42 @@ Yayımlanacak gerçek tesis ve proje görselleri, müşteri referansları, katal
 - ZIP manifestinde kaynaklar, üretim `vendor/`, Filament CSS/JS, tek kurulum SQL'i, örnek ortam dosyası ve kılavuz doğrulandı. ZIP'ten çıkarılan uygulama Composer çalıştırmadan açıldı ve yapılandırma önbelleği oluşturdu. Ayrı MariaDB şemasına alınan SQL yedeğinden 48 kayıt döndü. Geri yüklenen medyanın SHA-256 değeri kaynakla eşleşti. SMTP STARTTLS ve kimlik doğrulama yerel test sunucusunda çalıştı.
 - NetVera referans istemcisi `5e63775` üzerinden aktivasyon, doğrulama ve deaktivasyon istek sözleşmesi incelendi. Mock testler kurulum/alan adı bağı, süreli ve ömür boyu durum, şifreli anahtar, 24 saatlik kontrol aralığı, 72 saat sınırı, açık iptalde toleransın reddi ve deaktivasyonu kapsadı. İzole süresi dolmuş lisansla kamu sitesi 503 dönerken Filament giriş GET/POST ile yetkili lisans yönetimi açıldı. [Referans istemci](https://github.com/fotoselloo7-ui/smm-panel-yazilimi/blob/5e637753cb4bea1f019b9adea7511d448266df68/application/libraries/Netvera_license.php)
 - Üretim doğrulaması için NetVera merkezinde Kristal Group veya Corporate CMS ürün kodu, yetkili test lisansı, gerçek cPanel ve gerçek SMTP hesabı bekleniyor. Merkezin açık sayfası giriş ekranıdır ve referans yalnız SMM ürün kodunu doğrular. Gerçek firma çevirileri, proje fotoğrafları, kataloglar ve yasal metinler müşteri onayı bekliyor.
+
+## 8 Aralık 2026 · 1.0.0 son denetimi
+
+### Tasarım ve yönetim
+
+- `15efeb1` temelinde 320, 360, 390, 414, 768, 841, 1440 ve 1920 px genişliklerde toplam 304 rota ve ekran genişliği birleşimi denetlendi. 404 dahil 38 rota açıldı ve yatay taşma gözlenmedi. Sekiz genişlikte ana sayfanın tam ekran karşılaştırmasında piksel farkı görülmedi. Hizmet kartlarında sabit ölçüler, üst orta ikon, marka rengi, hover, klavye odağı ve dokunmatik ekran davranışı tekrar doğrulandı.
+- Chrome ile 30 yönetim ekranı 1440, 320, 390 ve 768 px genişliklerde açıldı. Yatay sayfa taşması gözlenmedi. İçerik türlerinde ekleme, düzenleme ve silme, ana sayfa ve slider yönetimi, taslak ön izleme, WebP yükleme ve kütüphane seçimi, marka resmi kaydetme ve varsayılana dönüş, dil ekleme ve yayınlama, SEO, talep durumu, yetkiler ve parola değiştirme sınandı.
+- SQL ve medya yedeği panelden üretildi. Dosya indirme yöneticide başarılı oldu ve editör ile misafire kapalı kaldı. SMTP ayar formundan yerel test sunucusuna kimlik doğrulamalı STARTTLS gönderimi yapıldı.
+
+### İçerik, SEO, GEO ve AIO
+
+- Türkçe başlangıç içeriğindeki 37 sayfada benzersiz başlık ve açıklamalar, tek H1, başlık sırası, canonical, hreflang, Open Graph, JSON-LD, breadcrumb ve ALT öznitelikleri kontrol edildi. Dizinlenebilir 32 adresin canonical kümesi sitemap ile eşleşti. İç link hedefleri ve 23 görsel/OG adresi yerelde HTTP 200 döndü. Boş içerik grupları indeks dışı.
+- Üretim benzeri mock lisans senaryosunda canonical, sitemap ve robots yapılandırılmış site kökenini kullanıyor. Statik ön izlemede her sayfa `noindex` olarak kalır. Açıklamalar gerçek sayfa konusunu yansıtır. Temsili fotoğraflar müşteri tesisi veya tamamlanmış proje kanıtı olarak kullanılmaz. Arama sıralaması ve yapay zekâ yanıtı görünürlüğü ölçülmedi.
+- Eski firma sitesine doğrudan bağlantı zaman aşımına uğradı. Arama dizini üzerinden bulunan 10 URL ve veri karşılaştırmaları teslimat belgesinde kayıtlı. Üç yönlendirme hem sondaki eğik çizgiyle hem onsuz 301 döndürdü. [Firma ve 301 envanteri](../TESLIMAT.md#eski-url-envanteri-ve-301-karşılıkları)
+
+### Mobil Lighthouse 13.7.0
+
+Ölçümler yerel, izole PHP ortamında standart mobil simülasyonla yapıldı. İlk tur tarayıcı regresyonuyla çakıştı. Aşağıdaki değerler ayrı ölçüm turundan ve liste görseli önceliklendirmesi sonrası tekrar ölçülen iki listeden gelir. Üretim kullanıcı verisi veya INP ölçümü yoktur.
+
+| Sayfa | Performans | SEO | LCP | CLS |
+|---|---:|---:|---:|---:|
+| Ana sayfa | 97 | 100 | 2,48 sn | 0,000 |
+| Hizmetler | 100 | 100 | 1,66 sn | 0,000 |
+| Endüstriyel Soğutma | 100 | 100 | 1,43 sn | 0,000 |
+| Ürünler | 100 | 100 | 1,50 sn | 0,0005 |
+| Hakkımızda | 100 | 100 | 1,05 sn | 0,000 |
+| İletişim | 99 | 100 | 1,05 sn | 0,072 |
+
+### Güvenlik ve yayın kapıları
+
+- `composer audit --locked --no-dev` bilinen bir duyuru veya terk edilmiş bağımlılık bildirmedi. PHP 8.3.37 için kilitli üretim platform kontrolü geçti. SQL çağrıları kaynakta gözden geçirildi. Kullanıcı girdileri Eloquent sorgularına bağlı değerler olarak aktarılıyor. Ham seçimin metni sabit.
+- Kurulum token doğrulaması ve otomatik kilit, yönetici ile editör erişim ayrımı, CSRF, Blade çıktı kaçışı, dosya türü doğrulaması, yükleme sınırları, kullanılan medyanın korunması, TOTP ve güncel parola kontrolü yeniden sınandı.
+- NetVera mock testlerinde süreli ve ömür boyu lisans, alan adı/kurulum bağı, 24 saat kontrolü, 72 saat toleransı, açık iptal ve deaktivasyon geçti. Üretim merkezinde önerilen `netvera-corporate-cms` kodu ve gerçek lisans henüz doğrulanmadı. [Ürün kaydı gereksinimleri](../TESLIMAT.md#netvera-ürün-kaydı)
+
+### Hazır paket
+
+- `netvera-kristal-group-v1.0.0.zip` özel sürümler dizininde üretildi. 14.384 arşiv girdisi incelendi. Üretim bağımlılıkları, derlenmiş varlıklar, Türkçe kılavuzlar, `.env.example` ve yalnız bir SQL şeması doğrulandı. SQL içindeki tek kayıt grubu migrasyon geçmişiydi. Arşivde gerçek ortam dosyası, test veritabanı, anahtar, özel yedek veya Git geçmişi bulunmadı.
+- ZIP temiz dizine açıldı. Composer çalıştırmadan web kurulum ekranı boş MariaDB veritabanında kurulum yaptı, otomatik kilitlendi ve yeni 301 kuralı çalıştı. Ayrı sınamada paketteki SQL içe aktarıldı. SQL yedeği başka boş şemaya geri yüklendi ve 48 içerik döndü. Medya geri yüklemesinin SHA-256 değeri kaynakla eşleşti.
+- Çıkarılan pakette izole süresi dolmuş lisansla halka açık sayfa HTTP 503 döndürdü. Yönetici giriş GET ve POST işlemleri ile etkinleştirme ve manuel kontrol düğmelerini içeren yetkili lisans ekranı açıldı. NetVera üretim aktivasyonu, gerçek cPanel yapılandırması ve müşterinin SMTP hesabı bu yerel doğrulamanın dışındadır.
