@@ -12,3 +12,8 @@ Mevcut PHP/Laravel/Filament ve GitHub Pages mimarisini koru. Gerçek bilgi uydur
 - Mobil footer'ı tam genişlikte tek kolon olarak düzenle.
 - Gerektiğinde kart butonlarını sağ alt köşeye hizala.
 - Dar ekranlar için içeriğe uygun ayrı yerleşim kur. Onaylı masaüstü yerleşimini koru.
+
+## Hizmet kartları (8 Aralık 2026 kullanıcı onayı)
+- Ana sayfadaki Hizmet Alanlarımız kartlarında mevcut SVG ikonlar görselin üst iç kenarında yatay ortalanmış beyaz daire içinde siyah olarak gösterilir. Daireler eşit boyutlu ve responsive olmalıdır; başlık ve ok alt konumlarında kalır.
+- Fare üstüne geldiğinde kartın tüm çevresinde yönetilebilir marka vurgu rengi (`--cyan`, varsayılan turkuaz) ile ince çerçeve ve yumuşak dış ışık oluşur; klavye odağında da görünür vurgu vardır. Kart boyutu değişmez. Dokunmatik ekranlarda kalıcı hover efekti kullanılmaz.
+- Bu değişiklik yalnız ana sayfa hizmet kartlarına uygulanır; ürünler, referanslar ve diğer sayfalar korunur. PHP ve statik ön izleme CSS dosyaları eşleşir.

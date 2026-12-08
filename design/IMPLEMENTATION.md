@@ -31,3 +31,8 @@ Referansa azami görsel sadakat: yakın ekran genişliğinde blok yükseklikleri
 2. Ortak CSS ve JS; Blade şablonu ile docs/index.html ön izlemesi aynı görsel kaynaktan türesin. GitHub Pages için docs/ altında tüm gerekli assetler ve göreli URL'ler; PHP veya gizli veriler yok.
 3. Slider, menü ve diğer kontroller çalışır. Admin kaynakları ile başlık, açıklama, görsel, kart, CTA, sıra ve görünürlük veritabanından yönetilir; tasarım sabit bileşenlerde kalır. PROJECT.md kapsamının geri kalanını tamamla.
 4. 841px referans genişliğinde tam sayfa ekran görüntüsü ve 1440/1920/768/390/320px kontrolleri al. Referansla yan yana karşılaştır ve farkları gider; değişiklik ve test raporu ver. PHP runtime yoksa engeli açıkça belirt. Müşteriye ön izleme gönderilmeden gerçek içerik ve görseller onaylanır.
+
+## Hizmet kartları (8 Aralık 2026 kullanıcı onayı)
+- Ana sayfadaki Hizmet Alanlarımız kartlarında mevcut SVG ikonlar görselin üst iç kenarında yatay ortalanmış beyaz daire içinde siyah olarak gösterilir. Daireler eşit boyutlu ve responsive olmalıdır; başlık ve ok alt konumlarında kalır.
+- Fare üstüne geldiğinde kartın tüm çevresinde yönetilebilir marka vurgu rengi (`--cyan`, varsayılan turkuaz) ile ince çerçeve ve yumuşak dış ışık oluşur; klavye odağında da görünür vurgu vardır. Kart boyutu değişmez. Dokunmatik ekranlarda kalıcı hover efekti kullanılmaz.
+- Bu değişiklik yalnız ana sayfa hizmet kartlarına uygulanır; ürünler, referanslar ve diğer sayfalar korunur. PHP ve statik ön izleme CSS dosyaları eşleşir.
