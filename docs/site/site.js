@@ -198,3 +198,73 @@ if (quoteForm) {
     });
 }
 document.querySelector('[data-quote-result]')?.focus();
+
+/* Shared by Laravel and every static preview page; no new routes or API calls. */
+(() => {
+    if (!header) return;
+    const updateHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, {passive: true});
+    const home = header.querySelector('.brand[href]');
+    if (!home) return;
+    const normalizePath = value => new URL(value, document.baseURI).pathname.replace(/\/index\.html$/, '/').replace(/\/+$/, '') || '/';
+    const root = new URL(home.href);
+    const current = normalizePath(location.href);
+    const rootPath = normalizePath(root.href);
+    const locale = document.documentElement.lang || 'tr';
+    const labels = ({
+        tr:['Ana Sayfa','Hizmetler','Ürünler','Blog','Teklif Al','Hızlı gezinme'],
+        en:['Home','Services','Products','Blog','Get a quote','Quick navigation'],
+        de:['Start','Leistungen','Produkte','Blog','Angebot','Schnellnavigation'],
+        ru:['Главная','Услуги','Продукция','Блог','Запрос','Быстрая навигация']
+    })[locale];
+    // Live links are emitted by Blade only when published in the current language.
+    // The static Turkish preview uses the existing relative menu URLs.
+    const links = Array.from(header.querySelectorAll('a[href]'));
+    const menuLink = (kind, slug) => links.find(a => a.dataset.appTab === kind) ||
+        (locale === 'tr' ? links.find(a => normalizePath(a.href) === (rootPath === '/' ? '' : rootPath) + '/' + slug) : null);
+    const service = menuLink('services','hizmetler');
+    const product = menuLink('products','urunler');
+    const quote = header.querySelector('.header-cta[href]');
+    const isStatic = /\/index\.html$/.test(root.pathname);
+    const blogUrl = header.dataset.appBlog || (locale === 'tr' && isStatic ? new URL('blog/index.html',root).href : '');
+    const options = [
+        {href:home.href,label:labels?.[0] || home.textContent.trim() || 'Home',icon:'app-home',home:true},
+        {href:service?.href,label:labels?.[1] || service?.textContent.trim(),icon:'snowflake'},
+        {href:product?.href,label:labels?.[2] || product?.textContent.trim(),icon:'cpu'},
+        {href:blogUrl,label:labels?.[3] || 'Blog',icon:'file-text'},
+        {href:quote?.href,label:labels?.[4] || quote?.textContent.trim(),icon:'handshake',quote:true},
+    ].filter(item => item.href && item.label);
+    if (options.length < 2) return;
+    const nav = document.createElement('nav');
+    nav.className = 'mobile-app-nav';
+    nav.setAttribute('aria-label', labels?.[5] || navigation?.getAttribute('aria-label') || 'Navigation');
+    const ns = 'http://www.w3.org/2000/svg';
+    for (const item of options) {
+        const url = new URL(item.href,document.baseURI);
+        if (url.origin !== location.origin || !['http:','https:'].includes(url.protocol)) continue;
+        const a = document.createElement('a');
+        a.href = url.href;
+        if (item.quote) a.classList.add('app-quote');
+        const target = normalizePath(url.href);
+        if (current === target) a.setAttribute('aria-current','page');
+        else if (!item.home && target !== '/' && current.startsWith(target + '/')) a.setAttribute('aria-current','location');
+        const svg = document.createElementNS(ns,'svg');
+        svg.setAttribute('class','icon'); svg.setAttribute('aria-hidden','true'); svg.setAttribute('focusable','false');
+        if (item.icon === 'app-home') {
+            svg.setAttribute('viewBox','0 0 24 24');
+            const path = document.createElementNS(ns,'path');
+            path.setAttribute('d','M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z');
+            svg.append(path);
+        } else {
+            const use = document.createElementNS(ns,'use');
+            use.setAttribute('href','#icon-' + item.icon);
+            svg.append(use);
+        }
+        const span = document.createElement('span'); span.textContent = item.label;
+        a.append(svg,span); nav.append(a);
+    }
+    if (nav.children.length < 2) return;
+    document.body.append(nav);
+    document.body.classList.add('has-app-nav');
+})();

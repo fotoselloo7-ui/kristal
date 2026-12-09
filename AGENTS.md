@@ -28,3 +28,8 @@ Yönetim paneli revizyonlarında [design/ADMIN-DESIGN.md](design/ADMIN-DESIGN.md
 - Ana sayfadaki Hizmet Alanlarımız kartlarında mevcut SVG ikonlar görselin üst iç kenarında yatay ortalanmış beyaz daire içinde siyah olarak gösterilir. Daireler eşit boyutlu ve responsive olmalıdır; başlık ve ok alt konumlarında kalır.
 - `15efeb1` ile onaylanan küçük beyaz daire, ince stroke ve üst orta hizalamayı koru. Daire kenarındaki hafif marka rengi ışığı, hover ve klavye odağında kart çerçevesiyle birlikte güçlenir. Kart ölçüsü ve içerik yerleşimi korunur. Dokunmatik ekranlarda kalıcı hover efekti kullanılmaz.
 - Bu değişiklik yalnız ana sayfa hizmet kartlarına uygulanır; ürünler, referanslar ve diğer sayfalar korunur. PHP ve statik ön izleme CSS dosyaları eşleşir.
+
+## Uygulama hissi veren ziyaretçi gezinmesi (9 Aralık 2026)
+- Onaylı ana sayfa bölüm sırası, görseller, kartlar, tipografi ve masaüstü gridleri korunur. Header kaydırma sırasında üstte kalır; mobilde 799 px ve altında mevcut menüye ek olarak Ana Sayfa, Hizmetler, Ürünler, Blog ve Teklif Al alt sekmeleri görünür. Yalnız mevcut ve dilde yayımlanan bağlantılar kullanılır; blog yoksa sekme gizlenir.
+- Aktif sekme marka vurgu rengiyle işaretlenir. Alt çubuk için güvenli alan ve footer boşluğu ayrılır. Çerez bildirimi çubuğun üstünde kalır, form alanı odaklandığında çubuk gizlenir. Mevcut menü ve bağlantılar JavaScript kapalıyken çalışmaya devam eder. PWA veya çevrimdışı destek iddiası yoktur.
+- Mobil dokunma hedefleri ve bölüm sonu butonları okunabilir olmalı. PHP ve GitHub Pages ortak CSS/JS dosyaları eşleşir. Admin teması ve iş kuralları bu değişiklikten bağımsızdır.

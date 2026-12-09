@@ -378,3 +378,44 @@ html:not([lang=tr]) .hero-title{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){
     .services .content-card,.services .card-caption .card-icon{transition:none}
 }
+
+/* App-like navigation: preserve the approved homepage and all content sections. */
+.site-header{position:sticky;top:0;z-index:5}
+.site-header.is-scrolled{box-shadow:0 5px 18px #0004}
+html{scroll-padding-top:110px}
+.mobile-app-nav{display:none}
+@media(max-width:799px){
+    html{scroll-padding-top:76px;scroll-padding-bottom:82px}
+    body.has-app-nav{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+    .site-header .main-nav.is-open{max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto;overscroll-behavior:contain}
+    .site-header .main-nav .nav-link{min-height:44px;align-items:center}
+    .site-header .main-nav .submenu a{min-height:44px;display:flex;align-items:center}
+    .site-header .menu-toggle:not([hidden]){min-width:44px;min-height:44px}
+    .mobile-app-nav{
+        position:fixed;inset:auto 0 0;z-index:4;display:grid;
+        grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:stretch;
+        padding:5px max(6px,env(safe-area-inset-right,0px)) calc(5px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));
+        min-height:calc(68px + env(safe-area-inset-bottom,0px));
+        background:var(--brand-header-background,#0b1e2d);color:var(--brand-header-text,var(--ink));
+        border-top:1px solid color-mix(in srgb,var(--cyan) 35%,#294653);box-shadow:0 -5px 24px #0005;
+    }
+    .mobile-app-nav a{
+        display:flex;min-width:0;min-height:52px;flex-direction:column;align-items:center;justify-content:center;
+        gap:3px;padding:3px 2px;border-radius:9px;text-align:center;font-weight:600;
+        font-size:clamp(9px,2.5vw,12px);--line-height-ratio:1.15;overflow-wrap:anywhere;
+        -webkit-tap-highlight-color:transparent;
+    }
+    .mobile-app-nav .icon{font-size:22px;stroke-width:1.65}
+    .mobile-app-nav a[aria-current]{color:var(--cyan);background:color-mix(in srgb,var(--cyan) 12%,transparent)}
+    .mobile-app-nav .app-quote:not([aria-current]){color:var(--cyan)}
+    .mobile-app-nav a:active{background:color-mix(in srgb,var(--cyan) 17%,transparent)}
+    .mobile-app-nav a:focus-visible{outline-offset:-2px}
+    body.has-app-nav .cookie-consent{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+    body.has-app-nav .cookie-consent div{flex-wrap:wrap}
+    body.has-app-nav .cookie-consent .button{min-height:44px}
+    /* Keep the form and the on-screen keyboard unobstructed while editing. */
+    body.has-app-nav:has(main :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select):focus) .mobile-app-nav{visibility:hidden}
+    .section-action .button,.about-action .button{min-height:44px}
+    .carousel-arrow{min-height:44px}
+    .footer-grid a,.footer-bottom a{min-height:40px}
+}

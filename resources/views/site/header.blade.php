@@ -22,7 +22,7 @@
         @include('site.language-chooser')
     </div>
 </div>
-<header class="site-header">
+<header class="site-header" @if($site->canLink('/blog') && $site->records('post')->isNotEmpty()) data-app-blog="{{ $site->link('/blog') }}" @endif>
     <div class="container header-inner">
         <a class="brand" href="{{ $site->link('/') }}" aria-label="{{ $site->locale === 'tr' ? 'Kristal Group anasayfa' : 'Kristal Group · '.$site->text('home') }}">
             @include('site.brand-image', ['position' => 'header'])
@@ -39,14 +39,14 @@
                     <details class="nav-group">
                         <summary @class(['nav-link', 'is-active' => $active])>{{ $item->title }} <x-site-icon name="chevron-down" /></summary>
                         <div class="submenu">
-                            <a href="{{ $site->link($link) }}" @if($site->path === $link) aria-current="page" @endif>{{ $item->title }}</a>
+                            <a href="{{ $site->link($link) }}" @if(in_array($link, ['/hizmetler', '/urunler'], true)) data-app-tab="{{ $link === '/hizmetler' ? 'services' : 'products' }}" @endif @if($site->path === $link) aria-current="page" @endif>{{ $item->title }}</a>
                             @foreach($children as $child)
                                 <a href="{{ $site->link($site->recordPath($child)) }}" @if($site->path === $site->recordPath($child)) aria-current="page" @endif>{{ $child->label() }}</a>
                             @endforeach
                         </div>
                     </details>
                 @else
-                    <a @class(['nav-link', 'is-active' => $active]) href="{{ $site->link($link) }}" @if($site->path === $link) aria-current="page" @endif>{{ $item->title }}</a>
+                    <a @class(['nav-link', 'is-active' => $active]) href="{{ $site->link($link) }}" @if(in_array($link, ['/hizmetler', '/urunler'], true)) data-app-tab="{{ $link === '/hizmetler' ? 'services' : 'products' }}" @endif @if($site->path === $link) aria-current="page" @endif>{{ $item->title }}</a>
                 @endif
             @endforeach
         </nav>

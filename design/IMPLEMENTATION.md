@@ -43,3 +43,8 @@ Referansa azami görsel sadakat: yakın ekran genişliğinde blok yükseklikleri
 - Normal durumda daire kenarında yönetilebilir marka vurgu renginde (`--cyan`, varsayılan turkuaz) hafif ışık vardır. Fare ile üzerine gelindiğinde kartın dış çerçevesiyle daire kenarı birlikte parlar. Aynı vurgu klavye odağında da görünür. Dokunmatik ekranda kalıcı hover uygulanmaz ve azaltılmış hareket tercihinde geçiş kapatılır.
 - Kart ve görsel ölçüsü ile başlık ve ok yerleşimi onaylı düzende kalır. Ana sayfa, alt sayfalar, logo ve mobil düzenler kullanıcı onayıyla değiştirilebilir.
 - Bu değişiklik yalnız ana sayfa hizmet kartlarına uygulanır; ürünler, referanslar ve diğer sayfalar korunur. PHP ve statik ön izleme CSS dosyaları eşleşir.
+
+## Uygulama hissi veren ziyaretçi gezinmesi (9 Aralık 2026)
+- Onaylı ana sayfa bölüm sırası, görseller, kartlar, tipografi ve masaüstü gridleri korunur. Header kaydırma sırasında üstte kalır; mobilde 799 px ve altında mevcut menüye ek olarak Ana Sayfa, Hizmetler, Ürünler, Blog ve Teklif Al alt sekmeleri görünür. Yalnız mevcut ve dilde yayımlanan bağlantılar kullanılır; blog yoksa sekme gizlenir.
+- Aktif sekme marka vurgu rengiyle işaretlenir. Alt çubuk için güvenli alan ve footer boşluğu ayrılır. Çerez bildirimi çubuğun üstünde kalır, form alanı odaklandığında çubuk gizlenir. Mevcut menü ve bağlantılar JavaScript kapalıyken çalışmaya devam eder. PWA veya çevrimdışı destek iddiası yoktur.
+- Mobil dokunma hedefleri ve bölüm sonu butonları okunabilir olmalı. PHP ve GitHub Pages ortak CSS/JS dosyaları eşleşir. Admin teması ve iş kuralları bu değişiklikten bağımsızdır.
