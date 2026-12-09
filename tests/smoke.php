@@ -102,6 +102,24 @@ check($editor->getAppAuthenticationSecret() === null, 'Existing users can start 
 
 $demo = SiteController::homeView(new Site(preview: true))->render();
 check(str_contains($demo, 'noindex,nofollow') && ! str_contains($demo, 'Test Soğutma') && ! str_contains($demo, $draft->title), 'Static preview is independent of the live database');
+$quoteDemo = SiteController::contactView(new Site(preview: true, path: '/teklif'))->render();
+check(str_contains($quoteDemo, 'name="attachments[]"') && str_contains($quoteDemo, '<fieldset disabled')
+    && ! str_contains($quoteDemo, 'name="_token"') && ! str_contains($quoteDemo, 'data-quote-form'), 'Quote preview includes disabled fields and no submission target');
+check(! str_contains($demo, 'id="bilgi-merkezi"'), 'Homepage does not display an empty blog section');
+$blogSection = Content::where(['type' => 'section', 'slug' => 'blog', 'locale' => 'tr'])->firstOrFail();
+$blogPosts = collect(range(1, 4))->map(fn (int $index) => Content::create([
+    'type' => 'post', 'slug' => 'blog-siralama-'.$index, 'title' => 'Blog sıralama yazısı '.$index,
+    'status' => 'published', 'published_at' => now()->subDays(5 - $index),
+]));
+$blogSection->update(['meta' => array_replace($blogSection->meta, ['post_limit' => 2])]);
+$homeWithBlog = SiteController::homeView(new Site)->render();
+check(str_contains($homeWithBlog, 'id="bilgi-merkezi"') && str_contains($homeWithBlog, 'Blog sıralama yazısı 4')
+    && str_contains($homeWithBlog, 'Blog sıralama yazısı 3') && ! str_contains($homeWithBlog, 'Blog sıralama yazısı 2'),
+    'Homepage blog respects its configured limit and uses the newest published posts');
+$blogSection->update(['status' => 'draft']);
+check(! str_contains(SiteController::homeView(new Site)->render(), 'id="bilgi-merkezi"'), 'Homepage blog honors section visibility');
+$blogSection->update(['status' => 'published', 'meta' => array_replace($blogSection->meta, ['post_limit' => 3])]);
+$blogPosts->each->delete();
 
 Auth::setUser($editor);
 check(! BrandSettings::canAccess(), 'Brand settings are unavailable to editors');
@@ -163,6 +181,8 @@ $temporary = FileUploadConfiguration::directory();
 Storage::disk('tmp-for-tests')->put($temporary.'/fixture.webp', file_get_contents(public_path('site/images/unit.webp')));
 $webp = MediaOptimizer::store(new TemporaryUploadedFile('fixture.webp', 'tmp-for-tests'));
 check(getimagesize(Storage::disk('public')->path($webp))['mime'] === 'image/webp', 'Media pipeline produces a valid WebP image');
+$blogCover = MediaOptimizer::storeBlogCover(new TemporaryUploadedFile('fixture.webp', 'tmp-for-tests'));
+check(MediaOptimizer::isBlogCover(Storage::disk('public')->path($blogCover)), 'Blog cover is optimized to 1280 by 720 WebP');
 Storage::disk('tmp-for-tests')->put($temporary.'/renamed.jpg', '<html>Unsupported content with an image extension</html>');
 try {
     MediaOptimizer::store(new TemporaryUploadedFile('renamed.jpg', 'tmp-for-tests'));

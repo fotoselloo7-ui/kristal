@@ -182,3 +182,19 @@ if (consent) {
         settings?.focus();
     });
 }
+const quoteForm = document.querySelector('[data-quote-form]');
+if (quoteForm) {
+    const submit = quoteForm.querySelector('button[type=submit]');
+    const progress = quoteForm.querySelector('[data-quote-progress]');
+    quoteForm.addEventListener('submit', () => {
+        submit.disabled = true;
+        progress.hidden = false;
+        quoteForm.setAttribute('aria-busy', 'true');
+    });
+    window.addEventListener('pageshow', () => {
+        submit.disabled = false;
+        progress.hidden = true;
+        quoteForm.removeAttribute('aria-busy');
+    });
+}
+document.querySelector('[data-quote-result]')?.focus();

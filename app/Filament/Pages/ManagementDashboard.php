@@ -2,6 +2,13 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Resources\BlogResource;
+use App\Filament\Resources\HomeSectionResource;
+use App\Filament\Resources\InquiryResource;
+use App\Filament\Resources\MediaAssetResource;
+use App\Filament\Resources\MenuResource;
+use App\Filament\Resources\SeoResource;
+use App\Filament\Resources\SlideResource;
 use App\Models\ActivityLog;
 use App\Models\Content;
 use App\Models\Inquiry;
@@ -46,7 +53,14 @@ class ManagementDashboard extends Dashboard
                 $missing[$language['name']] = $sources->diff($translated)->count();
             }
         }
-        $data = ['counts' => $counts, 'missing' => $missing, 'admin' => $admin];
+        $shortcuts = collect([
+            HomeSectionResource::class => 'heroicon-o-home', SlideResource::class => 'heroicon-o-photo',
+            BlogResource::class => 'heroicon-o-newspaper', MenuResource::class => 'heroicon-o-bars-3',
+            MediaAssetResource::class => 'heroicon-o-folder', InquiryResource::class => 'heroicon-o-inbox',
+            SeoResource::class => 'heroicon-o-magnifying-glass', BrandSettings::class => 'heroicon-o-paint-brush',
+        ])->filter(fn ($icon, $module) => $module::canAccess())
+            ->map(fn ($icon, $module) => ['icon' => $icon, 'label' => $module::getNavigationLabel(), 'url' => $module::getUrl()]);
+        $data = ['counts' => $counts, 'missing' => $missing, 'admin' => $admin, 'shortcuts' => $shortcuts];
         if (! $admin) {
             return $data;
         }

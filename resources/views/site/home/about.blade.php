@@ -23,6 +23,6 @@
                 </ul>
             @endif
         </div>
-        <div class="about-action">@include('site.action', ['style' => 'button-outline button-small'])</div>
+        <div class="section-action">@include('site.action', ['style' => 'button-outline button-small'])</div>
     </div>
 </section>

@@ -5,6 +5,7 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\Support\SeoFields;
 use App\Models\Content;
 use App\Models\MediaAsset;
+use App\Support\MediaOptimizer;
 use App\Support\Site;
 use App\Support\SiteLanguages;
 use App\Support\SiteSeo;
@@ -28,6 +29,7 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 abstract class ContentResource extends Resource
@@ -89,6 +91,8 @@ abstract class ContentResource extends Resource
                     ]),
                 TextInput::make('sort_order')->label('Sıra')->integer()->minValue(0)->maxValue(10000)->default(0)->required(),
                 DateTimePicker::make('published_at')->label('Yayın zamanı')->seconds(false)->timezone('Europe/Istanbul'),
+                TextInput::make('meta.author')->label('Yazar')->maxLength(125)->visible($type === 'post'),
+                TextInput::make('meta.blog_category')->label('Blog kategorisi')->maxLength(90)->visible($type === 'post'),
                 TextInput::make('meta.subtitle')->label('İkinci satır')->maxLength(125)
                     ->visible(in_array($type, ['benefit', 'service', 'product', 'application', 'reference'], true)),
                 Toggle::make('meta.featured')->label('Ana sayfada göster')->visible(in_array($type, ['service', 'product', 'application', 'reference'], true)),
@@ -114,7 +118,10 @@ abstract class ContentResource extends Resource
                 Toggle::make('meta.shared_title')->label('Bu başlığı slaytlarda kullan')
                     ->visible(fn (Get $get): bool => $type === 'section' && $get('slug') === 'hero'),
                 Toggle::make('meta.show_section_button')->label('Hizmet bölümünün butonunu göster')
+                    ->default(true)
                     ->visible(fn (Get $get): bool => $type === 'section' && $get('slug') === 'services'),
+                TextInput::make('meta.post_limit')->label('Gösterilecek blog yazısı sayısı')->integer()->minValue(1)->maxValue(12)->default(3)
+                    ->visible(fn (Get $get): bool => $type === 'section' && $get('slug') === 'blog'),
                 TextInput::make('meta.accent')->label('Turkuaz başlık satırı')->maxLength(85)->visible($type === 'slide'),
                 TextInput::make('meta.button')->label('Buton metni')->maxLength(30)->visible(in_array($type, ['section', 'slide'], true)),
                 TextInput::make('meta.link')->label('Hedef sayfa')->maxLength(170)->rules([$linkRule])->required($type === 'menu')->visible($hasButton),
@@ -125,11 +132,15 @@ abstract class ContentResource extends Resource
             Section::make('Görseller')->columns(2)->visible($hasVisual || $type === 'benefit')->schema([
                 Select::make('cover_path')->label('Hazır görsel')
                     ->options(fn (): array => collect(File::glob(public_path('site/images/*.webp')))
+                        ->filter(fn (string $file) => $type !== 'post' || MediaOptimizer::isBlogCover($file))
                         ->mapWithKeys(fn ($file) => ['site/images/'.basename($file) => basename($file, '.webp')])->all())
                     ->visible($hasVisual),
-                static::image('meta.cover_upload', 'Kapak yükle')->visible($hasVisual),
+                static::image('meta.cover_upload', 'Kapak yükle')
+                    ->when($type === 'post', fn (FileUpload $field) => $field->saveUploadedFileUsing(MediaOptimizer::storeBlogCover(...))
+                        ->helperText('Kapak 1280 × 720 WebP olarak kaydedilir.'))
+                    ->visible($hasVisual),
                 Select::make('meta.library_cover')->label('Medya kütüphanesinden kapak')->searchable()
-                    ->options(fn (): array => MediaAsset::imageOptions())
+                    ->options(fn (): array => $type === 'post' ? static::blogCoverOptions() : MediaAsset::imageOptions())
                     ->visible($hasVisual),
                 TextInput::make('meta.alt')->label('Görsel alternatif metni')->maxLength(180)->visible($hasVisual),
                 Toggle::make('meta.illustrative')->label('Temsili görsel')->visible($hasVisual),
@@ -147,6 +158,10 @@ abstract class ContentResource extends Resource
                 Repeater::make('meta.blocks')->label('Metin bölümleri')->defaultItems(0)->maxItems(12)->columnSpanFull()->schema([
                     TextInput::make('heading')->label('Başlık')->required()->maxLength(125),
                     Textarea::make('text')->label('Metin')->required()->maxLength(6000),
+                    Repeater::make('subsections')->label('Alt başlıklar')->defaultItems(0)->maxItems(8)->visible($type === 'post')->schema([
+                        TextInput::make('heading')->label('Alt başlık')->required()->maxLength(125),
+                        Textarea::make('text')->label('Metin')->required()->maxLength(6000),
+                    ]),
                 ]),
                 Repeater::make('meta.specs')->label('Teknik tablo')->defaultItems(0)->maxItems(30)->columnSpanFull()->visible($type === 'product')->schema([
                     TextInput::make('name')->label('Özellik')->required()->maxLength(125),
@@ -156,8 +171,9 @@ abstract class ContentResource extends Resource
                     ->acceptedFileTypes(['application/pdf'])->maxSize(10240)->preventFilePathTampering(),
                 TextInput::make('meta.video')->label('Video adresi')->url()->regex('~^https://~')->maxLength(255),
                 Select::make('meta.related')->label('İlgili içerikler')->multiple()->searchable()->maxItems(8)
-                    ->options(fn (?Content $record): array => Content::whereIn('type', array_keys(config('kristal.collections')))
-                        ->where('locale', 'tr')->when($record, fn ($query) => $query->whereKeyNot($record->id))->orderBy('title')->pluck('title', 'id')->all()),
+                    ->options(fn (Get $get, ?Content $record): array => Content::whereIn('type', $type === 'post' ? ['post', 'service'] : array_keys(config('kristal.collections')))
+                        ->where('locale', $record?->locale ?? $get('locale') ?? 'tr')
+                        ->when($record, fn ($query) => $query->whereKeyNot($record->id))->orderBy('title')->pluck('title', 'id')->all()),
                 Repeater::make('meta.faq')->label('Sık sorulan sorular')->defaultItems(0)->maxItems(14)->columnSpanFull()->schema([
                     TextInput::make('question')->label('Soru')->required()->maxLength(200),
                     Textarea::make('answer')->label('Yanıt')->required()->maxLength(2000),
@@ -173,6 +189,17 @@ abstract class ContentResource extends Resource
         return FileUpload::make($key)->label($label)->disk('public')->directory('cms/images')->visibility('public')
             ->image()->acceptedFileTypes(['image/webp', 'image/jpeg', 'image/png'])->maxSize(5120)
             ->imagePreviewHeight('110')->preventFilePathTampering();
+    }
+
+    private static function blogCoverOptions(): array
+    {
+        $options = MediaAsset::imageOptions();
+        $disk = Storage::disk('public');
+
+        return MediaAsset::whereKey(array_keys($options))->get(['id', 'file_path'])
+            ->filter(fn (MediaAsset $asset) => MediaOptimizer::isBlogCover($disk->path($asset->file_path)))
+            ->mapWithKeys(fn (MediaAsset $asset) => [$asset->id => $options[$asset->id]])
+            ->all();
     }
 
     public static function table(Table $table): Table

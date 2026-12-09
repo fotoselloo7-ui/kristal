@@ -75,6 +75,12 @@ final class KristalContent
         $records = [];
         foreach ($sections as $order => $row) {
             [$slug, $title, $kicker, $excerpt, $cover, $link, $button] = array_pad($row, 7, null);
+            if ($slug === 'cta') {
+                $records[] = self::blogSection($order++);
+            }
+            if ($slug === 'services') {
+                $button = 'Tüm Hizmetleri İncele';
+            }
             $records[] = self::record('section', $slug, $title, $order, $excerpt, null, $cover, compact('kicker', 'link', 'button'));
         }
         foreach ($slides as $order => [$slug, $title, $accent, $excerpt, $cover, $link, $button, $secondary_link, $secondary_button]) {
@@ -117,6 +123,13 @@ final class KristalContent
         }
 
         return $records;
+    }
+
+    public static function blogSection(int $order): array
+    {
+        return self::record('section', 'blog', 'Blog ve Sektörel Bilgiler', $order,
+            'Endüstriyel soğutma teknolojileri, enerji verimliliği ve sektörel gelişmeler hakkında güncel bilgiler.',
+            meta: ['kicker' => 'BİLGİ MERKEZİ', 'button' => 'Tüm Blog Yazılarını İncele', 'link' => '/blog', 'post_limit' => 3]);
     }
 
     private static function record(string $type, string $slug, string $title, int $sort_order, ?string $excerpt = null, ?string $body = null, ?string $cover = null, array $meta = []): array

@@ -45,7 +45,7 @@ class SiteController
     {
         [$slug] = config("kristal.collections.{$type}");
         $collectionName = $site->text('collection_'.$type);
-        $items = $site->records($type);
+        $items = $type === 'post' ? $site->latestPosts() : $site->records($type);
         $categories = $site->records($type.'-category');
         $selected = null;
         if ($category !== null) {
@@ -113,7 +113,7 @@ class SiteController
         $schema = [
             '@context' => 'https://schema.org',
             '@type' => match ($record->type) {
-                'post' => 'Article', 'product' => 'Product', 'service' => 'Service', default => 'WebPage',
+                'post' => 'BlogPosting', 'product' => 'Product', 'service' => 'Service', default => 'WebPage',
             },
             'name' => $record->label(),
             'description' => $meta['seo_description'] ?? $record->excerpt ?? $record->body,
@@ -122,9 +122,28 @@ class SiteController
         if ($cover !== null) {
             $schema['image'] = $cover;
         }
+        $relatedServices = collect();
+        if ($record->type === 'post') {
+            $headingUrl = $site->seoLink($site->path, canonical: true);
+            $schema += array_filter([
+                'headline' => $record->label(),
+                'mainEntityOfPage' => $headingUrl,
+                'inLanguage' => $site->locale,
+                'datePublished' => $record->publicationDate()?->toIso8601String(),
+                'dateModified' => $record->updated_at?->toIso8601String(),
+                'author' => filled($meta['author'] ?? null) ? ['@type' => 'Person', 'name' => $meta['author']] : null,
+            ]);
+            $schema['url'] = $headingUrl;
+            $relatedServices = $related->where('type', 'service');
+            $selectedPosts = $related->where('type', 'post')->where('id', '!=', $record->id);
+            $related = $selectedPosts->concat($site->latestPosts()->filter(fn (Content $post) =>
+                $post->id !== $record->id && $post->slug !== $record->slug
+                && ($post->meta['blog_category'] ?? null) === ($meta['blog_category'] ?? null)))
+                ->unique('slug')->take(3);
+        }
 
         return view('site.detail', [
-            'site' => $site, 'record' => $record, 'related' => $related, 'noindex' => $noindex, 'schema' => $schema,
+            'site' => $site, 'record' => $record, 'related' => $related, 'relatedServices' => $relatedServices, 'noindex' => $noindex, 'schema' => $schema,
             'title' => $record->label(), 'description' => $schema['description'],
             'seoRecord' => $record, 'ogImage' => $cover,
             'ogType' => $record->type === 'post' ? 'article' : 'website',
@@ -141,7 +160,7 @@ class SiteController
     public static function contactView(Site $site): View
     {
         $quote = $site->path === '/teklif';
-        $title = $site->text($quote ? 'search_quote' : 'search_contact');
+        $title = $site->text($quote ? 'quote_title' : 'search_contact');
         $schema = [
             '@context' => 'https://schema.org',
             '@type' => $quote ? 'WebPage' : 'ContactPage',
@@ -149,10 +168,10 @@ class SiteController
             'url' => $site->seoLink($site->path),
         ];
 
-        return view('site.contact', [
+        return view($quote ? 'site.quote' : 'site.contact', [
             'site' => $site, 'title' => $title, 'quote' => $quote, 'schema' => $schema,
             'breadcrumbs' => SiteSeo::breadcrumbs($site, $title),
-            'description' => $site->text($quote ? 'quote_intro' : 'contact_intro'),
+            'description' => $site->text($quote ? 'quote_description' : 'contact_intro'),
         ]);
     }
 

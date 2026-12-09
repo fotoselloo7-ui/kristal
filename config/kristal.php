@@ -12,7 +12,7 @@ return [
         'catalog' => ['e-katalog', 'E-Katalog'],
         'legal' => ['yasal', 'Yasal Bilgiler'],
     ],
-    'sections' => ['hero', 'benefits', 'services', 'about', 'products', 'applications', 'cta'],
+    'sections' => ['hero', 'benefits', 'services', 'about', 'products', 'applications', 'blog', 'cta'],
     'types' => [
         'section' => 'Ana Sayfa Bölümleri', 'slide' => 'Slaytlar', 'benefit' => 'Avantajlar',
         'menu' => 'Menüler', 'page' => 'Kurumsal Sayfalar', 'service' => 'Hizmetler',

@@ -4,7 +4,7 @@
 .page-heading .prose{margin-block-start:10px}
 .page-heading .breadcrumbs{font-size:clamp(11px,1.5vw,14px);margin-block-end:10px}
 .page-panel{min-width:0;padding:clamp(15px,2.1vw,30px);border:1px solid #426176;border-radius:7px;background:linear-gradient(145deg,#183448,#112634);color:var(--ink)}
-.empty-collection{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;max-width:760px}
+.empty-collection{max-width:760px}
 .page-content .page-grid{gap:clamp(10px,1.25vw,18px)}
 .page-grid .card-link{min-height:0;aspect-ratio:16/10}
 .page-grid .card-link:not(:has(img)){min-height:92px;aspect-ratio:auto}
@@ -24,9 +24,47 @@
 .contact-panel .inquiry-form{gap:12px;margin-top:12px}
 .contact-panel .button{justify-self:end}
 .page-content .simple-list.page-panel{padding-inline:clamp(26px,4vw,48px);max-width:620px}
+.page-heading .blog-meta{margin-top:10px}
+.blog-toc{max-width:74ch;margin-block-end:18px}
+.blog-toc h2:first-child{margin-top:0}
+.blog-toc :is(ul,ol){padding-inline-start:1.4em}
+.page-content .prose h3{margin-block:12px 4px}
+.blog-share a+a{margin-inline-start:12px}
+.quote-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:clamp(12px,2vw,26px)}
+.quote-panel,.quote-sidebar{background:linear-gradient(145deg,var(--panel),var(--navy))}
+.quote-form{display:grid;gap:clamp(12px,1.6vw,22px)}
+.quote-form fieldset{min-width:0;margin:0;padding:clamp(10px,1.6vw,20px);border:1px solid var(--line);border-radius:6px}
+.quote-form legend{padding-inline:6px;color:var(--brand-site-text,var(--ink));font-weight:700}
+.quote-form legend .icon,.quote-process .icon,.quote-result>.icon{color:var(--cyan)}
+.quote-form .inquiry-form{margin-top:0;max-width:none}
+.quote-form .inquiry-form select{min-width:0;width:100%;padding:8px 10px;border:1px solid #6b8291;background:#0d2130;color:#fff;border-radius:4px;font-family:inherit;font-size:inherit}
+.quote-form [aria-invalid=true]{border-color:#ff8d8d!important}
+.quote-required,.quote-error{color:#ffadae}
+.quote-help{color:var(--brand-site-text,var(--muted));font-size:.9em}
+.quote-upload{display:grid;gap:6px;margin-bottom:6px}
+.quote-upload input{width:100%;min-width:0;color:inherit}
+.quote-upload input::file-selector-button{font:inherit;color:inherit;background:var(--panel);border:1px solid #6b8291;border-radius:4px;padding:4px;margin-inline-end:6px}
+.quote-check{display:flex;gap:8px;align-items:start;margin-top:8px}
+.quote-submit{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.quote-submit button:disabled{opacity:.7}
+.quote-sidebar>h2:first-child{margin-top:0}
+.quote-process{list-style:none;display:grid;gap:12px;margin:12px 0;padding:0;counter-reset:steps}
+.quote-process li{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:6px;counter-increment:steps}
+.quote-process li::before{content:counter(steps);font-weight:700;color:var(--cyan)}
+.quote-process .icon,.quote-result>.icon{width:1.3em;height:1.3em}
+.quote-contact p{display:flex;align-items:baseline;gap:8px;overflow-wrap:anywhere}
+.quote-sidebar details{margin-top:12px;overflow-wrap:anywhere}
+.quote-sidebar details p{margin-top:8px;font-size:.9em}
+.quote-result{text-align:center;padding:clamp(12px,3vw,38px);overflow-wrap:anywhere}
+.quote-result .button{margin-top:12px}
+@media(max-width:767px){
+    .quote-layout{grid-template-columns:minmax(0,1fr)}
+}
 @media(max-width:630px){
     .page-content .contact-grid{grid-template-columns:1fr}
-    .empty-collection .button{margin-inline-start:auto}
     .page-grid .card-link{min-height:120px}
     .page-cover{margin:13px 0 16px}
+}
+@media(max-width:440px){
+    .quote-form .inquiry-form{grid-template-columns:minmax(0,1fr)}
 }

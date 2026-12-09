@@ -9,6 +9,6 @@
             <h2>{{ $section->title }}</h2>
             @if($section->excerpt)<p>{{ $section->excerpt }}</p>@endif
         </div>
-        @include('site.action', ['style' => 'button-primary', 'icon' => 'calendar-days'])
+        <div class="section-action">@include('site.action', ['style' => 'button-primary', 'icon' => 'calendar-days'])</div>
     </div>
 </section>

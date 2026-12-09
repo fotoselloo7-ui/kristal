@@ -1,6 +1,6 @@
 <x-filament-panels::page>
     <x-filament::section heading="NetVera">
-        <dl class="space-y-3">
+        <dl class="kristal-admin-summary">
             <div><dt class="font-semibold">Durum</dt><dd>{{ $status }}</dd></div>
             <div><dt class="font-semibold">Ürün</dt><dd>{{ $license['product'] ?? 'Doğrulanmış kod bekleniyor' }}</dd></div>
             <div><dt class="font-semibold">Alan adı</dt><dd>{{ $license['domain'] ?? 'APP_URL ayarlanmalı' }}</dd></div>

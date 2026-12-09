@@ -53,6 +53,13 @@ final class Site
         return $this->records($type)->firstWhere('slug', $slug);
     }
 
+    public function latestPosts(): Collection
+    {
+        return $this->records('post')->sortByDesc(
+            fn (Content $post): array => [$post->publicationDate()?->timestamp ?? 0, $post->id],
+        )->values();
+    }
+
     public function setting(string $key, mixed $default = null): mixed
     {
         if ($this->locale !== 'tr' && in_array($key, ['description', 'address'], true)) {

@@ -17,3 +17,7 @@ Panel adresi sitenin HTTPS alan adı altında `/admin`. **Profil** bölümünden
 | Lisans Yönetimi | Alan adı ve lisans süresini kontrol edin. Merkezce doğrulanmış ürüne ait lisansla aktivasyon ve gerektiğinde manuel kontrol yapın. |
 
 Editör içerikleri ve medya kütüphanesini yönetebilir. Kullanıcılar, marka ayarları, talepler, SMTP, lisans ve yedekler yöneticiyle sınırlıdır. Proje görsellerini gerçek tesise ait oldukları ve kullanım izni doğrulandığında yükleyin. Müşteriye açık statik ön izleme onaylı demo içeriğini kullanır. Panel değişiklikleri canlı PHP sitesinde görülür.
+
+**Teklifler.** Talep numarasıyla arama yapın ve **Ayrıntılar** üzerinden proje bilgilerini, ekleri ve durum geçmişini açın. Durum değiştirdiğinizde geçmiş güncellenir. Yönetici notlarını aynı ekrandan kaydedin. Onaylı KVKK aydınlatma metni `kvkk-aydinlatma-metni` kısa adıyla yayımlandığında teklif formu bu sayfaya bağlantı verir.
+
+**Blog.** Yazıları **Blog Yönetimi** bölümünde oluşturun. Metin bölümleri, alt başlıklar ve ilgili hizmet seçimleri yazının içindekiler, H2/H3 ve bağlantılarını oluşturur. Doğrudan yüklenen kapak 1280 × 720 WebP olarak hazırlanır. Ana Sayfa Yönetimi'ndeki `blog` kaydı başlık, açıklama, bağlantı, sıra, görünürlük ve yazı sayısını yönetir. Bölümde ilgili dilde yayında olan yazılar görünür.

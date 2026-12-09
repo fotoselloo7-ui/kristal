@@ -22,4 +22,9 @@ class Content extends Model
     {
         return $this->meta['cover_upload'] ?? $this->cover_path;
     }
+
+    public function publicationDate(): ?\Illuminate\Support\Carbon
+    {
+        return $this->published_at ?? $this->created_at;
+    }
 }

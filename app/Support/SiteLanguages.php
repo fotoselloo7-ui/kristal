@@ -45,6 +45,10 @@ final class SiteLanguages
     {
         $file = lang_path($locale.'/site.php');
         $base = preg_match('/^[a-z]{2}$/D', $locale) && is_file($file) ? require $file : [];
+        $features = lang_path($locale.'/public-features.php');
+        if ($base !== [] && is_file($features)) {
+            $base += require $features;
+        }
 
         return array_replace($base, array_filter($custom, fn ($value) => is_string($value) && trim($value) !== ''));
     }

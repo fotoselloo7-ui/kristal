@@ -23,16 +23,20 @@
                 <p class="visual-note">{{ $site->text('sample_images') }}</p>
             @endif
             <h2 class="visually-hidden">{{ $title }} · {{ $site->text('content_list') }}</h2>
-            <div class="card-grid page-grid">
+            <div class="{{ $type === 'post' ? 'blog-grid' : 'card-grid page-grid' }}">
                 @foreach($items as $item)
-                    @include('site.card', ['priorityImage' => $loop->first])
+                    @if($type === 'post')
+                        @include('site.blog-card', ['post' => $item])
+                    @else
+                        @include('site.card', ['priorityImage' => $loop->first])
+                    @endif
                 @endforeach
             </div>
         @else
             <div class="page-panel empty-collection">
                 <p>{{ $site->text('empty') }}</p>
                 @if($type === 'reference')
-                    <a class="button button-outline" href="{{ $site->link('/uygulamalar') }}">{{ $site->text('collection_application') }} <x-site-icon name="arrow-right" /></a>
+                    <div class="section-action"><a class="button button-outline" href="{{ $site->link('/uygulamalar') }}">{{ $site->text('collection_application') }} <x-site-icon name="arrow-right" /></a></div>
                 @endif
             </div>
         @endif

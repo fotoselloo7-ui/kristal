@@ -14,7 +14,7 @@ Referansa azami görsel sadakat: yakın ekran genişliğinde blok yükseklikleri
 - Kurumsal: solda tesis görseli, turkuaz diyagonal sınır, sağda metin ve üç avantaj; referanstaki deneyim alanının yeri korunur ancak gerçek sayı onayla yayınlanır.
 - Ürünler: ortalı başlık, dört eşit görselli kart, ok navigasyonu ve tüm ürünler butonu.
 - Uygulamalar/referanslar: dört görselli kart, tüm referanslar butonu.
-- Teklif şeridi: turkuaz vurgulu koyu endüstriyel zemin, sol metin, sağ tek satır CTA.
+- Teklif şeridi: turkuaz vurgulu koyu endüstriyel zemin, sol metin ve altında ortalanmış tek satır CTA.
 - Footer: masaüstünde marka, hızlı menü, hizmetler ve iletişim için dört kolon. Telif ve yasal bağlantılar alt bantta yer alır.
 ## Tasarım sistemi
 Önerilen palet: #081521, #102737, #18394D, #00CDEB, #F3F7FA. Referanstan örneklenerek tonlar ince ayarlanabilir. Poppins ve Lucide SVG, sabit kart/CTA ölçüleri, tutarlı aralıklar. Düşük kontrastlı metin kullanma. Desktop 4 kolon; tablet 2; mobil 1 veya 2 (okunabilirliğe göre), 320px taşma yok. Menü mobilde gerçek çalışır. Fotoğraflar ayrı WebP, hero öncelikli; geri kalan lazy-load. Referans maketini komple sayfaya resim olarak koyma. Sahte tesis ve proje görsellerini temsili olarak işaretle veya firma onaylı gerçek fotoğrafları kullan; fotoğraf eksikliğini gizleme.
@@ -22,7 +22,7 @@ Referansa azami görsel sadakat: yakın ekran genişliğinde blok yükseklikleri
 
 - Slider metni ve butonları tek grup olarak üstten hizalanır. Üst iç boşluk 20–25 px civarında tutulur. Slaytın yüksekliğini içeriği belirler ve göstergeler butonların yakınında yer alır. Görselle metin arasındaki kontrast korunur ve mobilde küçük başlığın solunda çizgi kullanılmaz.
 - Bilgilendirme ve teklif kartlarında başlık, açıklama ve buton arasında tutarlı aralıklar kullanılır. Teklif alanında dengeli iç kenar boşlukları, okunabilir metin, dağ görseli ve koyu turkuaz palet korunur. Mobilde eğik çizgi kaldırılır.
-- Buton etiketleri tek satırdır. Kartın akışı gerektiriyorsa buton sağ alta yerleştirilir. Mobil teklif kartı ve Hakkımızda bölümü bu hizayı kullanır.
+- Buton etiketleri tek satırdır. Bölüm sonu aksiyonları tüm ekran genişliklerinde ortalanır ve bölüm içeriğini 12 px aralıkla izler. Bu düzen Hakkımızda ve genel teklif şeridini de kapsar. Slider, header, kart içi oklar ve form gönderme düğmeleri kendi yerleşimlerini kullanır.
 - Mobil footer, logo ve firma açıklaması, Hızlı Menü, Hizmet Alanlarımız, İletişim Bilgileri, telif ve yasal bağlantılar sırasıyla tek kolon olarak akar. Bölümler tam genişlikte ve aynı sol hizada açılır. İnce, düşük kontrastlı ayırıcılar, okunabilir başlıklar ve dokunmaya uygun bağlantılar kullanılır.
 - Mobil düzen içerik akışına göre kurulur. Gereksiz dikey boşluklar giderilir ve onaylı masaüstü yerleşimi korunur.
 

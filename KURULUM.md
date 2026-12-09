@@ -13,6 +13,7 @@ Paket adı `netvera-kristal-group-v1.0.0.zip`. Hazır paket PHP uygulamasını, 
 | Dosyalar | Uygulama dosyaları 0644. Uygulama sahibi `storage/` ve `bootstrap/cache/` alanlarına yazabilmeli. Özel arşiv dizini 0700, gerçek `.env` 0600. |
 | Zamanlanmış işler | cPanel Cron Jobs üzerinden aktif PHP yürütülebilir dosyasıyla 15 dakikada bir `artisan schedule:run`. |
 | Yedekleme ve posta | SQL yedeği için `mysqldump` veya uyumlu istemci ve veritabanı yetkileri. SMTP için sağlayıcıya giden TLS veya STARTTLS bağlantısı. |
+| Teklif belgeleri | PHP için `upload_max_filesize=10M`, `post_max_size=64M` ve `max_file_uploads` en az 5. Web sunucusunda istek gövdesi sınırı en az 64 MB. |
 
 cPanel ana alan adı belge kökünü panelden değiştirtmiyorsa eşlemeyi hosting sağlayıcısına yaptırın. Laravel kökünü ve `.env` dosyasını web kökünün dışında tutun. [cPanel alan adı ve belge kökü kılavuzu](https://docs.cpanel.net/knowledge-base/cpanel-product/how-domains-serve-content/)
 
@@ -35,5 +36,7 @@ cPanel ana alan adı belge kökünü panelden değiştirtmiyorsa eşlemeyi hosti
 NetVera operatörü ürün kodunu doğruladığında `NETVERA_LICENSE_PRODUCT` alanına girin. Üretimde kamu sayfalarının açılması için **Lisans Yönetimi** ekranından bu alan adına ait lisansı etkinleştirin. Yönetim ekranları lisans kurtarması için erişilebilir kalır. Cron komutunda cPanel'in doğru PHP yolu ile proje kökünü kullanın. HTTPS, canonical alan adı, hedef yönlendirmeler, SMTP ve yedekten dönüşü hostingde sınayın.
 
 Mevcut kurulu veritabanına eski adres eşleştirmelerini eklemek için `php artisan db:seed --class=LegacyRedirectSeeder --force` çalıştırın. Bu komut mevcut 301 kayıtlarını korur. İlk web kurulumunda eşleştirmeler otomatik eklenir.
+
+Mevcut bir kurulumu güncellerken veritabanını ve gerekiyorsa `storage/app/private/inquiry-documents` dizinini özel olarak yedekleyin. Yeni sürüm dosyalarını yükledikten sonra `php artisan migrate --force` çalıştırın. Bu dizini web köküne bağlamayın. Teklif belgeleri mevcut genel medya yedeğine dahil değildir.
 
 [Ayrıntılı dağıtım ve yedekleme kılavuzu](deploy/README.md) · [Yönetim kılavuzu](ADMIN-KULLANIM.md)
