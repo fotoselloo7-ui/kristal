@@ -1,6 +1,6 @@
 .page-content{padding:clamp(24px,4.7vw,68px) 0;min-height:0}
 .page-heading{padding-block-end:clamp(14px,2vw,26px);margin-block-end:clamp(14px,2vw,26px);border-bottom:1px solid #36566b}
-.page-heading h1{margin:0;font-size:clamp(30px,4vw,55px);line-height:1.13}
+.page-heading h1{margin:0;font-size:clamp(30px,4vw,55px);--line-height-ratio:1.13}
 .page-heading .prose{margin-block-start:10px}
 .page-heading .breadcrumbs{font-size:clamp(11px,1.5vw,14px);margin-block-end:10px}
 .page-panel{min-width:0;padding:clamp(15px,2.1vw,30px);border:1px solid #426176;border-radius:7px;background:linear-gradient(145deg,#183448,#112634);color:var(--ink)}
