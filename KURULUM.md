@@ -39,4 +39,6 @@ Mevcut kurulu veritabanına eski adres eşleştirmelerini eklemek için `php art
 
 Mevcut bir kurulumu güncellerken veritabanını ve gerekiyorsa `storage/app/private/inquiry-documents` dizinini özel olarak yedekleyin. Yeni sürüm dosyalarını yükledikten sonra `php artisan migrate --force` çalıştırın. Bu dizini web köküne bağlamayın. Teklif belgeleri mevcut genel medya yedeğine dahil değildir.
 
+Kurulum paketindeki on editoryal yazıyı ve medya kayıtlarını eklemek için proje kökünde `php artisan kristal:blog-import` çalıştırın. Yazılar taslak olarak eklenir. Mevcut bir yazının üzerine yazılmaz ve üretim yayını Blog Yönetimi'nden onaylanır.
+
 [Ayrıntılı dağıtım ve yedekleme kılavuzu](deploy/README.md) · [Yönetim kılavuzu](ADMIN-KULLANIM.md)

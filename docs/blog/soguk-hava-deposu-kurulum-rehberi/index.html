@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Soğuk Hava Deposu Kurulumu: Keşiften Kabul Testine</title>
+    <meta name="description" content="Soğuk hava deposu kurulumunda ürün akışı, ısı yükü, yalıtım, kapı, saha altyapısı ve devreye alma için pratik kontrol adımlarını ve kabul ölçütlerini görün.">
+            <meta name="robots" content="noindex,nofollow">
+            <link rel="icon" href="../../site/images/favicon.webp">
+    <link rel="stylesheet" href="../../site/site.css">
+        <link rel="stylesheet" href="../../site/subpages.css">
+        <script src="../../site/site.js" defer></script>
+    </head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden">
+<symbol id="icon-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" /><path d="M14 2v6h6M10 9H8m8 4H8m8 4H8" /></symbol>
+<symbol id="icon-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></symbol>
+<symbol id="icon-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" /></symbol>
+<symbol id="icon-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3" />
+  <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" />
+  <path d="m21 3 1 11h-2" />
+  <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" />
+  <path d="M3 4h8" /></symbol>
+<symbol id="icon-headset" viewBox="0 0 24 24"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z" />
+  <path d="M21 16v2a4 4 0 0 1-4 4h-5" /></symbol>
+<symbol id="icon-snowflake" viewBox="0 0 24 24"><path d="m10 20-1.25-2.5L6 18" />
+  <path d="M10 4 8.75 6.5 6 6" />
+  <path d="m14 20 1.25-2.5L18 18" />
+  <path d="m14 4 1.25 2.5L18 6" />
+  <path d="m17 21-3-6h-4" />
+  <path d="m17 3-3 6 1.5 3" />
+  <path d="M2 12h6.5L10 9" />
+  <path d="m20 10-1.5 2 1.5 2" />
+  <path d="M22 12h-6.5L14 15" />
+  <path d="m4 10 1.5 2L4 14" />
+  <path d="m7 21 3-6-1.5-3" />
+  <path d="m7 3 3 6h4" /></symbol>
+<symbol id="icon-cpu" viewBox="0 0 24 24"><path d="M12 20v2" />
+  <path d="M12 2v2" />
+  <path d="M17 20v2" />
+  <path d="M17 2v2" />
+  <path d="M2 12h2" />
+  <path d="M2 17h2" />
+  <path d="M2 7h2" />
+  <path d="M20 12h2" />
+  <path d="M20 17h2" />
+  <path d="M20 7h2" />
+  <path d="M7 20v2" />
+  <path d="M7 2v2" />
+  <rect x="4" y="4" width="16" height="16" rx="2" />
+  <rect x="8" y="8" width="8" height="8" rx="1" /></symbol>
+<symbol id="icon-fan" viewBox="0 0 24 24"><path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618z" />
+  <path d="M12 12v.01" /></symbol>
+<symbol id="icon-wind" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2" />
+  <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" />
+  <path d="M9.8 4.4A2 2 0 1 1 11 8H2" /></symbol>
+<symbol id="icon-warehouse" viewBox="0 0 24 24"><path d="M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11" />
+  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z" />
+  <path d="M6 13h12" />
+  <path d="M6 17h12" /></symbol>
+<symbol id="icon-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" /></symbol>
+<symbol id="icon-thermometer-snowflake" viewBox="0 0 24 24"><path d="m10 20-1.25-2.5L6 18" />
+  <path d="M10 4 8.75 6.5 6 6" />
+  <path d="M10.585 15H10" />
+  <path d="M2 12h6.5L10 9" />
+  <path d="M20 14.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z" />
+  <path d="m4 10 1.5 2L4 14" />
+  <path d="m7 21 3-6-1.5-3" />
+  <path d="m7 3 3 6h2" /></symbol>
+<symbol id="icon-drafting-compass" viewBox="0 0 24 24"><path d="m12.99 6.74 1.93 3.44" />
+  <path d="M19.136 12a10 10 0 0 1-14.271 0" />
+  <path d="m21 21-2.16-3.84" />
+  <path d="m3 21 8.02-14.26" />
+  <circle cx="12" cy="5" r="2" /></symbol>
+<symbol id="icon-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <circle cx="9" cy="7" r="4" /></symbol>
+<symbol id="icon-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" />
+  <circle cx="12" cy="8" r="6" /></symbol>
+<symbol id="icon-leaf" viewBox="0 0 24 24"><path d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20" />
+  <path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13" /></symbol>
+<symbol id="icon-apple" viewBox="0 0 24 24"><path d="M12 6.528V3a1 1 0 0 1 1-1" />
+  <path d="M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21" /></symbol>
+<symbol id="icon-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+  <path d="M15 18H9" />
+  <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+  <circle cx="17" cy="18" r="2" />
+  <circle cx="7" cy="18" r="2" /></symbol>
+<symbol id="icon-beef" viewBox="0 0 24 24"><path d="M16.4 13.7A6.5 6.5 0 1 0 6.28 6.6c-1.1 3.13-.78 3.9-3.18 6.08A3 3 0 0 0 5 18c4 0 8.4-1.8 11.4-4.3" />
+  <path d="m18.5 6 1.754 3.5a6.48 6.48 0 0 1-1.854 8.2C15.4 20.2 11 22 7 22a3 3 0 0 1-2.68-1.66L2.4 16.5" />
+  <circle cx="12.5" cy="8.5" r="2.5" /></symbol>
+<symbol id="icon-milk" viewBox="0 0 24 24"><path d="M8 2h8" />
+  <path d="M9 2v2.789a4 4 0 0 1-.672 2.219l-.656.984A4 4 0 0 0 7 10.212V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9.789a4 4 0 0 0-.672-2.219l-.656-.984A4 4 0 0 1 15 4.788V2" />
+  <path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0" /></symbol>
+<symbol id="icon-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
+<symbol id="icon-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" />
+  <path d="M12 18h.01" /></symbol>
+<symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" /></symbol>
+<symbol id="icon-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+  <rect x="2" y="4" width="20" height="16" rx="2" /></symbol>
+<symbol id="icon-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></symbol>
+<symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+<symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></symbol>
+<symbol id="icon-circle-arrow-right" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+  <path d="m12 16 4-4-4-4" />
+  <path d="M8 12h8" /></symbol>
+<symbol id="icon-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" />
+  <path d="M8 13h.01" />
+  <path d="M12 13h.01" />
+  <path d="M16 13h.01" />
+  <path d="M8 17h.01" />
+  <path d="M12 17h.01" />
+  <path d="M16 17h.01" /></symbol>
+<symbol id="icon-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol>
+</svg>
+
+<a class="skip-link" href="#ana-icerik">Ana içeriğe geç</a>
+<div class="topbar">
+    <div class="container topbar-inner">
+                                    <a href="tel:+902425285001"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-phone"/></svg>
+0242 528 50 01</a>
+                                                <a href="tel:+905551521007"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-smartphone"/></svg>
+0555 152 10 07</a>
+                                        <span class="topbar-end"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-globe"/></svg>
+kristalgroups.com</span>
+                    </div>
+</div>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="../../index.html" aria-label="Kristal Group anasayfa">
+            <img class="stock-logo"
+    src="../../site/images/logo.webp"
+     width="612" height="152"     alt="Kristal Group">
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Ana menüyü aç"  aria-expanded="false" aria-controls="main-navigation"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-menu"/></svg>
+</button>
+        <nav id="main-navigation" class="main-nav" aria-label="Ana menü">
+                                                                <a class="nav-link" href="../../index.html" >Anasayfa</a>
+                                                                                <details class="nav-group">
+                        <summary class="nav-link">Kurumsal <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"/></svg>
+</summary>
+                        <div class="submenu">
+                            <a href="../../kurumsal/index.html" >Kurumsal</a>
+                                                            <a href="../../kurumsal/hakkimizda/index.html" >Hakkımızda</a>
+                                                            <a href="../../kurumsal/vizyon-misyon/index.html" >Vizyon ve Misyon</a>
+                                                            <a href="../../kurumsal/kalite/index.html" >Kalite</a>
+                                                            <a href="../../kurumsal/belgeler/index.html" >Belgeler</a>
+                                                    </div>
+                    </details>
+                                                                                <details class="nav-group">
+                        <summary class="nav-link">Hizmet Alanlarımız <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"/></svg>
+</summary>
+                        <div class="submenu">
+                            <a href="../../hizmetler/index.html" >Hizmet Alanlarımız</a>
+                                                            <a href="../../hizmetler/kategori/soguk-depolama/index.html" >Soğuk Depolama</a>
+                                                            <a href="../../hizmetler/kategori/makine-sistemleri/index.html" >Makine Sistemleri</a>
+                                                    </div>
+                    </details>
+                                                                                <details class="nav-group">
+                        <summary class="nav-link">Ürünler <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"/></svg>
+</summary>
+                        <div class="submenu">
+                            <a href="../../urunler/index.html" >Ürünler</a>
+                                                            <a href="../../urunler/kategori/sogutma-ekipmanlari/index.html" >Soğutma Ekipmanları</a>
+                                                            <a href="../../urunler/kategori/oda-bilesenleri/index.html" >Soğuk Oda Bileşenleri</a>
+                                                    </div>
+                    </details>
+                                                                                <details class="nav-group">
+                        <summary class="nav-link">Uygulamalar <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"/></svg>
+</summary>
+                        <div class="submenu">
+                            <a href="../../uygulamalar/index.html" >Uygulamalar</a>
+                                                            <a href="../../uygulamalar/gida-tarim-depolama/index.html" >Gıda ve Tarım Depolama</a>
+                                                            <a href="../../uygulamalar/soguk-zincir/index.html" >Soğuk Zincir Lojistiği</a>
+                                                            <a href="../../uygulamalar/et-urunleri/index.html" >Et ve Et Ürünleri İşleme Tesisleri</a>
+                                                            <a href="../../uygulamalar/sut-urunleri/index.html" >Süt ve Süt Ürünleri Tesisleri</a>
+                                                    </div>
+                    </details>
+                                                                                <a class="nav-link" href="../../referanslar/index.html" >Referanslar</a>
+                                                                                <a class="nav-link" href="../../iletisim/index.html" >İletişim</a>
+                                    </nav>
+        <a class="button button-primary header-cta" href="../../teklif/index.html">TEKLİF AL <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"/></svg>
+</a>    </div>
+</header>
+<main id="ana-icerik">    <div class="page-content blog-detail">
+    <div class="container">
+        <article>
+            <header class="page-heading">
+                <nav class="breadcrumbs" aria-label="Sayfa konumu">
+                    <a href="../../index.html">Anasayfa</a><span aria-hidden="true">/</span>
+                    <a href="../../blog/index.html">Blog</a><span aria-hidden="true">/</span>
+                    <span aria-current="page">Soğuk Hava Deposu Kurulumunda Nelere Dikkat Edilmeli?</span>
+                </nav>
+                                <h1>Soğuk Hava Deposu Kurulumunda Nelere Dikkat Edilmeli?</h1>
+                <p class="blog-meta">
+    <span>Projelendirme</span>            <time datetime="2026-12-09T00:00:00+00:00">9 Aralık 2026</time>
+                <span>Kristal Group</span>
+        <span>Yaklaşık 6 dk okuma</span>
+                    <span>Güncelleme <time datetime="2026-12-09T00:00:00+00:00">9 Aralık 2026</time></span>
+            </p>
+            </header>
+                            <figure class="blog-image blog-cover">
+                    <img src="../../site/images/blog/soguk-hava-deposu-kurulum-kapak.webp" width="1280" height="720" alt="Yeni kurulmuş boş soğuk hava deposundaki yalıtımlı endüstriyel kapılar" fetchpriority="high" decoding="async">
+                    <figcaption>Temsili görsel</figcaption>                </figure>
+                        <div class="blog-reading">
+                <div class="prose blog-lead"><p>Soğuk hava deposu kurulumunda önce hangi ürünün, ne kadar yükle ve hangi sıcaklık koşullarında depolanacağını tanımlayın. Sonra ısı yükü hesabını, yapı detaylarını, ekipman ve saha altyapısını bu kullanım senaryosuna göre değerlendirin. İş sonunda yalnız boş oda sıcaklığını görmek yerine, temsil edici yük altında performansı ve alarm senaryolarını doğrulayın. Bir soğuk depo için iki teklif aynı metrekareyi kullanabilir ve buna rağmen farklı işleri kapsayabilir. Kapsamı eşitlemenin yolu, keşif sırasında kabul ölçütlerini de yazmaktır.</p>
+</div>
+                                    <nav class="page-panel blog-toc" aria-labelledby="blog-toc-heading">
+                        <p id="blog-toc-heading">İçindekiler</p>
+                        <ol>
+                                                                                            <li><a href="#bolum-1">Keşifte ürünü ve depo akışını haritalayın</a>
+                                                                            <ul>                                            <li><a href="#bolum-1-1">Proje kararlarını tek sayfada izleyin</a></li>
+                                        </ul>
+                                                                    </li>
+                                                                                            <li><a href="#bolum-2">Isı yükünü ve teklif varsayımlarını karşılaştırın</a>
+                                                                    </li>
+                                                                                            <li><a href="#bolum-3">Panelden zemine kadar birleşimlere bakın</a>
+                                                                    </li>
+                                                                                            <li><a href="#bolum-4">Devreye alma ve teslim kabulünü ayrı düşünün</a>
+                                                                            <ul>                                            <li><a href="#bolum-4-1">Alarm testine teslim zincirini de katın</a></li>
+                                        </ul>
+                                                                    </li>
+                                                                                            <li><a href="#bolum-5">Proje teklifine hangi belgeleri eklemek gerekir?</a>
+                                                                    </li>
+                                                        <li><a href="#sik-sorulanlar">Sık Sorulan Sorular</a></li>                        </ol>
+                    </nav>
+                                <div class="blog-article-body">
+                                                                    <section class="prose blog-chapter" aria-labelledby="bolum-1">
+                            <h2 id="bolum-1">Keşifte ürünü ve depo akışını haritalayın</h2>
+                            <p>Tesis planına ürün kabulünden sevkiyata kadar gerçekleşen adımları işaretleyin. Günlük giriş miktarı kadar, birkaç saat içinde üst üste gelen en ağır yükü de belirtin. Ürün giriş sıcaklığı, hedef ürün koşulu, ortalama depolama süresi ve depoya geliş biçimi hesapta farklı görevler üstlenir. Hazır soğutulmuş palet ile soğutulması gereken taze ürün aynı kabul şartıyla tanımlanmamalıdır.</p>
+    <p>Ürün grupları ayrı sıcaklık, nem veya hijyen rotası istiyorsa, oda sayısı ve ön alanlar bu ihtiyaçlardan çıkar. Örneğin tek bir kapıdan hem iade hem de sevkiyat yapılması, gün içindeki trafik desenini değiştirir. Palet ölçüleri, dönüş yarıçapı, raf düzeni ve en yüksek istif seviyesi plana işlenir. Ekipmanın servisi için gereken geçişlerin depolama kapasitesine dahil edilmemesine dikkat edin. Keşif toplantısında işletme, kalite ve bakım sorumlularını aynı planda buluşturun. Çizimdeki bir kapının hangi vardiyada ne kadar kullanılacağını açıklayan not, çoğu zaman oda ölçüsünden daha çok bilgi taşır. Ürün verisi eksikse hangi varsayımın geçici olduğu yazılmalı ve teklif karşılaştırmasında belirtilmelidir.</p>
+                                                            <p><a class="text-link" href="../../hizmetler/proje-muhendislik/index.html">Proje, Mühendislik ve Anahtar Teslim Kurulum</a></p>
+                                                                                        <h3 id="bolum-1-1">Proje kararlarını tek sayfada izleyin</h3>
+                                <p>İhtiyaç belgesinin ilk sayfasına normal işletme, yoğun işletme ve kesinti senaryolarını ayrı satırlarda yazabilirsiniz. Normal işletmede kaç vardiya çalışıldığı, yoğun zamanda hangi ürünlerin aynı anda geldiği, kesintide ise hangi alanların öncelikli olduğu belirtilir. Bilinmeyen değerler tahmini olarak işaretlenir ve o bilgiyi tamamlayacak sorumlu belirlenir. Teknik çizimde değişiklik yapıldığında hangi senaryonun etkilendiği incelenir. Böyle bir kayıt özellikle depo tasarımı sürerken üretim programı değiştiğinde işe yarar. Son toplantıda farklı tarihlerden alınan plan ve tekliflerin karşılaştırılması yerine, hangi girdilerin son kapsamı belirlediği her ekipçe görülebilir.</p>
+                                                                                                            </section>
+                                                                    <section class="prose blog-chapter" aria-labelledby="bolum-2">
+                            <h2 id="bolum-2">Isı yükünü ve teklif varsayımlarını karşılaştırın</h2>
+                            <p>Bir depo projesindeki yük yalnız duvarlardan geçen ısıdan oluşmaz. Ürünün giriş sıcaklığı, dış havanın kapıdan sızması, fanlar, aydınlatma ve odada çalışan ekipman da hesaba katılır. Bazı ürünler için solunumdan gelen yük ve hedef bağıl nem ayrı değerlendirilir. Çalışma süresi boyunca buz çözme ve yükleme etkisini de düşünmek gerekir. Böylece tasarımın belirli bir işletme durumunda neyi karşılayacağı anlaşılır.</p>
+    <p>Teklifleri karşılaştırırken hesapta kullanılan dış ortam sıcaklığını, ürün yükünü, kapı senaryosunu ve cihazın kapasite verdiği koşulları isteyin. Katalogda aynı kapasiteyi gösteren iki sistem, farklı buharlaşma veya yoğuşma koşullarına göre seçilmiş olabilir. Birinin üzerinden sıcak ürün soğutma süresi çıkarılmışsa, toplam bedel karşılaştırması yanıltıcı olur. Kapasitenin gelecekte büyütülmesi isteniyorsa ilk yatırımda hangi hat, yer ve elektrik altyapısının bu büyümeye hazır olacağını netleştirin. İşletme gereksinimi kadar servis erişimi, tedarik süresi ve çalışma kaydı da yazılı kapsamda yer almalıdır. Teklifte kullanılan kW değerinin soğutma kapasitesini mi elektrik gücünü mü ifade ettiğini ayrıca kontrol edin.</p>
+                                                                                                                    <figure class="blog-image">
+                                    <img src="../../site/images/blog/soguk-depo-panel-ve-esik.webp" width="1280" height="720" alt="Soğuk oda panel birleşimi, kapı contası ve zemin eşiği" loading="lazy" decoding="async">
+                                    <figcaption>Temsili görsel</figcaption>                                </figure>
+                                                                                </section>
+                                                                    <section class="prose blog-chapter" aria-labelledby="bolum-3">
+                            <h2 id="bolum-3">Panelden zemine kadar birleşimlere bakın</h2>
+                            <p>Yalıtımın başarısı panel yüzeyinden fazla ayrıntıya bağlıdır. Kapı çerçevesi, çatı ve zemin birleşimi, boru geçişleri ve panel ekleri zayıf kalırsa yoğuşma veya hava sızıntısı oluşabilir. Isı köprüleriyle buhar kontrolü birlikte ele alınır. Düşük sıcaklıktaki hacimlerde zemin ve alt yapı için gerekebilecek donma koruması, yapısal hesap ve sistem tasarımıyla belirlenir. Depoda araç kullanılıyorsa darbe koruması ve kapının kullanım sıklığı da seçimi etkiler.</p>
+    <p>Panel yangın performansı, hijyenik yüzey ihtiyacı ve detayların mevcut yapı ile uygunluğu projede incelenir. Evaporatör drenajı bakım için erişilebilir olmalı ve tahliye güzergâhı uygun çalışmalıdır. Makine dairesi ve çatı ekipmanı için taşıyıcılık, havalandırma, servis ulaşımı ve güvenlik koşulları ilgili disiplinlerle doğrulanır. Fiyat listesinde aynı panel kalınlığının yazması, bu detayların aynı nitelikte çözüldüğü anlamına gelmez. Talep dosyanıza birleşim çizimlerini, zeminin kullanım yükünü ve kapı aksesuarlarının dahil olup olmadığını ekletin. Sonradan açılan bir tesisat deliği veya değiştirilen raf planı gibi saha değişikliklerinin kim tarafından değerlendirileceğini sözleşmede belirleyin.</p>
+                                                                                                                                                <div class="blog-table">
+                                    <table>
+                                        <caption>Teknik karşılaştırma</caption>
+                                        <thead><tr><th scope="col">Kontrol</th><th scope="col">Teklif öncesi veri</th><th scope="col">Kabul kanıtı</th></tr></thead>
+                                        <tbody>                                            <tr><th scope="row">Isı yükü</th><td>Ürün girişi, kapı ve dış ortam senaryosu</td><td>Yüklü durum ölçümleri ve hesap varsayımları</td></tr>
+                                                                                    <tr><th scope="row">Yapı ve kapılar</th><td>Yerleşim, birleşim ve zemin planı</td><td>Saha detaylarının ve geçişlerin kontrolü</td></tr>
+                                                                                    <tr><th scope="row">Kontrol sistemi</th><td>Alarm kanalları ve kayıt sorumluları</td><td>Alarm iletim ve veri kaydı testi</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                                    </section>
+                                                                    <section class="prose blog-chapter" aria-labelledby="bolum-4">
+                            <h2 id="bolum-4">Devreye alma ve teslim kabulünü ayrı düşünün</h2>
+                            <p>Devreye almada ekipmanın güvenli ve projedeki çalışma düzenine uygun olduğunu kontrol eden teknik işlemler yapılır. Kabul ise işletmenin ihtiyaçlarının karşılandığını gösteren kayıt ve sonuçları içerir. Örneğin boş odada ulaşılan hava sıcaklığı ilk gözlemdir. Yüklü odada temsil edici raflara yerleştirilmiş ölçüm cihazlarından gelen veri, normal kullanım için daha açıklayıcıdır. Gerekli olduğunda ürün sıcaklığı ayrı sensör ve prosedürle doğrulanır.</p>
+    <p>Sıcaklık kayıtlarına kapı hareketleri, çalışma modu ve ölçüm konumu eşlik etmelidir. Kaçak veya güvenlik testi gibi uzmanlık gerektiren işlemler yetkili ekipler tarafından yapılır ve tutanakları saklanır. İşletmeye sensör konum planı, alarm sorumluları, elektrik ve boru şemaları, bakım dokümanları ile yedek parça bilgileri verilir. Alarm testinde uyarının ne zaman üretildiği kadar, gerçekten ilgili kişiye ulaşıp ulaşmadığı da kontrol edilir. Satın alma ekibiyle işletme ekibinin kabul öncesinde aynı kontrol listesine bakması, garanti kapsamına ait belirsizlikleri azaltır. Kabul için beklenen ürün yükü henüz tesiste yoksa ikinci bir yük testi tarihi belirlemek daha açık bir çözümdür.</p>
+                                                                                        <h3 id="bolum-4-1">Alarm testine teslim zincirini de katın</h3>
+                                <p>Alarmı yalnız kontrol ekranında görmekle yetinmeyin. Örnek senaryoda uyarının kimlere yönlendirildiğini, onların hangi adımı atmasının beklendiğini ve mesaj gelmezse ikinci yolun ne olacağını kontrol edin. Bir başka kabul kalemi, kayıt sisteminden belirli bir parti veya vardiyaya ait verinin operatör tarafından geri çağrılabilmesidir. Bu adım kullanıcı eğitiminin de parçası olabilir. Soğutma komutu ve alarm bildirimi teknik olarak çalışsa bile, vardiya ekibi mesajla ne yapacağını bilmiyorsa işletme riski devam eder. Uygulama sonunda teslim belgesine test tarihini ve sorumlu birimleri yazdırın.</p>
+                                                                                        <figure class="blog-image">
+                                    <img src="../../site/images/blog/soguk-depo-kabul-kontrolu.webp" width="1280" height="720" alt="Soğuk depo devreye alma sırasında saha koşullarını kontrol eden temsili teknisyen" loading="lazy" decoding="async">
+                                    <figcaption>Temsili görsel</figcaption>                                </figure>
+                                                                                </section>
+                                                                    <section class="prose blog-chapter" aria-labelledby="bolum-5">
+                            <h2 id="bolum-5">Proje teklifine hangi belgeleri eklemek gerekir?</h2>
+                            <p>İlk görüşme için ölçekli yerleşim veya ölçülü kroki, ürün tablosu, yük ve vardiya bilgisi, rezerv elektrik altyapısı ve sahaya erişim notları çoğu zaman yeterli başlangıç verisini sağlar. Mevcut tesiste değişiklik planlanıyorsa sıcaklık kayıtları, ekipman listesinin güncel kopyası ve yaşanan sorunun zamanı da değerlendirmeye yardımcı olur. Saha erişimi kısıtlıysa montaj saatleri ve üretim kesintisinin sınırları önceden konuşulmalıdır.</p>
+    <p>Satın alma tablosunda ekipman tedariki, mekanik montaj, elektrik bağlantısı, izolasyon, test, personel eğitimi ve işletmeye teslim belgelerini ayrı satırlara koyun. Her satır için sorumlu tarafı ve kabul kanıtını yazın. Böylece eksik bir kalemi sonradan anlamak yerine iki kapsamı eş koşullarda kıyaslayabilirsiniz. Aynı teknik dokümanı paylaşmak, ilk teklifin nihai projeye dönüşürken hangi varsayımların yeniden ele alınacağını da görünür kılar. Montajdan önceki son kontrol ise teklif metnindeki yerleşimin sahadaki gerçek kolon akslarına, kapı geçişine ve bakım erişimine uyup uymadığıdır. Hazırladığınız dosyayı projelendirme hizmetiyle birlikte değerlendirebilir ve tesisinize özel teklif isteyebilirsiniz.</p>
+                                                                                                                                        </section>
+                                                                                    <section class="prose blog-chapter">
+                            <h2 id="sik-sorulanlar">Sık Sorulan Sorular</h2>
+                                                            <details><summary>Her küçük soğuk depo için aynı keşif formu yeterli mi?</summary><p>Ortak başlıklar kullanılabilir fakat ürün türü ve iş akışı formun ayrıntısını belirler. Basit muhafazada ürünün depoya hazır soğutulmuş gelmesi, bir proses odasına göre önemli farktır. Forma tesise özgü kapı kullanımı, yükleme saatleri ve bakım erişimi gibi notları eklemeden benzer projeden kopyalamayın.</p></details>
+                                                            <details><summary>Bir depo projesi sadece metrekareden fiyatlandırılabilir mi?</summary><p>Metrekare ön bütçe için fikir verebilir. Oda yüksekliği, yapı durumu, hedef sıcaklık, yük ve saha altyapısı ise bütçeyi ve performansı değiştirebilir. Yazılı ön fiyatı nihai teklif gibi değerlendirmeden önce hangi işleri ve varsayımları içerdiğini sorun. Karşılaştırmada aynı ürün yükü ve test kapsamını şart koşun.</p></details>
+                                                            <details><summary>Mevcut beton zemin doğrudan kullanılabilir mi?</summary><p>Taşıyıcılık, zemin detayları ve hedef sıcaklık değerlendirilmeden buna karar verilmez. Zemin yalıtımı, nem yönetimi ve koşula göre donma riski ayrıca incelenir. Forklift yükü ile raf ayaklarının yük dağılımı farklı olabilir. İnşaat ve soğutma ekipleri seçimden önce ortak proje detayını onaylamalıdır.</p></details>
+                                                            <details><summary>Kabulde kaç noktadan sıcaklık kaydı gerekir?</summary><p>Tek bir sayı her proje için anlamlı değildir. Odanın boyutuna, raf yerleşimine, riskli geçişlere ve ürün kabul şartına göre örnekleme planlanır. Kapı yakını ve yoğun istif gibi olası farklılıkların ölçümde temsil edilmesi önemlidir. Ölçüm belgesinde cihaz kalibrasyonu ve seçilen senaryolar da yer almalıdır.</p></details>
+                                                            <details><summary>Montaj sonrası kullanıcı eğitiminin kapsamı ne olmalı?</summary><p>Normal açılış ve kapanış, alarm bildirimi, ürün ve kapı kullanım kuralları ile yetki sınırları anlatılmalıdır. Operatörün riskli müdahaleyi kendisi yapması beklenmez. Teknik bakım, acil durum ve kalite ekibinin sorumlulukları farklıysa iletişim zinciri ve kayıt formu ayrı açıklanır. Eğitim tamamlandığında örnek alarm üzerinden uygulama yapılabilir.</p></details>
+                                                    </section>
+                                                                <details class="prose blog-sources" open>
+                            <summary>Teknik kaynaklar</summary>
+                            <ul class="simple-list">
+                                                                    <li><a class="text-link" href="https://www.tobb.org.tr/Documents/yayinlar/2025/So%C4%9Fuk%20Depolaman%C4%B1n%20Temelleri.pdf">TOBB · Soğuk Depolamanın Temelleri</a></li>
+                                                                    <li><a class="text-link" href="https://www.fao.org/4/y4358e/y4358e05.htm">FAO · Postharvest Management of Fruit and Vegetables</a></li>
+                                                            </ul>
+                        </details>
+                                                                                        <nav class="blog-share" aria-label="Paylaş">
+                            <span>Paylaş</span>
+                            <a class="text-link" href="mailto:?subject=So%C4%9Fuk%20Hava%20Deposu%20Kurulumunda%20Nelere%20Dikkat%20Edilmeli%3F&amp;body=https%3A%2F%2Ffotoselloo7-ui.github.io%2Fkristal%2Fblog%2Fsoguk-hava-deposu-kurulum-rehberi%2F">E-posta</a>
+                            <a class="text-link" href="https://wa.me/?text=So%C4%9Fuk%20Hava%20Deposu%20Kurulumunda%20Nelere%20Dikkat%20Edilmeli%3F%20https%3A%2F%2Ffotoselloo7-ui.github.io%2Fkristal%2Fblog%2Fsoguk-hava-deposu-kurulum-rehberi%2F" rel="noopener noreferrer">WhatsApp</a>
+                        </nav>
+                                    </div>
+            </div>
+        </article>
+                    <section class="blog-related">
+                <h2>İlgili İçerikler</h2>
+                                    <div class="card-grid page-grid" aria-label="İlgili çözümler">
+                         <article class="content-card">
+    <a href="../../hizmetler/proje-muhendislik/index.html" class="card-link">
+                    <img src="../../site/images/engineering.webp" width="512" height="304" alt="Baret ve endüstriyel tesis proje çizimleri"
+                 loading="lazy"  decoding="async">
+                <div class="card-caption">
+                            <svg class="icon card-icon" aria-hidden="true" focusable="false"><use href="#icon-drafting-compass"/></svg>
+                        <h3>Proje, Mühendislik<span>ve Anahtar Teslim Kurulum</span></h3>
+            <svg class="icon card-arrow" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"/></svg>
+        </div>
+    </a>
+</article>
+  <article class="content-card">
+    <a href="../../hizmetler/depolama-muhafaza/index.html" class="card-link">
+                    <img src="../../site/images/produce.webp" width="512" height="304" alt="Soğuk depoda kasalar içinde taze meyveler"
+                 loading="lazy"  decoding="async">
+                <div class="card-caption">
+                            <svg class="icon card-icon" aria-hidden="true" focusable="false"><use href="#icon-warehouse"/></svg>
+                        <h3>Depolama ve<span>Muhafaza Sistemleri</span></h3>
+            <svg class="icon card-arrow" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"/></svg>
+        </div>
+    </a>
+</article>
+  <article class="content-card">
+    <a href="../../urunler/soguk-oda-panelleri/index.html" class="card-link">
+                    <img src="../../site/images/panels.webp" width="512" height="304" alt="Soğuk Oda Panelleri ve Kapıları"
+                 loading="lazy"  decoding="async">
+                <div class="card-caption">
+                        <h3>Soğuk Oda Panelleri<span>ve Kapıları</span></h3>
+            <svg class="icon card-arrow" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"/></svg>
+        </div>
+    </a>
+</article>
+                     </div>
+                                                    <div class="blog-grid" aria-label="Blog">
+                         <article class="blog-card">
+    <div class="blog-card-cover">
+                    <img src="../../site/images/blog/endustriyel-soguk-oda-kapak.webp"                 srcset="../../site/images/blog/endustriyel-soguk-oda-nedir-kart.webp 640w, ../../site/images/blog/endustriyel-soguk-oda-kapak.webp 1280w" sizes="(max-width: 350px) 90vw, (max-width: 1023px) 46vw, 430px"
+             alt="Yalıtımlı endüstriyel soğuk odada palet rafları ve hava soğutucu" width="1280" height="720" loading="lazy" decoding="async">
+            </div>
+    <div class="blog-card-content">
+        <p class="blog-meta">
+    <span>Soğuk Depolama</span>            <time datetime="2026-12-09T00:00:00+00:00">9 Aralık 2026</time>
+        </p>
+        <h3><a href="../../blog/endustriyel-soguk-oda-nedir/index.html">Endüstriyel Soğuk Oda Nedir ve Nasıl Çalışır?</a></h3>
+        <p class="blog-card-excerpt">Yalıtımlı kabuk, soğutma çevrimi ve hava dolaşımı birlikte çalışır. Endüstriyel bir soğuk odanın bileşenlerini ve kullanım biçimlerini tanıyın.</p>        <a class="blog-card-more" href="../../blog/endustriyel-soguk-oda-nedir/index.html" aria-label="Devamını Oku · Endüstriyel Soğuk Oda Nedir ve Nasıl Çalışır?">
+            Devamını Oku <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"/></svg>
+        </a>
+    </div>
+</article>
+  <article class="blog-card">
+    <div class="blog-card-cover">
+                    <img src="../../site/images/blog/endustriyel-sogutma-enerji-kapak.webp"                 srcset="../../site/images/blog/endustriyel-sogutma-enerji-tasarrufu-kart.webp 640w, ../../site/images/blog/endustriyel-sogutma-enerji-kapak.webp 1280w" sizes="(max-width: 350px) 90vw, (max-width: 1023px) 46vw, 430px"
+             alt="Kompresör grupları ve kontrol kabini bulunan endüstriyel soğutma makine dairesi" width="1280" height="720" loading="lazy" decoding="async">
+            </div>
+    <div class="blog-card-content">
+        <p class="blog-meta">
+    <span>Enerji Verimliliği</span>            <time datetime="2026-12-09T00:00:00+00:00">9 Aralık 2026</time>
+        </p>
+        <h3><a href="../../blog/endustriyel-sogutma-enerji-tasarrufu/index.html">Endüstriyel Soğutmada Enerji Tasarrufu Nasıl Ölçülür ve Sağlanır?</a></h3>
+        <p class="blog-card-excerpt">Enerji tasarrufu, tüketimi doğru yük ve hava koşullarıyla karşılaştırınca anlam kazanır. Hangi verileri toplamanız ve hangi değişiklikleri önce değerlendirmeniz gerektiğini görün.</p>        <a class="blog-card-more" href="../../blog/endustriyel-sogutma-enerji-tasarrufu/index.html" aria-label="Devamını Oku · Endüstriyel Soğutmada Enerji Tasarrufu Nasıl Ölçülür ve Sağlanır?">
+            Devamını Oku <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"/></svg>
+        </a>
+    </div>
+</article>
+  <article class="blog-card">
+    <div class="blog-card-cover">
+                    <img src="../../site/images/blog/endustriyel-sogutma-bakim-kapak.webp"                 srcset="../../site/images/blog/endustriyel-sogutma-bakim-rehberi-kart.webp 640w, ../../site/images/blog/endustriyel-sogutma-bakim-kapak.webp 1280w" sizes="(max-width: 350px) 90vw, (max-width: 1023px) 46vw, 430px"
+             alt="Endüstriyel makine dairesinde kapalı kontrol panelini inceleyen temsili servis teknisyeni" width="1280" height="720" loading="lazy" decoding="async">
+            </div>
+    <div class="blog-card-content">
+        <p class="blog-meta">
+    <span>Bakım ve İşletme</span>            <time datetime="2026-12-09T00:00:00+00:00">9 Aralık 2026</time>
+        </p>
+        <h3><a href="../../blog/endustriyel-sogutma-bakim-rehberi/index.html">Endüstriyel Soğutma Sistemlerinde Bakım ve Arıza Önleme</a></h3>
+        <p class="blog-card-excerpt">Düzenli gözlem, doğru kayıt ve yetkili servis ayrımı arıza önlemenin temelidir. Neyi izleyeceğinizi ve bakım sonrasında performansı nasıl doğrulayacağınızı planlayın.</p>        <a class="blog-card-more" href="../../blog/endustriyel-sogutma-bakim-rehberi/index.html" aria-label="Devamını Oku · Endüstriyel Soğutma Sistemlerinde Bakım ve Arıza Önleme">
+            Devamını Oku <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"/></svg>
+        </a>
+    </div>
+</article>
+                     </div>
+                            </section>
+                            <section class="page-panel blog-quote">
+                <div>
+                    <h2>Projenize Özel Soğutma Çözümleri</h2>
+                    <p>Projenizin ihtiyaçlarını bize iletin, teknik ekibimiz size uygun endüstriyel soğutma çözümünü ve teklifini hazırlasın.</p>
+                </div>
+                <a class="button button-primary" href="../../teklif/index.html">Teklif Al <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"/></svg>
+</a>
+            </section>
+            </div>
+</div>
+</main>
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div class="footer-brand">
+            <a class="brand" href="../../index.html"><img class="stock-logo"
+    src="../../site/images/logo.webp"
+     width="612" height="152"     alt="Kristal Group">
+</a>
+            <p>Soğutma Proje Taahhüt LTD. ŞTİ.</p>
+            <p>Endüstriyel soğutma ve iklimlendirme için projelendirme, ekipman ve uygulama çözümleri.</p>
+        </div>
+        <nav aria-label="Hızlı menü">
+            <h2>Hızlı Menü</h2>
+                                            <a href="../../index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-right"/></svg>
+Anasayfa</a>
+                                            <a href="../../kurumsal/index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-right"/></svg>
+Kurumsal</a>
+                                            <a href="../../hizmetler/index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-right"/></svg>
+Hizmet Alanlarımız</a>
+                                            <a href="../../urunler/index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-right"/></svg>
+Ürünler</a>
+                                            <a href="../../uygulamalar/index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-right"/></svg>
+Uygulamalar</a>
+                                            <a href="../../referanslar/index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-right"/></svg>
+Referanslar</a>
+                                            <a href="../../iletisim/index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-right"/></svg>
+İletişim</a>
+                    </nav>
+        <nav aria-label="Hizmet alanlarımız">
+            <h2>Hizmet Alanlarımız</h2>
+                            <a href="../../hizmetler/endustriyel-sogutma/index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-right"/></svg>
+Endüstriyel Soğutma Soğuk Odalar</a>
+                            <a href="../../hizmetler/sogutma-makine-sistemleri/index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-right"/></svg>
+Soğutma Makine Sistemleri</a>
+                            <a href="../../hizmetler/hava-sogutmali-kondenserler/index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-right"/></svg>
+Hava Soğutmalı Kondenserler</a>
+                            <a href="../../hizmetler/iklimlendirme/index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-right"/></svg>
+İklimlendirme (HVAC) Sistemleri</a>
+                            <a href="../../hizmetler/depolama-muhafaza/index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-right"/></svg>
+Depolama ve Muhafaza Sistemleri</a>
+                            <a href="../../hizmetler/atmosfer-kontrollu-depolama/index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-right"/></svg>
+Atmosfer Kontrollü Depolama (CA)</a>
+                            <a href="../../hizmetler/soklama/index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-right"/></svg>
+Şoklama ve Hızlı Soğutma</a>
+                            <a href="../../hizmetler/proje-muhendislik/index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-right"/></svg>
+Proje, Mühendislik ve Anahtar Teslim Kurulum</a>
+                    </nav>
+        <div class="footer-contact">
+            <h2>İletişim Bilgileri</h2>
+                                                            <a href="tel:+902425285001"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-phone"/></svg>
+0242 528 50 01</a>
+                                                                <a href="tel:+905551521007"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-phone"/></svg>
+0555 152 10 07</a>
+                                                     <a href="https://kristalgroups.com"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-globe"/></svg>
+kristalgroups.com</a>         </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container footer-bottom-inner">
+            <small>© 2026 Kristal Group. Tüm hakları saklıdır.</small>
+            <nav aria-label="Alt bağlantılar">
+                                                <a href="../../site-haritasi/index.html">Site Haritası</a>
+            </nav>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

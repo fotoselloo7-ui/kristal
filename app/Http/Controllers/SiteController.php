@@ -60,6 +60,14 @@ class SiteController
             'name' => $title,
             'url' => $site->seoLink($site->path),
         ];
+        if ($type === 'post' && $items->isNotEmpty()) {
+            $schema['publisher'] = self::publisher($site);
+            $schema['mainEntity'] = ['@type' => 'ItemList', 'itemListElement' => $items->values()->map(
+                fn (Content $item, int $index) => [
+                    '@type' => 'ListItem', 'position' => $index + 1, 'name' => $item->label(),
+                    'url' => $site->seoLink($site->recordPath($item)),
+                ])->all()];
+        }
 
         return view('site.collection', [
             'site' => $site, 'items' => $items, 'categories' => $categories,
@@ -122,34 +130,52 @@ class SiteController
         if ($cover !== null) {
             $schema['image'] = $cover;
         }
-        $relatedServices = collect();
         if ($record->type === 'post') {
-            $headingUrl = $site->seoLink($site->path, canonical: true);
+            $target = SiteSeo::validCanonical($meta['canonical'] ?? null) ? $meta['canonical'] : $site->path;
+            $headingUrl = $site->seoLink($target, canonical: true);
+            $publisher = self::publisher($site);
             $schema += array_filter([
                 'headline' => $record->label(),
                 'mainEntityOfPage' => $headingUrl,
                 'inLanguage' => $site->locale,
                 'datePublished' => $record->publicationDate()?->toIso8601String(),
                 'dateModified' => $record->updated_at?->toIso8601String(),
-                'author' => filled($meta['author'] ?? null) ? ['@type' => 'Person', 'name' => $meta['author']] : null,
+                'author' => filled($meta['author'] ?? null) ? ['@type' => 'Person', 'name' => $meta['author']] : $publisher,
+                'publisher' => $publisher,
+                'articleSection' => $meta['blog_category'] ?? null,
+                'wordCount' => $record->editorialWordCount(),
             ]);
             $schema['url'] = $headingUrl;
-            $relatedServices = $related->where('type', 'service');
-            $selectedPosts = $related->where('type', 'post')->where('id', '!=', $record->id);
-            $related = $selectedPosts->concat($site->latestPosts()->filter(fn (Content $post) =>
-                $post->id !== $record->id && $post->slug !== $record->slug
-                && ($post->meta['blog_category'] ?? null) === ($meta['blog_category'] ?? null)))
-                ->unique('slug')->take(3);
+            if ($cover !== null) {
+                $schema['image'] = ['@type' => 'ImageObject', 'url' => $cover, 'caption' => $site->coverAlt($record)];
+            }
+            if ($site->preview) {
+                $related = collect($meta['editorial_links'] ?? [])->map(fn (string $path) => $site->pages()->get($path))->filter();
+            }
+            $relatedContent = $related->whereIn('type', ['service', 'product', 'application']);
+            $otherPosts = $site->latestPosts()->where('slug', '!=', $record->slug);
+            $relatedPosts = $related->where('type', 'post')->where('slug', '!=', $record->slug)
+                ->concat($otherPosts->filter(fn (Content $post) => ($post->meta['blog_category'] ?? null) === ($meta['blog_category'] ?? null)))
+                ->concat($otherPosts)->unique('slug')->take(3);
         }
 
-        return view('site.detail', [
-            'site' => $site, 'record' => $record, 'related' => $related, 'relatedServices' => $relatedServices, 'noindex' => $noindex, 'schema' => $schema,
+        return view($record->type === 'post' ? 'site.blog-detail' : 'site.detail', [
+            'site' => $site, 'record' => $record, 'related' => $related, 'noindex' => $noindex, 'schema' => $schema,
+            'relatedContent' => $relatedContent ?? collect(), 'relatedPosts' => $relatedPosts ?? collect(),
             'title' => $record->label(), 'description' => $schema['description'],
             'seoRecord' => $record, 'ogImage' => $cover,
             'ogType' => $record->type === 'post' ? 'article' : 'website',
             'collectionName' => $collectionName, 'collectionPath' => '/'.$collectionSlug,
             'breadcrumbs' => SiteSeo::breadcrumbs($site, $record->label(), [$collectionName, '/'.$collectionSlug]),
         ]);
+    }
+
+    private static function publisher(Site $site): array
+    {
+        return [
+            '@type' => 'Organization', 'name' => $site->setting('title', 'Kristal Group'), 'url' => $site->seoLink('/'),
+            'logo' => ['@type' => 'ImageObject', 'url' => $site->appearance->customImage('header_logo') ?? $site->asset(BrandAppearance::DEFAULT_IMAGES['header_logo'])],
+        ];
     }
 
     public function contact(Request $request): View

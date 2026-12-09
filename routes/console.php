@@ -6,6 +6,7 @@ use App\Support\DatabaseBackup;
 use App\Support\CpanelPackage;
 use App\Support\MediaBackup;
 use App\Support\NetveraLicense;
+use Database\Seeders\KristalBlog;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
@@ -57,6 +58,11 @@ Artisan::command('kristal:preview', function () {
     $this->info('Statik ön izleme güncellendi.');
     return 0;
 })->purpose('Kamuya açık örnek içeriği GitHub Pages için dışa aktar');
+
+Artisan::command('kristal:blog-import {--publish-demo : Yalnız yerel/test ortamında yeni kayıtları yayımla}', function () {
+    $count = KristalBlog::import((bool) $this->option('publish-demo'));
+    $this->info($count.' yeni blog yazısı aktarıldı.');
+})->purpose('Kristal Group blog yazılarını ve özgün görsellerini var olan kayıtları koruyarak aktar');
 
 Artisan::command('kristal:backup', function (DatabaseBackup $backup) {
     $this->info($backup->create());

@@ -24,7 +24,7 @@ final class SeoFields
                         $fail('Bu siteye ait bir sayfa yolu girin. Örnek /hizmetler');
                     }
                 }]),
-            Toggle::make($key.'.noindex')->label('Arama motorlarında dizine ekleme'),
+            Toggle::make($key.'.noindex')->label('Arama motorlarında dizine eklemeyi kapat (noindex)'),
             Select::make($key.'.og_media_id')->label('Kütüphaneden paylaşım görseli')->searchable()
                 ->options(fn () => MediaAsset::imageOptions()),
             FileUpload::make($key.'.og_image')->label('Paylaşım görseli yükle')->disk('public')->directory('cms/images')->visibility('public')

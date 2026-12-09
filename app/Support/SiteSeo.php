@@ -25,7 +25,7 @@ final class SiteSeo
 
     public static function forPage(Site $site, ?Content $record = null): array
     {
-        if ($site->preview) {
+        if ($site->preview && $record?->type !== 'post') {
             return [];
         }
 

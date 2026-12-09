@@ -1,0 +1,136 @@
+{
+  "slug": "gida-uretiminde-endustriyel-sogutma",
+  "title": "Gıda Üretim Tesislerinde Endüstriyel Soğutma Nasıl Planlanır?",
+  "category": "Proses Soğutma",
+  "focus": "gıda üretim tesislerinde endüstriyel soğutma planı",
+  "secondary": [
+    "proses soğutma",
+    "gıda tesisi sıcaklık bölgeleri",
+    "soğutma ve HACCP"
+  ],
+  "long_tail": [
+    "gıda tesisinde proses soğutma ile soğuk depo farkı",
+    "gıda üretim hattında hangi sıcaklıklar kaydedilir",
+    "gıda tesisinde soğutma projesi kabulü nasıl yapılır"
+  ],
+  "seo_title": "Gıda Üretim Tesislerinde Endüstriyel Soğutma Planı",
+  "seo_description": "Gıda tesisinde proses soğutmasını, muhafaza alanlarını ve hijyen akışını birlikte planlayın. Isı yükü, izleme noktaları ve kabul ölçütlerini tanımlayın.",
+  "og_title": "Gıda üretim tesisinde soğutma nasıl bölgelere ayrılır?",
+  "og_description": "Ürün akışından hijyen ve ölçüm noktalarına kadar proses soğutmasını planlayın.",
+  "summary": "Proses suyu, ortam iklimlendirmesi ve soğuk oda farklı işler yapar. Tesis boyunca ürünün ısı yükünü ve hijyen gereksinimlerini birlikte inceleyin.",
+  "intro": "Gıda tesisinde endüstriyel soğutma, proses sırasında üründen ısı çekme, çalışma alanının koşullarını yönetme ve bitmiş ürünü uygun şartlarda saklama görevlerine ayrılır. Her adım için ürünün başlangıç koşulu, hedefi ve bu hedefe ulaşma süresi belirlenir. Ardından soğutma kapasitesi, kontrol, hijyen ve izleme noktaları üretim akışıyla eşleştirilir. Bir soğuk depo, hat üzerinde zorunlu olan proses soğutmasının yerine geçmez. Projenin doğruluğu, makine dairesinin taşıdığı toplam yük kadar, ürünün her işlemden kabul edilebilir koşulda çıktığının kanıtlanmasına bağlıdır.",
+  "sections": [
+    [
+      "Ürünün tesis içindeki yolunu izleyin",
+      "İş akışını hammadde kabulünden başlayarak hazırlama, işleme, olası pişirme ve soğutma, ambalaj, depolama ve sevkiyat adımlarına ayırın. Her adımda ürüne ısı ekleyen veya üründen ısı çeken işlemleri işaretleyin. Üretim kısa süreli durduğunda yarı mamulün hangi koşulda ve nerede bekleyeceğini de düşünün. Sıcak adımla soğuk bölge arasında bekleme, rafların ve paletlerin normal akıştan farklı davranmasına yol açabilir.\n\nAynı oda hem geçici bekleme hem de uzun vadeli muhafaza için kullanılıyorsa, iki işin gerektirdiği yük ve hijyen koşulları karşılaştırılır. Hammaddenin geldiği güzergâh, bitmiş ürünün sevkiyat yoluyla aynı olmak zorunda değildir. Ürün ve personel geçişleri, kalite ve hijyen ekibiyle incelenir. Isı üreten makineler, açık yıkama veya sıcak temizlik çevrimleri, soğutulacak alanın planını etkileyebilir. Proje dokümanına vardiya, ürün değişimi ve temizlik saatleri dahil edilirse, gerçek yükün zamanla nasıl değişeceği daha görünür olur. Yerleşim çizimindeki her soğuk bölüm için bir iş sahibi ve doğrulama ölçütü belirlemek sağlıklı bir başlangıçtır."
+    ],
+    [
+      "Proses soğutması, oda iklimlendirmesi ve depolama",
+      "Proses soğutması doğrudan ürünü veya üretim ekipmanını, tanımlanan süre ve koşul içinde soğutabilir. Örneğin kapalı bir gıda hattında ısı eşanjörü kullanılırken, ambalaj sonrası bekleme alanında hava soğutması uygulanabilir. Soğuk muhafaza, çıkış koşuluna gelmiş ürünün uygun biçimde saklanmasına odaklanır. Çalışma alanının iklimlendirmesi ise hava özellikleri ve insanların veya prosesin gereksinimleriyle ilgilidir. Bu görevlerin her biri farklı ölçüm gerektirir.\n\nSoğutma merkezi, farklı sıcaklık seviyelerine ekipman veya ikincil akışkan hatları üzerinden hizmet verebilir. Tasarımda her bölgeye aynı besleme sıcaklığını vermek her durumda uygun değildir. Ürünle temas ihtimali olan uygulamalarda gıda güvenliği ve malzeme uyumu ayrıca ele alınmalıdır. Hava soğutucuların ürün alanı üzerindeki yerleşimi ve yoğuşma yönetimi, temizlik prosedürüne uygun olmalıdır. Hijyen ekibinin ekipman erişimi, koruma ve drenaj istekleri proje çizimine dahil edilmelidir. Çözüm, yalnız hedef derecenin karşılanmasını değil, temizlik ve bakımın gerçekten uygulanabilir olmasını da gözetir.",
+      [
+        {
+          "heading": "Sıcak işlem ile soğuk bölge arasındaki geçiş",
+          "text": "Sıcak bir işlemden çıkan ürün doğrudan soğuk alana giriyorsa geçişin ürün, hijyen ve ekipman açısından tarifi yapılmalıdır. Ne kadar ürün birikiyor, aktarım ne kadar sürüyor ve planlanan ürün koşuluna ulaşmak için hangi sistem görev alıyor soruları yanıtlanır. Aynı kapı, temizlik ekipmanı ve hammadde geçişi için de kullanılıyorsa normale göre farklı hijyen riskleri doğabilir. Yarı mamulün nerede bekleyeceği ve bekleme uzadığında kararın kimde olduğu belirlenir. Bu plan üretim çizelgesine dahil edildiğinde, kapıların uzun süre açık kaldığı veya sıcak paletlerin yanlış odaya girdiği anlar azalabilir. Yeni kat planı çizilirken kapı ve ekipman sırası bu akışla birlikte incelenir."
+        }
+      ]
+    ],
+    [
+      "Isı yükü ve eşzamanlı çalışma senaryoları",
+      "Yük hesabının tamamı günlük ürün miktarından çıkmaz. Bir saatlik pik üretim, aynı günün ortalamasıyla seçilen ekipmanı zorlayabilir. Farklı hatların aynı anda çalıştığı anlar, geçici duruş sonrası yeniden çalışma ve sıcak temizliğin ardından oda koşullarının toparlanması özel senaryolardır. Planlanan üretim saatleri, ürün giriş sıcaklığı ve beklenen bekleme süresi hesap ekibine verilir.\n\nÖrneğin bir üretim hattı dururken diğerinin düzenli çalışması gerekiyorsa sistemin kısmi yük davranışı önemlidir. Ayrı görevleri karşılayan sistemlerde arıza halinde hangi yükün öncelikli tutulacağı önceden belirlenir. Kalite açısından kritik bir proses ve genel konfor soğutması aynı öncelikte olmayabilir. Yedek kapasite isteği, hangi durumun ve ne kadar sürenin kapsanması gerektiğiyle tariflenir. Yedek makine eklemeden önce elektrik altyapısı, vana düzeni ve kontrol mantığının ilgili senaryoya uyduğu doğrulanır. Aksi halde çizimdeki yedeklilik, gerçek kesinti sırasında beklenen üretim devamlılığını sağlamayabilir."
+    ],
+    [
+      "Hijyen, yoğuşma ve güvenilir izleme",
+      "Yoğuşma olasılığı, hava sıcaklığı, nem ve soğuk yüzeyler birlikte düşünülerek incelenir. Damlama riski bulunan bölgeler ürün veya temas yüzeyleri açısından uygun biçimde yönetilmelidir. Drenajın temizlenebilir olması ve suların uygun güzergâha yönlendirilmesi önemlidir. Yüzey malzemeleri, temizlik kimyasallarıyla ve gerçek proses koşullarıyla uyumlu seçilir. Hava yönü, hammadde ile bitmiş ürün ayrımı yapılan tesislerde hijyen planıyla tutarlı olmalıdır.\n\nSoğutma ölçümleri tesisin tehlike analizindeki kararlara hizmet eder. Her sıcaklık noktası otomatik olarak kritik kontrol noktası sayılmaz. Kalite ekibi hangi ölçümün hangi tehlike veya ürün niteliği açısından önemli olduğunu tanımlar. Ölçüm yöntemi, aletin kalibrasyonu, kayıt sıklığı ve sapma halinde sorumlu kişi yazılır. Oda panelindeki kontrol sıcaklığı, proses çıkışındaki ürün sıcaklığına ilişkin ihtiyacın yerini her zaman tutmaz. Ölçüm yapılabilmesi için cihaza fiziksel erişim, temizlikte sensörlerin korunması ve veri yüklenmezse kullanılacak kayıt yolu da tasarlanmalıdır.",
+      [
+        {
+          "heading": "Ölçüm noktası hangi kararı destekliyor?",
+          "text": "Bir sensörün konumu seçilirken okuyacağı sıcaklıktan önce destekleyeceği karar tanımlanır. Örneğin bir hava probu ortam ekipmanını kontrol edebilir. Bir proses çıkış ölçümü, ürünü bir sonraki adıma geçirme kararında kullanılabilir. İki göstergenin aynı eğriyi çizmesi beklenmez. Ölçüm planı, cihaz arızası veya temizlik nedeniyle kaydın kesildiği durumlarda operatörün başvuracağı geçici yöntemi de tarif etmelidir. Ölçümler farklı noktalarda toplanıyorsa parti ve zaman eşleşmesi korunur. Düzenli doğrulamada cihazın sağlığı kontrol edilir ve sensörün tesis değişiklikleri sonrasında hâlâ uygun noktada olup olmadığı incelenir. Böylece bir yerde üretilen verinin başka bir iş için yanlışlıkla yeterli kabul edilmesi önlenir."
+        }
+      ]
+    ],
+    [
+      "Devreye alma sırasında ürün akışıyla kanıt toplayın",
+      "Kurulum bittikten sonra testler gerçek ürünü ve iş akışını temsil etmelidir. Gerekli olduğunda birden fazla ürün senaryosu, vardiya ve ekipman yük koşulu örneklenir. Bir test dosyasında test tarihi, ürün, parti yükü, beklenen koşul ve ölçülen değerlerin yeri bulunur. Fan veya pompanın çalıştığını görmek, ürün koşullarının sağlandığını tek başına göstermez. Ölçüm kayıtlarının ve alarmların doğru ekibe ulaştığı da kontrol edilir.\n\nİşletmeye verilecek belgelerde sistem şemaları, kontrol sorumlulukları, güvenli bakım gereksinimleri ve yedek parça listesi olmalıdır. Gelecekte yeni ürün hattı açılacaksa mevcut kapasitenin hangi koşulda ve ne kadar rezerv taşıdığı not edilir. Uzun vadeli bakım sırasında referans alınacak ilk normal çalışma kayıtlarını saklamak, beklenmedik bir değişimin nedenini araştırmayı kolaylaştırır. Yeni proje için ürün rotasını, proses yükünü, ambalaj ve hijyen ihtiyaçlarını anlaşılır biçimde paylaşın. Proje mühendisliği ve hızlı soğutma hizmetleri bu girdilerle birlikte değerlendirilirse, teklifin hem üretim kapasitesine hem de tesisin doğrulama gereksinimlerine dayanması mümkün olur."
+    ]
+  ],
+  "faq": [
+    [
+      "Soğuk depo ile proses soğutması aynı cihazla yapılabilir mi?",
+      "Ortak bir merkez bazı tasarımlarda her iki göreve hizmet edebilir. Her kullanım için gerekli sıcaklık, süre ve yük koşulu farklı incelenir. Ortak ekipman başka bir hattın yük artışından etkileniyorsa kontrol ve kapasite planında bunun nasıl yönetileceği gösterilir. Aynı cihaz adı tek başına uygunluk kanıtı değildir."
+    ],
+    [
+      "Her sıcaklık noktası HACCP kritik kontrol noktası mıdır?",
+      "Hayır. Kritik kontrol noktası, işletmenin ürüne ve prosese özgü tehlike analiziyle belirlenir. Bazı sıcaklıklar işletme izleme veya kalite kontrolü amacıyla kaydedilir. Hangi sınırların kullanılacağı, sapma halinde yapılacak işlem ve doğrulama sorumlusu gıda güvenliği planında açıklanmalıdır."
+    ],
+    [
+      "Saha testi boş ürün hattında yapılabilir mi?",
+      "Boş hat, ekipman fonksiyonlarını ve bazı güvenlik kontrollerini incelemek için faydalıdır. Normal üretim yükü, ürün sıcaklığı ve işlem süresi açısından kabul edilecek performansı her zaman temsil etmez. İşletmeyle birlikte gerçek yükü karşılayan ayrı test ve varsa takip tarihi belirlenir."
+    ],
+    [
+      "Soğuk alanda yoğuşma oluşursa sadece ayar düşürülmeli mi?",
+      "Önce nem kaynağı, hava hareketi, yüzey sıcaklığı ve tahliye düzeni incelenmelidir. Ürün ve hijyen ihtiyacı bilinmeden sıcaklık değişikliği yapmak yeni sorun yaratabilir. Gereken önlem, ulaşılabilir yüzeyleri, yıkama programını ve hava kontrolünü de kapsayan teknik inceleme ile seçilir."
+    ],
+    [
+      "Yeni üretim hattı eklerken hangi bilgiler gerekir?",
+      "Ürün ve vardiya artışı, soğutmanın başlangıç ve hedef koşulu, hat ile depo arasındaki akış ve temizlik zamanları paylaşılmalıdır. Mevcut sistemin bu yükleri hangi çalışma koşulunda karşılayacağı incelenir. Yalnız kurulu motor gücüne bakılarak kapasite payı belirlenmemelidir."
+    ]
+  ],
+  "related": [
+    "/hizmetler/proje-muhendislik",
+    "/hizmetler/soklama",
+    "/urunler/evaporatorler",
+    "/blog/soklama-hizli-sogutma-farki",
+    "/blog/soguk-zincir-sicaklik-yonetimi",
+    "/blog/endustriyel-sogutma-enerji-tasarrufu"
+  ],
+  "sources": [
+    [
+      "FAO / WHO Codex Alimentarius · CXC 8-1976, süreç ve izleme",
+      "https://www.fao.org/fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=https%253A%252F%252Fworkspace.fao.org%252Fsites%252Fcodex%252FStandards%252FCXC%2B8-1976%252FCXC_008e.pdf"
+    ],
+    [
+      "FAO / WHO Codex Alimentarius · General Principles of Food Hygiene",
+      "https://www.fao.org/4/y1579e/y1579e02.htm"
+    ],
+    [
+      "İSKİD · Soğuk Oda Tesisi Tasarım Kılavuzu",
+      "https://iskid.org.tr/wp-content/uploads/2024/05/ISKID_SogukOdaTesisiTasarimKilavuzu_07.12.2023.pdf"
+    ]
+  ],
+  "table": [
+    [
+      "Görev",
+      "Ölçüm odağı",
+      "Kabul örneği"
+    ],
+    [
+      "Proses soğutması",
+      "Ürün veya proses akışkanı",
+      "Gerçek yükte çıkış koşulu ve süre"
+    ],
+    [
+      "Oda iklimlendirmesi",
+      "Hava, nem ve akış",
+      "Çalışma ve hijyen ihtiyaçlarına uyum"
+    ],
+    [
+      "Muhafaza",
+      "Ürün çevresi ve depolama süresi",
+      "Kayıtlarla koşulların korunması"
+    ]
+  ],
+  "visuals": [
+    [
+      "gida-uretimi-sogutma-kapak",
+      "Yalıtımlı soğutma hatlarına sahip paslanmaz gıda üretim hattı"
+    ],
+    [
+      "gida-proses-sogutma-esanjoru",
+      "Gıda proses soğutmasına hizmet veren hijyenik bağlantılı plakalı eşanjör"
+    ],
+    [
+      "gida-tesisi-ambalaj-ve-bolge",
+      "Soğutulan gıda tesisinde korumalı ambalaj konveyörü ve temiz geçiş alanı"
+    ]
+  ]
+}

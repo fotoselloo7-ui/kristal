@@ -1,0 +1,132 @@
+{
+  "slug": "endustriyel-sogutma-bakim-rehberi",
+  "title": "Endüstriyel Soğutma Sistemlerinde Bakım ve Arıza Önleme",
+  "category": "Bakım ve İşletme",
+  "focus": "endüstriyel soğutma bakım kontrol listesi",
+  "secondary": [
+    "önleyici soğutma bakımı",
+    "soğuk oda arıza belirtileri",
+    "soğutma sistemi çalışma kayıtları"
+  ],
+  "long_tail": [
+    "kondenser bakımı sırasında hangi kayıtlar incelenir",
+    "soğuk odada tekrarlayan alarm nasıl kayıt altına alınır",
+    "endüstriyel soğutma sisteminde bakım periyodu nasıl belirlenir"
+  ],
+  "seo_title": "Endüstriyel Soğutma Bakımı ve Arıza Önleme Rehberi",
+  "seo_description": "Endüstriyel soğutmada arıza önleme için günlük izleme, planlı bakım, alarm kayıtları ve servis sonrası doğrulamayı sistemli bir kontrol listesine alın.",
+  "og_title": "Soğutma arızası oluşmadan hangi belirtiler kaydedilir?",
+  "og_description": "Operatör gözlemini yetkili bakım, alarm değerlendirmesi ve kayıt tutmayla birleştirin.",
+  "summary": "Düzenli gözlem, doğru kayıt ve yetkili servis ayrımı arıza önlemenin temelidir. Neyi izleyeceğinizi ve bakım sonrasında performansı nasıl doğrulayacağınızı planlayın.",
+  "intro": "Endüstriyel soğutmada arıza önleme, normal çalışma davranışını kaydetmek, belirgin sapmaları erken fark etmek ve yetkili bakım işlerini ekipmanın durumuna göre planlamakla başlar. Yalnız takvim doldurmak yeterli değildir. Oda sıcaklığı, çalışma süresi, kapı kullanımı ve alarm geçmişi birlikte incelenmelidir. Operatör güvenli dış gözlem ve bildirim yapabilir. Elektrik, soğutucu akışkan veya basınçlı sistem müdahaleleri uygun yetkinlik ve güvenlik prosedürleriyle yapılır. Bir alarmı silmek, alarmı oluşturan problemi ortadan kaldırmaz. Kayıtlar servis müdahalesinin doğru probleme yönelmesine yardım eder.",
+  "sections": [
+    [
+      "Normal çalışma kaydını elinizde tutun",
+      "Devreye alma veya doğrulanmış sağlıklı bir çalışma döneminden referans oluşturun. Kayıtta ekipman kimliği, ürün yükü, ortam koşulu, çalışma modu ve kontrol ayarlarının sorumlu ekipçe kaydedilmiş hali bulunur. Sonradan teknisyen aynı koşulları anlamadan tek bir ölçümle sağlıklı dönem arasında karşılaştırma yaparsa sonuç yanıltıcı olabilir. Kapının yoğun kullanıldığı bir vardiya ile sakin bir gece vardiyasının beklentileri aynı değildir.\n\nNormal davranış için ana işaretlerden biri sıcaklığın başlangıç veya buz çözme sonrasında nasıl toparlandığıdır. Çalışma süresi ve tekrar devreye girme sıklığı da iş yüküyle birlikte anlam kazanır. Bir kontrol formunda yalnız işaret kutuları varsa veri oluşmaz. Tarih, saat, olay ve izleyen karar yazılmalıdır. Düzenli kayıtlardaki küçük fakat kalıcı değişimler, tek bir yüksek alarm kadar değerli ipucu verebilir. Örneğin benzer koşullarda toparlanma sürekli daha uzun sürüyorsa, ekipman veya işletme davranışı incelenebilir. İzlemenin amacı sorumluluğu kullanıcıya atmak değil, servis için karşılaştırılabilir kanıt oluşturmaktır.",
+      [
+        {
+          "heading": "Bir ekipman için tekrar edilebilir bakım kartı",
+          "text": "Bakım kaydına önce cihazın kimliğini ve gözlemin hangi çalışma şartında yapıldığını yazın. Her ziyaret için aynı isimlendirmeyi kullanırsanız, hangi değerlerin önceki ölçümle gerçekten karşılaştırılabildiği anlaşılır. Bir yorum alanı eklemek, örneğin tesisin o gün yarı yükte çalıştığını veya yanında inşaat olduğunu kaydetme imkanı sağlar. Ölçüm bir önceki karta göre farklıysa o olayla ilgili iş emrinin numarası ve sorumlusu eklenebilir. Her değişikliği arıza gibi işaretlemek yerine olayın süresi ve tekrar sıklığı kaydedilir. Kartların saklandığı yer bakım ekibi ve işletme sorumlusu tarafından bilinir. İş emri kapanırken tekrar kontrol şartı varsa planlanan takip tarihi de aynı belgede görünür."
+        }
+      ]
+    ],
+    [
+      "Operatör gözlemiyle teknik müdahaleyi ayırın",
+      "İşletme personeli erişim yetkisi dahilinde kontrolör uyarılarını, anormal ses, görünür su veya buz, kapı kapanma durumu ve geçişlerin açıklığını gözlemleyebilir. Gözlem notu, riskli ekipman kapağını açmayı veya elektrik devresine müdahale etmeyi gerektirmez. Tekrarlayan uyarıların ne zaman başladığı, hangi oda veya bölgeye ait olduğu ve o sıradaki ürün hareketi yazılır.\n\nServis görevleri ekipmana özel güvenlik gereksinimleriyle yürütülür. Fan ve hareketli parça bakımında enerji izolasyonu, basınçlı devrelerde uygun tahliye ve iş izni gibi işlemler tesis prosedürüne tabidir. Kaçak şüphesi, yoğun koku veya anormal acil durum uyarısı görülürse, işletme kendi acil durum planını uygular ve yetkili ekibe bildirir. Koruma ayarı kaldırılmaz, alarm geçici olarak susturularak cihaz sürdürülmez. Ürün güvenliği ve çalışan güvenliği farklı değerlendirmeler gerektirebilir. Sistem sahibi, kimin hangi işi yapabileceğini yazılı bir görev listesiyle tanımlar. Her vardiyada iletişim zinciri bilinirse servis çağrısında eksik veya çelişkili bilgi olasılığı düşer."
+    ],
+    [
+      "Bileşenler için duruma göre planlı bakım",
+      "Kondenser ve evaporatörde hava yolları, serpantin yüzeyleri ve drenaj koşulları izlenir. Dış kondenserde toz veya hava geri dolaşımı, içerideki evaporatörde ise buzlanma ve istif hava yolunu etkileyebilir. Ekipmanın temizliği ve kontrolleri üretici talimatlarıyla uyumlu olmalıdır. Uygulama süresi, çevresel kirlenme, çalışma saati ve geçmiş sorunlar bakım periyodunun ayarlanmasında kullanılabilir.\n\nKapılar, contalar, geçiş noktaları ve darbe koruması soğutmanın dışında görünen fakat yükü değiştiren parçalardır. Kapı sızdırıyorsa soğutma ekipmanı, zaten önlenebilir olan bir yükü taşır. Drenaj aksarsa su veya buz riski oluşabilir. Kompresör ve elektrik panosuyla ilgili ölçümler yetkili ekip tarafından kendi güvenli çalışma talimatları içinde yapılır. Bakım kartlarını yaşanan koşullarla ilişkilendirin. Çatı yanında tozlu iş yapılan dönem farklı inceleme sıklığı gerektirebilir. Her oda için eşit aralık seçmek yerine kritik ürünler, tesis yaşı ve bakım geçmişi göz önüne alınır. Kullanılabilir yedek parça ve servis süresi planın işletmeye uygulanabilirliğini belirler."
+    ],
+    [
+      "Alarm geçmişi ve olay analizi",
+      "Tek bir alarm mesajından kesin neden çıkarılmaz. Basınç, sıcaklık ve kontrol durumu uyarıları başka belirtilerle birlikte incelenir. Olayın tarihi, dış hava, ürün yükü, kapı hareketi ve ekipmanın çalışma modu aynı zaman çizelgesine yerleştirilir. Örneğin sıcaklık yükseldiğinde ilk görülen olay kapı açılması olabilir. Benzer bir alarmın kapı kapalıyken ve farklı vardiyada tekrarlaması farklı bir araştırma gerektirebilir.\n\nKayıtta sorunun ne zaman başladığı ve sistemin ne zaman toparlandığı birlikte yer almalıdır. Arızaya müdahale öncesi güvenli biçimde alınan ekran veya zaman serisi çıktıları, kontrol yeniden başlatıldıktan sonra kaybolabilecek bilgileri koruyabilir. Ürün sapması varsa kalite ekibi parti kararını ayrı yürütür. Teknisyen arıza nedenini ve yapılan işi kaydeder. Etki altındaki ürünün ne olacağına yetkili kalite personeli karar verir. Olay bittikten sonra tekrarını engelleyecek önlemin sahibi ve izleme tarihi atanır. Böylece bakım kaydı, yapılan işlemin yanı sıra işletmenin bundan sonra neye bakacağını da gösterir.",
+      [
+        {
+          "heading": "Vardiya ekibi ve servis arasında aynı zaman çizelgesi",
+          "text": "Bir olayın ilk belirtileri vardiya notunda, teknik alarmı kontrol yazılımında, ürünün ayrılması ise kalite formunda kalabilir. Bu belgeler ilişkilendirilmezse hangi olayın önce başladığı karışabilir. Olayın başlangıç zamanı ve etkilenen bölüm belirlenerek kayıtlar aynı olay numarasıyla eşleştirilebilir. Örneğin bir odadaki kapı gecikmesi başka bir odada görülen kompresör alarmıyla aynı saate denk gelmiş olabilir. Bu benzerlik otomatik neden ilişkisi sayılmaz. Servis ekibi doğru bölgeyi ve iş yükünü kontrol ederek olayı yorumlar. İnceleme tamamlandığında çözümün hangi ölçümle doğrulandığı ve tekrar görüldüğünde hangi bilginin toplanacağı planlanır. İyi bir olay kaydı sonraki incelemenin de başlangıç noktasını oluşturur."
+        }
+      ]
+    ],
+    [
+      "Servis sonrasında performansı yeniden doğrulayın",
+      "Bakımın bittiği an ile sistemin normal çalışmaya döndüğü an aynı olmayabilir. Servis sonrası doğrulamada kontrolör durumu, sıcaklık toparlanması, alarmların iletimi ve kullanım koşullarına uygun davranış gözlenir. Gerekli ölçümler yetkili kişi tarafından kaydedilir. Değiştirilen bir parçanın modeli, işin tarihi ve ilgili ürün koşulu bakım dosyasına işlenir. Şüpheli bir alan için izleme süresi ve kabul kriteri baştan belirlenir.\n\nAylık toplantıda tekrarlayan olayları, en çok duruş üreten bileşenleri ve sık bildirilen saha koşullarını birlikte inceleyin. Örneğin normal yükleme sırasında sürekli kapı alarmı alınıyorsa fiziksel süreç düzenini ele almak, yalnız kontrol ayarını yeniden yazmaktan daha açıklayıcı olabilir. Daha büyük bir ekipman yenilemesi düşünülüyorsa eski olay raporları ve tüketim eğrileri yeni projenin tasarım girdisi olarak kullanılabilir. Tesisiniz için bakım veya iyileştirme görüşmesinde cihaz listesi, işletme planı ve seçilmiş arıza kayıtlarını paylaşın. Bu dosya, teklifin problemin etkisini değil nedenini incelemesine yardımcı olur."
+    ]
+  ],
+  "faq": [
+    [
+      "Bütün endüstriyel soğutma sistemlerine aynı bakım aralığı uygulanır mı?",
+      "Ekipmanın kılavuzu ve iş güvenliği gereksinimleri başlama noktasını verir. Kullanım saati, alanın kirlenme koşulları, ürün riski ve arıza geçmişi kontrol planını etkiler. Yetkili ekip, periyot değişikliğini kayıtla gerekçelendirmeli ve planın işe yarayıp yaramadığını zamanla doğrulamalıdır."
+    ],
+    [
+      "Bir alarmı sıfırlamak cihazı onarır mı?",
+      "Sıfırlama yalnız kontrolün durumunu değiştirebilir veya bir uyarının görünmesini durdurabilir. Sorunun nedeni devam ediyorsa alarm tekrar edebilir. Tekrarlayan olaylar için zaman, koşul ve varsa diğer göstergeleri kaydedin. Emniyet işlevleri devre dışı bırakılmadan uygun servis değerlendirmesi yapılmalıdır."
+    ],
+    [
+      "Evaporatörde görülen her buz arıza belirtisi midir?",
+      "Sistemin çalıştığı sıcaklık ve neme bağlı olarak buz oluşabilir ve normal buz çözme çevrimiyle yönetilebilir. Kalıcı veya alışılmadık birikim, hava dolaşımı ve kontrol kaydıyla birlikte incelenir. Buzu kullanıcı eliyle mekanik olarak kaldırmak, ekipman ve güvenlik açısından risk yaratabilir."
+    ],
+    [
+      "Kondenser bakımından sonra hangi veriye bakılır?",
+      "Aynı yük ve benzer dış hava koşullarında cihazın ısı atma davranışı, fan durumu ve ilgili kontrol kayıtları değerlendirilir. İçerideki soğutma hizmetinin normale dönüp dönmediği de kontrol edilir. Yalnız serpantinin dışarıdan temiz görünmesi her performans sorununu çözdüğünü göstermez."
+    ],
+    [
+      "Servise hangi bilgileri vermek işini kolaylaştırır?",
+      "Cihaz kimliği, alarm metni ve zamanı, olağan dışı ses veya değişim, ürün ve kapı hareketi ile daha önce yapılmış bakım işleri yararlı olur. Fotoğraf güvenli bir konumdan ve gerekli izinlerle alınmalıdır. Kontrol ayarını servis gelmeden değiştirmek olayın yorumunu zorlaştırabilir."
+    ]
+  ],
+  "related": [
+    "/hizmetler/sogutma-makine-sistemleri",
+    "/hizmetler/hava-sogutmali-kondenserler",
+    "/urunler/sogutma-kompresorleri",
+    "/blog/endustriyel-sogutma-enerji-tasarrufu",
+    "/blog/hava-sogutmali-kondenser-calisma-prensibi",
+    "/blog/sogutma-kompresoru-secim-rehberi"
+  ],
+  "sources": [
+    [
+      "MEB · Soğutma sistemlerinde kontrol ve bakım",
+      "https://meslek.meb.gov.tr/upload/dersmateryali/pdf/TES2025OK1215.pdf"
+    ],
+    [
+      "The Carbon Trust · Refrigeration Guide",
+      "https://www.carbontrust.com/our-work-and-impact/guides-reports-and-tools/refrigeration-guide"
+    ]
+  ],
+  "table": [
+    [
+      "Görev",
+      "Sorumluluk",
+      "Kanıt"
+    ],
+    [
+      "Vardiya gözlemi",
+      "Operatör ve işletme",
+      "Saat, koşul ve alarm kaydı"
+    ],
+    [
+      "Planlı müdahale",
+      "Yetkili bakım ekibi",
+      "İş kaydı ve üretici kontrolü"
+    ],
+    [
+      "Ürün değerlendirmesi",
+      "Yetkili kalite sorumlusu",
+      "Parti verisi ve karar tutanağı"
+    ]
+  ],
+  "visuals": [
+    [
+      "endustriyel-sogutma-bakim-kapak",
+      "Endüstriyel makine dairesinde kapalı kontrol panelini inceleyen temsili servis teknisyeni"
+    ],
+    [
+      "sogutma-bakim-serpantin-inceleme",
+      "Yetkili bakım incelemesine alınan fan korumalı serpantin yüzeyi"
+    ],
+    [
+      "sogutma-bakim-kayitlari",
+      "Makine dairesinde çalışma gözlemlerini kayda alan bakım personeli"
+    ]
+  ]
+}

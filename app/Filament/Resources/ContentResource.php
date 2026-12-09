@@ -17,6 +17,7 @@ use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -131,9 +132,12 @@ abstract class ContentResource extends Resource
             ]),
             Section::make('Görseller')->columns(2)->visible($hasVisual || $type === 'benefit')->schema([
                 Select::make('cover_path')->label('Hazır görsel')
-                    ->options(fn (): array => collect(File::glob(public_path('site/images/*.webp')))
+                    ->options(fn (): array => collect([
+                        ...File::glob(public_path('site/images/*.webp')),
+                        ...($type === 'post' ? File::glob(public_path('site/images/blog/*-kapak.webp')) : []),
+                    ])
                         ->filter(fn (string $file) => $type !== 'post' || MediaOptimizer::isBlogCover($file))
-                        ->mapWithKeys(fn ($file) => ['site/images/'.basename($file) => basename($file, '.webp')])->all())
+                        ->mapWithKeys(fn ($file) => [str_replace('\\', '/', substr($file, strlen(public_path()) + 1)) => basename($file, '.webp')])->all())
                     ->visible($hasVisual),
                 static::image('meta.cover_upload', 'Kapak yükle')
                     ->when($type === 'post', fn (FileUpload $field) => $field->saveUploadedFileUsing(MediaOptimizer::storeBlogCover(...))
@@ -158,6 +162,9 @@ abstract class ContentResource extends Resource
                 Repeater::make('meta.blocks')->label('Metin bölümleri')->defaultItems(0)->maxItems(12)->columnSpanFull()->schema([
                     TextInput::make('heading')->label('Başlık')->required()->maxLength(125),
                     Textarea::make('text')->label('Metin')->required()->maxLength(6000),
+                    Select::make('media_id')->label('Metin içi görsel')->searchable()
+                        ->options(fn (): array => static::blogCoverOptions())->visible($type === 'post'),
+                    TextInput::make('image_alt')->label('Metin içi görsel ALT metni')->maxLength(180)->visible($type === 'post'),
                     Repeater::make('subsections')->label('Alt başlıklar')->defaultItems(0)->maxItems(8)->visible($type === 'post')->schema([
                         TextInput::make('heading')->label('Alt başlık')->required()->maxLength(125),
                         Textarea::make('text')->label('Metin')->required()->maxLength(6000),
@@ -171,7 +178,7 @@ abstract class ContentResource extends Resource
                     ->acceptedFileTypes(['application/pdf'])->maxSize(10240)->preventFilePathTampering(),
                 TextInput::make('meta.video')->label('Video adresi')->url()->regex('~^https://~')->maxLength(255),
                 Select::make('meta.related')->label('İlgili içerikler')->multiple()->searchable()->maxItems(8)
-                    ->options(fn (Get $get, ?Content $record): array => Content::whereIn('type', $type === 'post' ? ['post', 'service'] : array_keys(config('kristal.collections')))
+                    ->options(fn (Get $get, ?Content $record): array => Content::whereIn('type', $type === 'post' ? ['post', 'service', 'product', 'application'] : array_keys(config('kristal.collections')))
                         ->where('locale', $record?->locale ?? $get('locale') ?? 'tr')
                         ->when($record, fn ($query) => $query->whereKeyNot($record->id))->orderBy('title')->pluck('title', 'id')->all()),
                 Repeater::make('meta.faq')->label('Sık sorulan sorular')->defaultItems(0)->maxItems(14)->columnSpanFull()->schema([
@@ -179,8 +186,34 @@ abstract class ContentResource extends Resource
                     Textarea::make('answer')->label('Yanıt')->required()->maxLength(2000),
                 ]),
             ]),
+            Section::make('Blog kaynakları ve tablo')->visible($type === 'post')->schema([
+                Repeater::make('meta.sources')->label('Teknik kaynaklar')->columns(2)->defaultItems(0)->maxItems(12)->schema([
+                    TextInput::make('label')->label('Kaynak adı')->required()->maxLength(180),
+                    TextInput::make('url')->label('HTTPS adresi')->url()->regex('~^https://~i')->maxLength(750)->required(),
+                ]),
+                Section::make('Karşılaştırma tablosu')->columns(3)->schema([
+                    TextInput::make('meta.comparison.header.item')->label('1. sütun başlığı')->maxLength(100),
+                    TextInput::make('meta.comparison.header.method')->label('2. sütun başlığı')->maxLength(100),
+                    TextInput::make('meta.comparison.header.check')->label('3. sütun başlığı')->maxLength(100),
+                    Repeater::make('meta.comparison.rows')->label('Tablo satırları')->columns(3)->defaultItems(0)->maxItems(12)->columnSpanFull()->schema([
+                        TextInput::make('item')->label('1. sütun')->required()->maxLength(150),
+                        TextInput::make('method')->label('2. sütun')->required()->maxLength(300),
+                        TextInput::make('check')->label('3. sütun')->required()->maxLength(300),
+                    ]),
+                ]),
+            ]),
             Section::make('SEO')->columns(2)->visible($hasPublicPage || str_ends_with($type, '-category'))
-                ->schema(SeoFields::make('meta')),
+                ->schema([
+                    ...SeoFields::make('meta'),
+                    TextInput::make('meta.focus_keyword')->label('Odak anahtar kelime')->maxLength(100)->visible($type === 'post'),
+                    TagsInput::make('meta.secondary_keywords')->label('İkincil anahtar kelimeler')->rules(['array', 'max:12'])
+                        ->nestedRecursiveRules(['string', 'max:100'])->visible($type === 'post'),
+                    TagsInput::make('meta.long_tail_keywords')->label('Uzun kuyruklu anahtar kelimeler')->rules(['array', 'max:12'])
+                        ->nestedRecursiveRules(['string', 'max:150'])->visible($type === 'post'),
+                    TextInput::make('meta.og_title')->label('Open Graph başlığı')->maxLength(100)->visible($type === 'post'),
+                    Textarea::make('meta.og_description')->label('Open Graph açıklaması')->maxLength(190)->visible($type === 'post'),
+                    TextInput::make('meta.og_alt')->label('Open Graph görseli ALT metni')->maxLength(180)->visible($type === 'post'),
+                ]),
         ]);
     }
 

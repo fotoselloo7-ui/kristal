@@ -48,7 +48,7 @@ class MediaAsset extends Model
             if (is_array($value) && self::matches($value, $path, $id)) {
                 return true;
             }
-            if ($value === $path || ($id !== null && in_array($key, ['library_cover', 'og_media_id', 'media_id'], true)
+            if ($value === $path || ($id !== null && in_array($key, ['library_cover', 'og_media_id', 'media_id', 'thumbnail_media_id'], true)
                 && is_scalar($value) && (string) $value === $id)) {
                 return true;
             }

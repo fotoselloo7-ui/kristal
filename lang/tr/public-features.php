@@ -44,4 +44,10 @@ return [
     'blog_share' => 'Paylaş',
     'blog_services' => 'İlgili hizmetler',
     'blog_author' => 'Editör: :author',
+    'blog_read_time' => 'Yaklaşık :minutes dk okuma',
+    'blog_updated' => 'Güncelleme',
+    'blog_illustration' => 'Temsili görsel',
+    'blog_comparison' => 'Teknik karşılaştırma',
+    'blog_sources' => 'Teknik kaynaklar',
+    'blog_solutions' => 'İlgili çözümler',
 ];

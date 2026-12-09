@@ -3,10 +3,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    @php($search = \App\Support\SiteSeo::forPage($site, $seoRecord ?? null))
-    @php($metaDescription = $search['seo_description'] ?? \App\Support\SiteSeo::description($site, $seoRecord ?? null, $description ?? null, $title ?? null))
-    @php($excludeFromIndex = ($search['noindex'] ?? false) || \App\Support\SiteSeo::emptyCollection($site, $site->path, $seoRecord ?? null))
-    <title>{{ isset($search['seo_title']) ? $search['seo_title'].' | ' : (isset($title) ? $title.' | ' : '') }}{{ $site->setting('title', 'Kristal Group') }}</title>
+    @php
+        $search = \App\Support\SiteSeo::forPage($site, $seoRecord ?? null);
+        $metaDescription = $search['seo_description'] ?? \App\Support\SiteSeo::description($site, $seoRecord ?? null, $description ?? null, $title ?? null);
+        $excludeFromIndex = ($search['noindex'] ?? false) || \App\Support\SiteSeo::emptyCollection($site, $site->path, $seoRecord ?? null);
+        $pageTitle = $search['seo_title'] ?? $title ?? null;
+        $brandTitle = $site->setting('title', 'Kristal Group');
+        $standaloneTitle = ($seoRecord ?? null)?->type === 'post' && isset($search['seo_title']);
+    @endphp
+    <title>{{ $standaloneTitle ? $pageTitle : implode(' | ', array_filter([$pageTitle, $brandTitle])) }}</title>
     <meta name="description" content="{{ $metaDescription }}">
     @if($site->preview || ($noindex ?? false) || $excludeFromIndex)
         <meta name="robots" content="noindex,nofollow">
@@ -25,10 +30,13 @@
         @endif
         <meta property="og:locale" content="{{ $site->locale }}_{{ $site->language['flag'] ?? strtoupper($site->locale) }}">
         <meta property="og:type" content="{{ $ogType ?? 'website' }}">
-        <meta property="og:title" content="{{ $search['seo_title'] ?? $title ?? $site->setting('title', 'Kristal Group') }}">
-        <meta property="og:description" content="{{ $metaDescription }}">
+        <meta property="og:title" content="{{ $search['og_title'] ?? $search['seo_title'] ?? $title ?? $site->setting('title', 'Kristal Group') }}">
+        <meta property="og:description" content="{{ $search['og_description'] ?? $metaDescription }}">
         <meta property="og:url" content="{{ $canonical }}">
         <meta property="og:image" content="{{ $site->libraryImage($search['og_media_id'] ?? null) ?? $site->media($search['og_image'] ?? null) ?? $ogImage ?? $site->asset('site/images/og.webp') }}">
+        @if($ogAlt = $search['og_alt'] ?? $site->libraryAlt($search['og_media_id'] ?? null))
+            <meta property="og:image:alt" content="{{ $ogAlt }}">
+        @endif
     @endunless
     <link rel="icon" href="{{ $site->appearance->customImage('favicon') ?? $site->asset(\App\Support\BrandAppearance::DEFAULT_IMAGES['favicon']) }}">
     <link rel="stylesheet" href="{{ $site->asset('site/site.css') }}">

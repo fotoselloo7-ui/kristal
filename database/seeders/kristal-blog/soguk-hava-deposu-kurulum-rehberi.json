@@ -1,0 +1,132 @@
+{
+  "slug": "soguk-hava-deposu-kurulum-rehberi",
+  "title": "Soğuk Hava Deposu Kurulumunda Nelere Dikkat Edilmeli?",
+  "category": "Projelendirme",
+  "focus": "soğuk hava deposu kurulum kontrol listesi",
+  "secondary": [
+    "soğuk depo yük hesabı",
+    "depo devreye alma",
+    "soğuk oda panel ve kapı seçimi"
+  ],
+  "long_tail": [
+    "soğuk depo keşfinde hangi veriler istenir",
+    "soğuk hava deposu kabul testi nasıl planlanır",
+    "yoğun sevkiyatta soğuk oda kapısı nasıl seçilir"
+  ],
+  "seo_title": "Soğuk Hava Deposu Kurulumu: Keşiften Kabul Testine",
+  "seo_description": "Soğuk hava deposu kurulumunda ürün akışı, ısı yükü, yalıtım, kapı, saha altyapısı ve devreye alma için pratik kontrol adımlarını ve kabul ölçütlerini görün.",
+  "og_title": "Soğuk depo kurulumunda tekliften önce hangi veriler gerekli?",
+  "og_description": "İhtiyaç belgesi, yerleşim, ısı yükü ve kabul testi için proje kontrol listesi.",
+  "summary": "Soğuk depo projesinde alışveriş listesinden önce iş akışını netleştirin. Keşiften kabul testine kadar hangi verilerin ve kontrollerin gerektiğini öğrenin.",
+  "intro": "Soğuk hava deposu kurulumunda önce hangi ürünün, ne kadar yükle ve hangi sıcaklık koşullarında depolanacağını tanımlayın. Sonra ısı yükü hesabını, yapı detaylarını, ekipman ve saha altyapısını bu kullanım senaryosuna göre değerlendirin. İş sonunda yalnız boş oda sıcaklığını görmek yerine, temsil edici yük altında performansı ve alarm senaryolarını doğrulayın. Bir soğuk depo için iki teklif aynı metrekareyi kullanabilir ve buna rağmen farklı işleri kapsayabilir. Kapsamı eşitlemenin yolu, keşif sırasında kabul ölçütlerini de yazmaktır.",
+  "sections": [
+    [
+      "Keşifte ürünü ve depo akışını haritalayın",
+      "Tesis planına ürün kabulünden sevkiyata kadar gerçekleşen adımları işaretleyin. Günlük giriş miktarı kadar, birkaç saat içinde üst üste gelen en ağır yükü de belirtin. Ürün giriş sıcaklığı, hedef ürün koşulu, ortalama depolama süresi ve depoya geliş biçimi hesapta farklı görevler üstlenir. Hazır soğutulmuş palet ile soğutulması gereken taze ürün aynı kabul şartıyla tanımlanmamalıdır.\n\nÜrün grupları ayrı sıcaklık, nem veya hijyen rotası istiyorsa, oda sayısı ve ön alanlar bu ihtiyaçlardan çıkar. Örneğin tek bir kapıdan hem iade hem de sevkiyat yapılması, gün içindeki trafik desenini değiştirir. Palet ölçüleri, dönüş yarıçapı, raf düzeni ve en yüksek istif seviyesi plana işlenir. Ekipmanın servisi için gereken geçişlerin depolama kapasitesine dahil edilmemesine dikkat edin. Keşif toplantısında işletme, kalite ve bakım sorumlularını aynı planda buluşturun. Çizimdeki bir kapının hangi vardiyada ne kadar kullanılacağını açıklayan not, çoğu zaman oda ölçüsünden daha çok bilgi taşır. Ürün verisi eksikse hangi varsayımın geçici olduğu yazılmalı ve teklif karşılaştırmasında belirtilmelidir.",
+      [
+        {
+          "heading": "Proje kararlarını tek sayfada izleyin",
+          "text": "İhtiyaç belgesinin ilk sayfasına normal işletme, yoğun işletme ve kesinti senaryolarını ayrı satırlarda yazabilirsiniz. Normal işletmede kaç vardiya çalışıldığı, yoğun zamanda hangi ürünlerin aynı anda geldiği, kesintide ise hangi alanların öncelikli olduğu belirtilir. Bilinmeyen değerler tahmini olarak işaretlenir ve o bilgiyi tamamlayacak sorumlu belirlenir. Teknik çizimde değişiklik yapıldığında hangi senaryonun etkilendiği incelenir. Böyle bir kayıt özellikle depo tasarımı sürerken üretim programı değiştiğinde işe yarar. Son toplantıda farklı tarihlerden alınan plan ve tekliflerin karşılaştırılması yerine, hangi girdilerin son kapsamı belirlediği her ekipçe görülebilir."
+        }
+      ]
+    ],
+    [
+      "Isı yükünü ve teklif varsayımlarını karşılaştırın",
+      "Bir depo projesindeki yük yalnız duvarlardan geçen ısıdan oluşmaz. Ürünün giriş sıcaklığı, dış havanın kapıdan sızması, fanlar, aydınlatma ve odada çalışan ekipman da hesaba katılır. Bazı ürünler için solunumdan gelen yük ve hedef bağıl nem ayrı değerlendirilir. Çalışma süresi boyunca buz çözme ve yükleme etkisini de düşünmek gerekir. Böylece tasarımın belirli bir işletme durumunda neyi karşılayacağı anlaşılır.\n\nTeklifleri karşılaştırırken hesapta kullanılan dış ortam sıcaklığını, ürün yükünü, kapı senaryosunu ve cihazın kapasite verdiği koşulları isteyin. Katalogda aynı kapasiteyi gösteren iki sistem, farklı buharlaşma veya yoğuşma koşullarına göre seçilmiş olabilir. Birinin üzerinden sıcak ürün soğutma süresi çıkarılmışsa, toplam bedel karşılaştırması yanıltıcı olur. Kapasitenin gelecekte büyütülmesi isteniyorsa ilk yatırımda hangi hat, yer ve elektrik altyapısının bu büyümeye hazır olacağını netleştirin. İşletme gereksinimi kadar servis erişimi, tedarik süresi ve çalışma kaydı da yazılı kapsamda yer almalıdır. Teklifte kullanılan kW değerinin soğutma kapasitesini mi elektrik gücünü mü ifade ettiğini ayrıca kontrol edin."
+    ],
+    [
+      "Panelden zemine kadar birleşimlere bakın",
+      "Yalıtımın başarısı panel yüzeyinden fazla ayrıntıya bağlıdır. Kapı çerçevesi, çatı ve zemin birleşimi, boru geçişleri ve panel ekleri zayıf kalırsa yoğuşma veya hava sızıntısı oluşabilir. Isı köprüleriyle buhar kontrolü birlikte ele alınır. Düşük sıcaklıktaki hacimlerde zemin ve alt yapı için gerekebilecek donma koruması, yapısal hesap ve sistem tasarımıyla belirlenir. Depoda araç kullanılıyorsa darbe koruması ve kapının kullanım sıklığı da seçimi etkiler.\n\nPanel yangın performansı, hijyenik yüzey ihtiyacı ve detayların mevcut yapı ile uygunluğu projede incelenir. Evaporatör drenajı bakım için erişilebilir olmalı ve tahliye güzergâhı uygun çalışmalıdır. Makine dairesi ve çatı ekipmanı için taşıyıcılık, havalandırma, servis ulaşımı ve güvenlik koşulları ilgili disiplinlerle doğrulanır. Fiyat listesinde aynı panel kalınlığının yazması, bu detayların aynı nitelikte çözüldüğü anlamına gelmez. Talep dosyanıza birleşim çizimlerini, zeminin kullanım yükünü ve kapı aksesuarlarının dahil olup olmadığını ekletin. Sonradan açılan bir tesisat deliği veya değiştirilen raf planı gibi saha değişikliklerinin kim tarafından değerlendirileceğini sözleşmede belirleyin."
+    ],
+    [
+      "Devreye alma ve teslim kabulünü ayrı düşünün",
+      "Devreye almada ekipmanın güvenli ve projedeki çalışma düzenine uygun olduğunu kontrol eden teknik işlemler yapılır. Kabul ise işletmenin ihtiyaçlarının karşılandığını gösteren kayıt ve sonuçları içerir. Örneğin boş odada ulaşılan hava sıcaklığı ilk gözlemdir. Yüklü odada temsil edici raflara yerleştirilmiş ölçüm cihazlarından gelen veri, normal kullanım için daha açıklayıcıdır. Gerekli olduğunda ürün sıcaklığı ayrı sensör ve prosedürle doğrulanır.\n\nSıcaklık kayıtlarına kapı hareketleri, çalışma modu ve ölçüm konumu eşlik etmelidir. Kaçak veya güvenlik testi gibi uzmanlık gerektiren işlemler yetkili ekipler tarafından yapılır ve tutanakları saklanır. İşletmeye sensör konum planı, alarm sorumluları, elektrik ve boru şemaları, bakım dokümanları ile yedek parça bilgileri verilir. Alarm testinde uyarının ne zaman üretildiği kadar, gerçekten ilgili kişiye ulaşıp ulaşmadığı da kontrol edilir. Satın alma ekibiyle işletme ekibinin kabul öncesinde aynı kontrol listesine bakması, garanti kapsamına ait belirsizlikleri azaltır. Kabul için beklenen ürün yükü henüz tesiste yoksa ikinci bir yük testi tarihi belirlemek daha açık bir çözümdür.",
+      [
+        {
+          "heading": "Alarm testine teslim zincirini de katın",
+          "text": "Alarmı yalnız kontrol ekranında görmekle yetinmeyin. Örnek senaryoda uyarının kimlere yönlendirildiğini, onların hangi adımı atmasının beklendiğini ve mesaj gelmezse ikinci yolun ne olacağını kontrol edin. Bir başka kabul kalemi, kayıt sisteminden belirli bir parti veya vardiyaya ait verinin operatör tarafından geri çağrılabilmesidir. Bu adım kullanıcı eğitiminin de parçası olabilir. Soğutma komutu ve alarm bildirimi teknik olarak çalışsa bile, vardiya ekibi mesajla ne yapacağını bilmiyorsa işletme riski devam eder. Uygulama sonunda teslim belgesine test tarihini ve sorumlu birimleri yazdırın."
+        }
+      ]
+    ],
+    [
+      "Proje teklifine hangi belgeleri eklemek gerekir?",
+      "İlk görüşme için ölçekli yerleşim veya ölçülü kroki, ürün tablosu, yük ve vardiya bilgisi, rezerv elektrik altyapısı ve sahaya erişim notları çoğu zaman yeterli başlangıç verisini sağlar. Mevcut tesiste değişiklik planlanıyorsa sıcaklık kayıtları, ekipman listesinin güncel kopyası ve yaşanan sorunun zamanı da değerlendirmeye yardımcı olur. Saha erişimi kısıtlıysa montaj saatleri ve üretim kesintisinin sınırları önceden konuşulmalıdır.\n\nSatın alma tablosunda ekipman tedariki, mekanik montaj, elektrik bağlantısı, izolasyon, test, personel eğitimi ve işletmeye teslim belgelerini ayrı satırlara koyun. Her satır için sorumlu tarafı ve kabul kanıtını yazın. Böylece eksik bir kalemi sonradan anlamak yerine iki kapsamı eş koşullarda kıyaslayabilirsiniz. Aynı teknik dokümanı paylaşmak, ilk teklifin nihai projeye dönüşürken hangi varsayımların yeniden ele alınacağını da görünür kılar. Montajdan önceki son kontrol ise teklif metnindeki yerleşimin sahadaki gerçek kolon akslarına, kapı geçişine ve bakım erişimine uyup uymadığıdır. Hazırladığınız dosyayı projelendirme hizmetiyle birlikte değerlendirebilir ve tesisinize özel teklif isteyebilirsiniz."
+    ]
+  ],
+  "faq": [
+    [
+      "Her küçük soğuk depo için aynı keşif formu yeterli mi?",
+      "Ortak başlıklar kullanılabilir fakat ürün türü ve iş akışı formun ayrıntısını belirler. Basit muhafazada ürünün depoya hazır soğutulmuş gelmesi, bir proses odasına göre önemli farktır. Forma tesise özgü kapı kullanımı, yükleme saatleri ve bakım erişimi gibi notları eklemeden benzer projeden kopyalamayın."
+    ],
+    [
+      "Bir depo projesi sadece metrekareden fiyatlandırılabilir mi?",
+      "Metrekare ön bütçe için fikir verebilir. Oda yüksekliği, yapı durumu, hedef sıcaklık, yük ve saha altyapısı ise bütçeyi ve performansı değiştirebilir. Yazılı ön fiyatı nihai teklif gibi değerlendirmeden önce hangi işleri ve varsayımları içerdiğini sorun. Karşılaştırmada aynı ürün yükü ve test kapsamını şart koşun."
+    ],
+    [
+      "Mevcut beton zemin doğrudan kullanılabilir mi?",
+      "Taşıyıcılık, zemin detayları ve hedef sıcaklık değerlendirilmeden buna karar verilmez. Zemin yalıtımı, nem yönetimi ve koşula göre donma riski ayrıca incelenir. Forklift yükü ile raf ayaklarının yük dağılımı farklı olabilir. İnşaat ve soğutma ekipleri seçimden önce ortak proje detayını onaylamalıdır."
+    ],
+    [
+      "Kabulde kaç noktadan sıcaklık kaydı gerekir?",
+      "Tek bir sayı her proje için anlamlı değildir. Odanın boyutuna, raf yerleşimine, riskli geçişlere ve ürün kabul şartına göre örnekleme planlanır. Kapı yakını ve yoğun istif gibi olası farklılıkların ölçümde temsil edilmesi önemlidir. Ölçüm belgesinde cihaz kalibrasyonu ve seçilen senaryolar da yer almalıdır."
+    ],
+    [
+      "Montaj sonrası kullanıcı eğitiminin kapsamı ne olmalı?",
+      "Normal açılış ve kapanış, alarm bildirimi, ürün ve kapı kullanım kuralları ile yetki sınırları anlatılmalıdır. Operatörün riskli müdahaleyi kendisi yapması beklenmez. Teknik bakım, acil durum ve kalite ekibinin sorumlulukları farklıysa iletişim zinciri ve kayıt formu ayrı açıklanır. Eğitim tamamlandığında örnek alarm üzerinden uygulama yapılabilir."
+    ]
+  ],
+  "related": [
+    "/hizmetler/proje-muhendislik",
+    "/hizmetler/depolama-muhafaza",
+    "/urunler/soguk-oda-panelleri",
+    "/blog/endustriyel-soguk-oda-nedir",
+    "/blog/endustriyel-sogutma-enerji-tasarrufu",
+    "/blog/endustriyel-sogutma-bakim-rehberi"
+  ],
+  "sources": [
+    [
+      "TOBB · Soğuk Depolamanın Temelleri",
+      "https://www.tobb.org.tr/Documents/yayinlar/2025/So%C4%9Fuk%20Depolaman%C4%B1n%20Temelleri.pdf"
+    ],
+    [
+      "FAO · Postharvest Management of Fruit and Vegetables",
+      "https://www.fao.org/4/y4358e/y4358e05.htm"
+    ]
+  ],
+  "table": [
+    [
+      "Kontrol",
+      "Teklif öncesi veri",
+      "Kabul kanıtı"
+    ],
+    [
+      "Isı yükü",
+      "Ürün girişi, kapı ve dış ortam senaryosu",
+      "Yüklü durum ölçümleri ve hesap varsayımları"
+    ],
+    [
+      "Yapı ve kapılar",
+      "Yerleşim, birleşim ve zemin planı",
+      "Saha detaylarının ve geçişlerin kontrolü"
+    ],
+    [
+      "Kontrol sistemi",
+      "Alarm kanalları ve kayıt sorumluları",
+      "Alarm iletim ve veri kaydı testi"
+    ]
+  ],
+  "visuals": [
+    [
+      "soguk-hava-deposu-kurulum-kapak",
+      "Yeni kurulmuş boş soğuk hava deposundaki yalıtımlı endüstriyel kapılar"
+    ],
+    [
+      "soguk-depo-panel-ve-esik",
+      "Soğuk oda panel birleşimi, kapı contası ve zemin eşiği"
+    ],
+    [
+      "soguk-depo-kabul-kontrolu",
+      "Soğuk depo devreye alma sırasında saha koşullarını kontrol eden temsili teknisyen"
+    ]
+  ]
+}

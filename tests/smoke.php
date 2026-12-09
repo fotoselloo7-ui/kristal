@@ -106,8 +106,9 @@ $quoteDemo = SiteController::contactView(new Site(preview: true, path: '/teklif'
 check(str_contains($quoteDemo, 'name="attachments[]"') && str_contains($quoteDemo, '<fieldset disabled')
     && ! str_contains($quoteDemo, 'name="_token"') && ! str_contains($quoteDemo, 'data-quote-form'), 'Quote preview includes disabled fields and no submission target');
 check(str_contains($demo, 'id="bilgi-merkezi"') && str_contains($demo, 'Tüm Blog Yazılarını İncele')
-    && str_contains($demo, 'Bu bölümde henüz yayımlanmış içerik bulunmuyor.') && ! str_contains($demo, 'class="blog-card"'),
-    'Homepage preview displays the blog heading and link without placeholder posts');
+    && substr_count($demo, 'class="blog-card"') === 3, 'Homepage preview displays three editorial blog posts');
+check(str_contains(SiteController::homeView(new Site)->render(), 'Bu bölümde henüz yayımlanmış içerik bulunmuyor.'),
+    'Homepage displays the blog section while no posts are published');
 $blogSection = Content::where(['type' => 'section', 'slug' => 'blog', 'locale' => 'tr'])->firstOrFail();
 $blogPosts = collect(range(1, 4))->map(fn (int $index) => Content::create([
     'type' => 'post', 'slug' => 'blog-siralama-'.$index, 'title' => 'Blog sıralama yazısı '.$index,

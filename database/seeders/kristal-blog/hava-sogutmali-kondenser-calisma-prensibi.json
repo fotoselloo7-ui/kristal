@@ -1,0 +1,136 @@
+{
+  "slug": "hava-sogutmali-kondenser-calisma-prensibi",
+  "title": "Hava Soğutmalı Kondenser Nasıl Çalışır?",
+  "category": "Soğutma Ekipmanı",
+  "focus": "hava soğutmalı kondenser nasıl çalışır",
+  "secondary": [
+    "kondenser ısı atımı",
+    "yoğuşma basıncı",
+    "kondenser hava resirkülasyonu"
+  ],
+  "long_tail": [
+    "kondenserde kızgınlık alma yoğuşma ve aşırı soğutma",
+    "çatı kondenseri sıcak havayı geri emerse ne olur",
+    "hava soğutmalı kondenserde fan ve serpantin görevleri"
+  ],
+  "seo_title": "Hava Soğutmalı Kondenser Nasıl Çalışır? Teknik Rehber",
+  "seo_description": "Hava soğutmalı kondenserde fan ve serpantin ısıyı nasıl uzaklaştırır? Yoğuşma, dış ortam sıcaklığı, sıcak hava dönüşü ve yerleşim etkilerini öğrenin.",
+  "og_title": "Kondenser ısıyı dış havaya nasıl aktarır?",
+  "og_description": "Kızgınlık alma, yoğuşma, aşırı soğutma ve çatı yerleşiminin etkileri.",
+  "summary": "Hava soğutmalı kondenser, soğutma çevrimindeki ısıyı dış havaya atar. Dış sıcaklık, fan debisi ve hava geri dönüşünün neden kapasiteyi etkilediğini öğrenin.",
+  "intro": "Hava soğutmalı kondenser, kompresörden gelen yüksek basınçlı soğutucu akışkandan ısı alıp dış havaya veren bir eşanjördür. Fanlar çevre havasını kanatlı serpantin üzerinden geçirir. Klasik yoğuşmalı çevrimde akışkan önce kızgınlığını bırakır, sonra sıvıya dönüşür ve tasarıma bağlı olarak çıkışta bir miktar daha soğur. Dışarı atılan ısı, soğutulan ortamdan çekilen enerjiye ek olarak kompresörün çevrime kattığı enerjiyi de içerir. Bu yüzden cihaz seçilirken yalnız evaporatörün kapasitesi veya fan sayısı üzerinden karar verilmez.",
+  "sections": [
+    [
+      "Isının serpantin üzerinden havaya geçmesi",
+      "Kondenser, birbirine temas etmeyen iki akış arasında ısı transferi sağlar. Soğutucu akışkan boruların içinden, çevre havası kanatların arasından geçer. Boru cidarı ve kanatlar ısının havaya geçebileceği yüzeyi oluşturur. Fanın görevi hava akışını sürdürmektir. Kondenserin dışarı üflediği havanın sıcak olması, dış ortama enerji aktarıldığını gösteren doğal bir sonuç olabilir. Bu hava, ısı atılacak yeni havayla karışıp yeniden emişe dönmemelidir.\n\nGiriş bölümünde akışkanın kızgın buhar sıcaklığı düşer. Ardından uygun koşullarda yoğunlaşma başlar. Bazı sistemlerde sıvının doyma sıcaklığının altına inmesi tasarımın bir parçasıdır. Isı transferinin bu bölümleri serpantin üzerinde aynı büyüklükte yer kaplamak zorunda değildir. Dağılım akışkana, yük durumuna ve tasarıma göre değişir. Her ısı atma cihazında faz değişimi olmayabilir. Örneğin transkritik CO₂ çevriminin ilgili yüksek basınç koşulunda kullanılan gaz soğutucusu, klasik bir kondenserle aynı çalışma biçimine sahip değildir. Doğru terimi kullanmak, teklifin hangi çevrim için hazırlandığını açıklamaya yardım eder."
+    ],
+    [
+      "Dış hava koşulu kapasiteyi neden etkiler?",
+      "Isı, uygun sıcaklık farkı olduğunda akışkandan havaya aktarılır. Çevre havası daha sıcakken aynı miktarda ısıyı atmak için sistemin çalıştığı koşullar değişebilir. Kondenserin kapasitesi üreticinin hangi hava giriş sıcaklığı, hava debisi ve akışkan koşulu için verdiğine göre okunur. Çatıya çıkan havanın sıcaklığı, meteorolojik ölçüm noktasının sıcaklığından farklı olabilir. Güneş, yakın egzoz menfezi veya başka bir ünitenin çıkışı hava girişini etkileyebilir.\n\nSaha seçiminde tasarım havasının nerede ölçüleceği net olmalıdır. Ünitenin üstten veya yandan çıkış yapması, çevredeki engellerle etkileşimi değiştirir. Ekipmanın doğrudan yanına eklenen ayırıcı levha, servis erişimini veya hava girişini bozuyorsa tek başına çözüm değildir. Soğuk hava akışı ile dışarı verilen sıcak havanın birbirine karışmadığını hem plan üzerinden hem sahada değerlendirmek gerekir. Sorun yalnız en sıcak dış hava günlerinde ortaya çıkıyorsa o günkü hava girişi, fan durumu ve kontrol ayarı aynı zaman damgasıyla incelenmelidir. İyi bir ölçüm planı bu belirtileri birbirinden ayırmaya yardım eder.",
+      [
+        {
+          "heading": "Katalog performansını çatı koşuluyla karşılaştırın",
+          "text": "Önce üreticinin kapasite değerini hangi emiş havası sıcaklığı ve tasarım koşulu için verdiğini okuyun. Ardından ünitenin emişine ulaşan havanın sahada hangi kaynaklardan geldiğini belirleyin. Çatı yüzeyi, diğer cihazlar, duvarlar ve rüzgâr yönü bu yolu değiştirebilir. Sahadaki ilk incelemede yalnız çatı kenarına konulan bir termometreyle görüş tamamlanmamalıdır. Cihaz emiş alanı ile serbest dış ortam için ayrı ölçüm düşünülür. Ölçümler benzer yük anlarındaki fan çalışması ve alarm geçmişiyle ilişkilendirilir. Üretici seçim verileri ve yerleşim çizimi birlikte tutulursa, daha sonra yeni bir ünite eklendiğinde hava hareketinin neden değiştiği anlaşılır. Özellikle çeşitli projelerde kullanılan kurulum açıklıklarını tesise doğrudan kopyalamak güvenilir tasarım yerine geçmez."
+        }
+      ]
+    ],
+    [
+      "Fan, serpantin yüzeyi ve birikimin etkisi",
+      "Fan devri, serpantinden geçen havayı ve cihazın elektrik tüketimini etkiler. Birden çok fan bulunan ünitelerde her fan her an çalışmayabilir. Kontrol sistemi talebe göre kademeleri değiştirir. Fan durdu diye arıza teşhisi koymadan önce üreticinin kontrol düzeni ve ölçüm kaydı kontrol edilmelidir. Çok sıcak koşullarda çalışması beklenen bir fanın devreye girmemesi ise elektrik ve otomasyon ekiplerine bildirilmesi gereken bir belirtidir.\n\nKanatların arasında toz, lif veya dış ortam kiri biriktiğinde hava geçişi ve etkin ısı transferi azalabilir. Yakın çevrede filtrelenmemiş egzoz, bitki döküntüsü veya yoğun toz olan bir tesis, daha sık uzman incelemesine ihtiyaç duyabilir. Serpantin yüzeyinin bir yönünde görülen temiz görünüm tüm derinliğin açık olduğu anlamına gelmez. Kanatların yapısına uygun temizlik yöntemi üretici kılavuzuna göre seçilir. Emniyet önlemleri ve elektrik izolasyonu yetkili bakım ekibinin sorumluluğundadır. Yangın veya akışkan sızıntısı gibi acil belirtilerde cihaz üzerinde deneysel ayar yapılmaz. Kontrol kayıtları güvenli bilgi toplama için kullanılabilir."
+    ],
+    [
+      "Yerleşim, dönüş havası ve diğer ısı atım sistemleri",
+      "Bir çatıdaki iki hava soğutmalı kondenser yan yana olduğunda, birinin çıkış havası diğerinin giriş koşulunu belirleyebilir. Duvar veya dar bir kuyu içinde kullanılan üniteler, katalogdaki açık alan koşullarında çalışmıyor olabilir. Uygun boşluk ve hava çıkış yönü üretici verisine ve tesis geometrisine göre belirlenir. Hava girişindeki sıcaklığın aynı andaki serbest dış havadan yüksek olması geri dolaşımın araştırılmasını gerektirebilir.\n\nSu soğutmalı kondenserler ısıyı önce suya verir. Isının çevreye nasıl atılacağı su devresinin düzenine bağlıdır. Evaporatif tiplerde suyun buharlaşmasından yararlanılır ve su yönetimi, bakım ve ilgili güvenlik koşulları önemlidir. Hava soğutmalı çözümlerde ısı atımı için su devresine gerek olmaması bir avantaj olabilir. Bunun karşılığında dış havanın sıcaklığı, fan gürültüsü ve cihazın sığacağı alan daha belirleyici hale gelebilir. Karşılaştırma yapılırken tüm su, fan ve pompa ihtiyaçları ile bakım süreci birlikte değerlendirilir. Her tesis için aynı tip kondenserin üstün olduğu sonucuna yalnız ekipman adına bakarak varılmaz.",
+      [
+        {
+          "heading": "Sıcak hava dönüşü şüphesinde hangi veriyi toplayın?",
+          "text": "Bir kondenser sıcak günlerde tekrarlayan uyarılar üretiyor ve aynı çatıdaki iki ünite eşzamanlı çalışıyorsa hava geri dönüşü olası nedenlerden biridir. Öncelikle cihazın işletme sınırları ve güvenli ölçüm noktaları belirlenir. Sonra dış hava, ünite giriş havası ve komşu cihazların çalışma saatleri eşleştirilir. Uyarının yalnız iki cihaz birlikte çalışırken görülmesi tek başına kesin neden değildir, fakat yararlı bir ipucudur. Mekanik engel veya hava yönü değerlendirilmeye alınırken yapısal güvenlik, bakım geçişi ve gürültü etkisi de göz önünde bulundurulur. Çıkış yönünü değiştiren bir öneri onaylanırsa, değişiklikten sonra aynı çalışma senaryosunda ölçümler tekrarlanır. Böylece sorun başka bir cihaza taşınmadan gerçek etki anlaşılabilir."
+        }
+      ]
+    ],
+    [
+      "Saha belirtisini satın alma kararına dönüştürün",
+      "Artan yoğuşma basıncı, kondenserde bir sorun olabileceğini düşündürür fakat tek olası neden bu değildir. Yük değişimi, sistem ayarı ve akışkan tarafındaki koşullar da teknik inceleme gerektirebilir. Uzman değerlendirmesi başlamadan önce sıcaklık trendi, fan çalışma bilgisi ve belirtinin görüldüğü saatleri güvenli biçimde toplayın. Ekipmanın nominal seçim koşulunu bularak olayın bu koşullarla nasıl ilişkilendiğini sorun.\n\nYeni kondenser talebinde soğutma çevrimi, dış ortam koşulu, atılması gereken ısı yükü, gürültü sınırı ve cihazın kurulacağı alan ayrı ayrı belirtilmelidir. Binanın taşıma kapasitesi, çatı erişimi ve uzun vadeli bakım geçişi uygulama öncesi çözülür. Isı geri kazanımı veya başka bir değişiklik planlandığında kondenserin görev paylaşımı tekrar değerlendirilir. Saha fotoğrafı, yakın üniteler ve mümkünse hava akışı yönü bilgisi, teklifin yalnız katalog eşleşmesi olarak kalmasını önler. Hava soğutmalı kondenser hizmetini inceleyip bu verilerle tesis koşullarınıza uygun teklif isteyebilirsiniz."
+    ]
+  ],
+  "faq": [
+    [
+      "Kondenser havayı mı, soğutucu akışkanı mı soğutur?",
+      "Cihaz soğutucu akışkandan ısı alır. Hava bu ısıyı taşıyarak daha sıcak şekilde cihazı terk eder. Bu yön, oda içindeki evaporatörün görevinden farklıdır. Birinin çevreye ısı vermesi, diğerinin iç hacimden ısı çekmesini mümkün kılan çevrimin parçasıdır."
+    ],
+    [
+      "Kondenser ile kondenser ünitesi aynı ekipman mı?",
+      "Kondenser tek başına bir ısı değiştiricidir. Kondenser ünitesi adı çoğu zaman kompresör, kondenser ve başka bileşenleri bir araya getiren ürün için kullanılır. Satın alma dosyasında pakete hangi parçaların dahil edildiğini kontrol edin. Aynı adlandırma farklı tedarikçilerde aynı kapsamı anlatmayabilir."
+    ],
+    [
+      "Fan devrini artırmak yüksek basınç sorununu çözer mi?",
+      "Bazı durumlarda hava akışını artırmak ısı atımına yardım eder. Ancak kirli serpantin, sıcak havanın geri dönmesi veya başka bir çevrim sorunu söz konusu olabilir. Üretici ve tesis sınırları dışında deneme yapmak yerine hava girişi, fan durumu ve çalışma trendi uzmanla birlikte incelenir."
+    ],
+    [
+      "Kondenser çıkışındaki sıcak hava komşu üniteyi etkiler mi?",
+      "Evet, hava diğer ünitenin emişine dönerse tasarlanan hava giriş koşulu bozulabilir. Bu etki rüzgâr yönüne, çatı geometrisine ve ünitelerin yerleşimine bağlıdır. Proje aşamasında açıklıklar kontrol edilmeli, sorun şüphesinde yerinde sıcaklık ölçümüyle öngörü doğrulanmalıdır."
+    ],
+    [
+      "Ünitenin ısı atım kapasitesiyle soğutma kapasitesi aynı mı?",
+      "Genellikle farklıdır. Kondenser, soğutulan taraftan alınan ısıya ek olarak çevrime kompresör tarafından katılan enerjiyi de uzaklaştırır. Teklifte ısı atım kapasitesi ve hangi koşulda verildiği açık olmalıdır. Sadece oda yükünü kondenser seçimi olarak kullanmak eksik değerlendirmeye yol açabilir."
+    ]
+  ],
+  "related": [
+    "/hizmetler/hava-sogutmali-kondenserler",
+    "/urunler/sogutma-gruplari",
+    "/urunler/sogutma-kompresorleri",
+    "/blog/endustriyel-sogutma-enerji-tasarrufu",
+    "/blog/sogutma-kompresoru-secim-rehberi",
+    "/blog/endustriyel-sogutma-bakim-rehberi"
+  ],
+  "sources": [
+    [
+      "MEB · Havalı Kondenser modülü",
+      "https://megep.meb.gov.tr/mte_program_modul/moduller_pdf/Haval%C4%B1%20Kondenser.pdf"
+    ],
+    [
+      "TOBB · Soğuk Depolamanın Temelleri, kondenserler bölümü",
+      "https://www.tobb.org.tr/Documents/yayinlar/2025/So%C4%9Fuk%20Depolaman%C4%B1n%20Temelleri.pdf"
+    ],
+    [
+      "Danfoss · Industrial Refrigeration Application Handbook",
+      "https://assets.danfoss.com/documents/latest/89440/AB137786416217en-000501.pdf"
+    ]
+  ],
+  "table": [
+    [
+      "Gözlem",
+      "Olası etki",
+      "İlk değerlendirme"
+    ],
+    [
+      "Yüksek hava giriş sıcaklığı",
+      "Isı atım koşulu zorlaşabilir",
+      "Dış hava ve ünite emişini birlikte ölçün"
+    ],
+    [
+      "Kirli kanat yüzeyi",
+      "Hava geçişi ve ısı transferi düşebilir",
+      "Yetkili ekip üretici yöntemini inceler"
+    ],
+    [
+      "Başka üniteden dönen hava",
+      "Emiş tasarım koşulunu aşabilir",
+      "Çıkış yönü ve saha yerleşimini kontrol edin"
+    ]
+  ],
+  "visuals": [
+    [
+      "hava-sogutmali-kondenser-kapak",
+      "Dış ortamda üstten aksiyal fanlı hava soğutmalı endüstriyel kondenser"
+    ],
+    [
+      "hava-sogutmali-kondenser-serpantin",
+      "Kondenserin metal kanatlı eşanjör yüzeyi ve korumalı aksiyal fanı"
+    ],
+    [
+      "hava-sogutmali-kondenser-cati-yerlesimi",
+      "Aralarında servis ve hava akışı mesafesi bırakılmış çatı kondenserleri"
+    ]
+  ]
+}

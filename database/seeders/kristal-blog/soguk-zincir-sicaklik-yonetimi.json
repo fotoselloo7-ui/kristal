@@ -1,0 +1,136 @@
+{
+  "slug": "soguk-zincir-sicaklik-yonetimi",
+  "title": "Soğuk Zincir Lojistiğinde Sıcaklık Nasıl Yönetilir?",
+  "category": "Soğuk Zincir",
+  "focus": "soğuk zincir sıcaklık yönetimi",
+  "secondary": [
+    "soğuk zincir veri kaydedici",
+    "yükleme rampasında sıcaklık",
+    "sıcaklık sapması değerlendirmesi"
+  ],
+  "long_tail": [
+    "soğuk zincirde sensör paletin neresine yerleştirilir",
+    "sıcaklık sapmasında parti nasıl değerlendirilir",
+    "soğuk zincirde depo araç teslim kayıtları"
+  ],
+  "seo_title": "Soğuk Zincir Lojistiğinde Sıcaklık ve Sapma Yönetimi",
+  "seo_description": "Soğuk zincirde yükleme, araç ve teslim boyunca sıcaklığı izleyin. Veri kaydedici yerleşimi, alarm, teslim kaydı ve sapma kararlarını birlikte planlayın.",
+  "og_title": "Soğuk zincirde sıcaklık alarmı geldiğinde ne incelenir?",
+  "og_description": "Depo, rampa, araç ve teslim adımlarında ölçüm ve sorumluluk zincirini görün.",
+  "summary": "Ürün kabulünden teslimata kadar her geçişte sıcaklık verisi kaybolmadan aktarılmalı. Ölçüm, yükleme, kayıt ve sapma kararlarını tek akışta planlayın.",
+  "intro": "Soğuk zincir lojistiğinde sıcaklık yönetimi, ürüne ait kabul koşullarını depo, araç, aktarma ve teslim boyunca korumak, ölçmek ve kayıtla doğrulamaktır. Uygulama, yalnız nakliye aracındaki ayar değerini izlemekten ibaret değildir. Yükleme öncesindeki ürün durumu, açık kapı ve bekleme süreleri, veri kaydedicinin konumu ve teslimdeki karar süreci birlikte planlanır. Sınır dışında okunan bir veri otomatik ürün kabulü veya reddi anlamına gelmez. Ölçümün gerçekliği, sapma süresi ve ürünün kendi gereksinimleri yetkili kalite sorumlusu tarafından ele alınır.",
+  "sections": [
+    [
+      "Ürün koşulunu ve sorumluluk devrini tanımlayın",
+      "Zinciri ürün şartnamesiyle başlatın. Sıcaklık hedefleri ürünün türüne, işlenme şekline, ambalajına, kullanımına ve geçerli kurallara göre değişebilir. Farklı ürünleri aynı araçta taşımadan önce koşulların uyumu kontrol edilir. Araç hava sıcaklığı, ürün çekirdeği ve yüzey ölçümü farklı veri türleridir. Sözleşme veya iş talimatı, hangisinin hangi aşamada kullanılacağını açıkça belirtmelidir.\n\nİş akışında ürün sahibi, depo, taşıyıcı ve teslim alanın görevleri ayrılır. Teslim kaydında parti kimliği, zaman, koşullar, varsa sapma ve karar veren yetkili yer alır. Umulmadık gecikme, araç değişimi veya aktarma durumunda verinin kime gönderileceği önceden belirlenir. Bir kaydedici taşıyıcının elinde kalmışsa teslim alanın ürünün yol boyunca nasıl taşındığını incelemesi gecikebilir. Bu nedenle veri paylaşımı, sevk evrakının ve parti izlenebilirliğinin parçası sayılır. Fiziksel devir tamamlanırken dijital dosyanın, alarm kaydının ve karar sorumluluğunun devredildiği de teyit edilir. Tutanak, güzergâhtaki aktarma noktalarını ve olası kesintileri kayda geçirecek şekilde hazırlanır."
+    ],
+    [
+      "Rampa ile araç arasındaki sıcaklık geçişi",
+      "Depodan çıkan paletin araç önünde bekleme süresi, taşıma süresine göre küçük görünse bile önemli olabilir. Yükleme sırasını önceden belirlemek, araç kapısının ne kadar açık kalacağını azaltmaya yardım eder. İşletmenin prosedürüne göre aracın uygun koşula hazırlandığı, yükleme alanının temiz olduğu ve taşınacak ürünün kabul koşuluna uygun geldiği kontrol edilir. Soğutmalı araç, normal bir taşıma senaryosunda sıcak ürünün proses soğutmasının yerine kullanılmamalıdır.\n\nYük yerleşimi aracın üfleme ve dönüş havasını engellememelidir. Palet ve ambalaj yerleşimi ağır frenleme, elleçleme ve hava dağılımı açısından uygun olmalıdır. Ürünler bağımsız sıcaklık bölgeleri gerektiriyorsa aracın bölmeleri ve kontrolü bu uygulama için doğrulanır. Çok duraklı rotalarda her açılış yeni bir geçiştir. Son teslimatın yükü, ilk duraktaki kapı açıklığı ve yer değiştirmeden etkilenebilir. Rampa planı, ön hazırlık ve araç rotası birlikte tasarlanmalıdır. Örneğin yükler teslim sırasına göre hazırlanırsa kapı açıkken parti arama ihtiyacı azalır. Bu iyileştirme, yalnız daha güçlü bir araç soğutucusu seçmekten daha doğrudan bir risk azaltma adımı olabilir."
+    ],
+    [
+      "Sensör yerleşimi ve veri kaydedici kalitesi",
+      "Araçta tek bir noktanın verisi tüm yükü temsil etmeyebilir. Cihazın doğrudan soğuk havanın çıktığı yerde veya güneş gören kapıya yakın köşede olması kaydı etkiler. Yerleşim amacı önce belirlenir. Ürünün maruz kaldığı havayı izleyen logger ile ürünün merkezine ulaşılan sıcaklığı ölçen yöntem aynı bilgiyi vermez. Kutunun içi veya dış yüzeyi de farklı dinamiklere sahiptir. Yük tipine ve araç düzenine göre riskli bölgeleri belirlemek için temsil edici bir dağılım incelemesi yapılabilir.\n\nCihaz seçerken kalibrasyon izlenebilirliği, kayıt aralığı, pil, saat eşitlemesi ve verinin teslimde okunabilmesi önemlidir. Veri noktalarının çok seyrek olması kısa olayları kaçırabilir. Kayıt süresi çok kısa olduğunda yolculuğun son kısmı görünmeyebilir. Ölçüm aralığı ve örnekleme, ürünün riskine ve beklenen aktarım sürelerine göre belirlenir. Seyahat başlarken kayıt cihazı ile parti numarasının eşleştiğini kontrol edin. Bir alarmın kaydında en yüksek değerin yanında sapmanın süresi, ölçüm noktası ve operasyonun durumu da okunabilmelidir.",
+      [
+        {
+          "heading": "Teslim saatlerini cihaz saatine bağlayın",
+          "text": "Operasyon ekibi önce rampa ve araç saatlerinin aynı zaman temeline göre kaydedildiğinden emin olmalıdır. Sistemde bir cihaz yerel zamanı, başka kayıt ise farklı bir zaman dilimini gösteriyorsa görülen sıcaklık değişimi yanlış durakla eşleşebilir. Bu nedenle veriyi indirmeden önce kayıt cihazının saat ayarları ve sevk belgesindeki format karşılaştırılır. Örneğin yol boyunca birden fazla durak varsa her durakta açılış ve boşaltma zamanının kaydı, sonraki incelemeyi kolaylaştırır. Depo çıkışındaki parti etiketi, araçtaki logger kimliği ve teslim evrakı üzerinden aynı yük bulunabilmelidir. Aktarma sırasında bir cihazın farklı palete taşındığı senaryoda da bu değişikliğin zaman ve konum bilgisi not edilmelidir."
+        }
+      ]
+    ],
+    [
+      "Sapmayı, ürün serbest bırakma kararından ayırın",
+      "Bir uyarı alındığında ilk yapılacak şey kayıtları korumak ve prosedürdeki sorumluya haber vermektir. Ölçümün kaynağı, zaman çizelgesi ve ürünün etkilenmiş olabilecek bölümü belirlenir. Kapı sensörü açık kalmış olabilir, cihaz saatinde fark oluşabilir veya taşıma sırasında gerçek bir uzun sapma yaşanmış olabilir. Bu ihtimallerden hangisinin gerçekleştiği için birden fazla kanıt gerekebilir.\n\nŞüpheli ürünün dağıtım kararı yetkili kalite sorumlusu tarafından süreç ve ürün bilgisiyle değerlendirilir. Yalnız son noktada soğuk görünen bir ürünün daha önce uygun koşuldan çıkmadığı söylenemez. Benzer biçimde kısa bir hava sapması da tek başına tüm paletin güvenli olmadığını kanıtlamaz. Operasyon gerektiğinde uygun biçimde ayırır ve karara kadar kayıt ile fiziksel ürün arasındaki bağ korunur. Karardan sonra neden analizi yapılır. Tekrarlanan kısa rampa gecikmesi, bir araç arızasından farklı önlem gerektirir. İzleme programının yararı, hangi koşulun tekrarlandığını ve zincirin hangi noktasının iyileştirileceğini gösterebilmesidir.",
+      [
+        {
+          "heading": "Aynı alarm türü farklı kararlar doğurabilir",
+          "text": "Bir örnekte rampa kapısı kısa süre açılmış ve hava kaydı anlık değişmiş olabilir. Başka bir olayda yük uzun süre uygun olmayan bir yerde beklemiş olabilir. Sıcaklık değerinin benzer görünmesi, ürün ve kalite riskinin iki durumda aynı olduğu anlamına gelmez. Yetkili ekip önce olayın ne kadar sürdüğünü, hangi ölçümün kullanıldığını ve hangi partilerin maruz kaldığını belirler. Sonra işletmenin ve ürünün geçerli kriterlerine göre takip eder. Risk değerlendirmesinde ölçülmeyen bilgileri sıfır kabul etmeyin. Belirsiz ya da eksik veri, yeniden ölçüm, kayıt incelemesi veya yetkili kalite kararına bırakılabilir. Karar tamamlandıktan sonra kaynak nedenin ve bir sonraki sevkiyatta kontrol edilecek iyileştirmenin yazılması gerekir."
+        }
+      ]
+    ],
+    [
+      "Teslim kayıtlarını depo ve rota iyileştirmesine bağlayın",
+      "Teslim sırasında yalnız cihaz ekranının fotoğrafını arşivlemek yerine parti numarası, varış ve boşaltma saatleri ile alınan karar aynı dosyaya yazılır. Eksik veya okunamayan bir kaydın nasıl ele alınacağı önceden tanımlanır. Taşıma kabul koşulları müşteri ile aynı belgede açıklanıyorsa sürücü ve depo çalışanı hangi durumda kiminle iletişime geçeceğini bilir.\n\nTekrarlayan farklılıklar daha geniş bir tasarım sorununu gösterebilir. Araçlar sırada beklerken rampa sıcaklığının yükselmesi, geçici bekleme alanı veya kapalı yükleme körüğünün değerlendirilmesini gerektirebilir. Uzun etapta artan sapmalar, araç soğutmasıyla birlikte yük yerleşimi ve durak sayısı yönünden incelenir. Yeni depo veya dağıtım merkezi planında gönderi hacmini, sıcaklık bölgelerini ve beklenen gecikme senaryolarını tasarım girdisi yapın. Soğuk zincir uygulamalarını incelerken soğuk muhafaza, aktarma ve teslim arasındaki boşlukları aynı plan üzerinde gösterin. Proje teklifi için bu planı, ürün grubunu ve mümkünse örnek sıcaklık kayıtlarını birlikte paylaşın."
+    ]
+  ],
+  "faq": [
+    [
+      "Araç ekranındaki değer teslim onayı için yeterli mi?",
+      "Ekran çoğu zaman belirli bir hava sensörünü ve kontrol durumunu gösterir. Ürün sıcaklığı ve transfer geçmişi için partiye bağlanabilen başka veriler gerekebilir. Teslim kararında kullanılacak sensör, ölçüm yöntemi ve kabul ölçütü önceden tanımlanır. Tüm kararlar için tek ekran değeri yeterli değildir."
+    ],
+    [
+      "Logger araç içine rastgele bırakılabilir mi?",
+      "Cihazın konumu ölçüm sonucunu önemli ölçüde etkiler. Parti ile eşleşmeyen ve yeri bilinmeyen bir kayıt izlenebilirlik açısından sınırlıdır. Sıcaklık dağılımının risk oluşturabileceği bölgeleri değerlendirip kaydediciyi izleme amacına uygun yerleştirin. Yol boyunca konumun korunması da önemlidir."
+    ],
+    [
+      "Kısa süreli bir kapı alarmı ürünü bozar mı?",
+      "Olayın süresi, sensör konumu, ürünün ısıl davranışı ve ürünün kabul koşulu birlikte incelenir. Kapı açılması hava değerini hızla değiştirebilir. Ürün daha yavaş tepki verebilir. Güvenlik veya kalite kararı tek başına alarmın varlığına göre değil, yetkili ekip değerlendirmesine göre verilir."
+    ],
+    [
+      "Araç ürünü sonradan ön soğutabilir mi?",
+      "Taşıma soğutması çoğu operasyon için önceden uygun koşula getirilmiş yükü koruma amacıyla kullanılır. Hedeflenen bir ürün soğutma prosesi varsa bunun kapasitesi ve doğrulanma yöntemi ayrı belirlenmelidir. Sıcak gelen paletin bütün araç koşuluna ve komşu ürünlere etkisi hesaba katılmadan yükleme yapılmaz."
+    ],
+    [
+      "Teslimde veri dosyası eksikse ne yapılır?",
+      "İşletmenin sapma ve kabul prosedürü izlenir. Parti kimliği, araç ve teslim bilgileri korunur. Kayıt mümkünse kaynaktan tamamlanır ve eksikliğin kalite kararına etkisi yetkili sorumlu tarafından değerlendirilir. Eksik veri, kendi başına uygunluğun kanıtı olarak kabul edilemez."
+    ]
+  ],
+  "related": [
+    "/hizmetler/depolama-muhafaza",
+    "/urunler/soguk-oda-panelleri",
+    "/uygulamalar/soguk-zincir",
+    "/blog/soklama-hizli-sogutma-farki",
+    "/blog/gida-uretiminde-endustriyel-sogutma",
+    "/blog/soguk-hava-deposu-kurulum-rehberi"
+  ],
+  "sources": [
+    [
+      "FAO / WHO Codex Alimentarius · CXC 8-1976, depolama ve taşıma",
+      "https://www.fao.org/fao-who-codexalimentarius/sh-proxy/en/?lnk=1&url=https%253A%252F%252Fworkspace.fao.org%252Fsites%252Fcodex%252FStandards%252FCXC%2B8-1976%252FCXC_008e.pdf"
+    ],
+    [
+      "FAO / WHO Codex Alimentarius · General Principles of Food Hygiene, taşıma bölümü",
+      "https://www.fao.org/4/y1579e/y1579e02.htm"
+    ],
+    [
+      "ESSİAD · Endüstriyel Soğutma Sistemleri ve Soğuk Zincir",
+      "https://cloud.essiad.org.tr/sogutma_dunyasi/endustriyel_sogutma_ve_soguk_zincir_eki.pdf"
+    ]
+  ],
+  "table": [
+    [
+      "Aşama",
+      "İzlenecek unsur",
+      "Kayıt"
+    ],
+    [
+      "Depo çıkışı",
+      "Ürün koşulu ve yükleme süresi",
+      "Parti, saat ve kabul ölçümü"
+    ],
+    [
+      "Taşıma",
+      "Araç bölgeleri, açılışlar ve alarm",
+      "Sensör konumu ve zaman dizisi"
+    ],
+    [
+      "Teslim",
+      "Sapma analizi ve ürün kararı",
+      "Teslim tutanağı ve kayıt dosyası"
+    ]
+  ],
+  "visuals": [
+    [
+      "soguk-zincir-sicaklik-kapak",
+      "Soğuk zincir deposunda yalıtımlı rampaya yanaşmış frigorifik treyler"
+    ],
+    [
+      "soguk-zincir-veri-kaydedici",
+      "Frigorifik araçta sevkiyat paletine sabitlenmiş sıcaklık veri kaydedici"
+    ],
+    [
+      "soguk-zincir-rampa-transferi",
+      "Yalıtımlı yükleme bölümünde ürün paletinin kontrollü aktarımı"
+    ]
+  ]
+}

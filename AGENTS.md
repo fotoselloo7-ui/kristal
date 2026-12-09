@@ -3,6 +3,8 @@
 Bu iki görsel 7 Aralık 2026 tarihinde kullanıcı tarafından kesin referans olarak seçilmiştir. Logo yeniden çizilmez, fontu, daireli K amblemi, altın detayları ve oranları değiştirilmez; kar tanesi/dişli amblem kullanılmaz. Ana sayfa referansındaki eski kar tanesi logosunun yerine onaylı logo kullanılır. Referansın kompozisyonu, renkleri, fotoğraf yaklaşımı ve bölüm sırası korunur. Tek ekran görüntüsünü web sitesi diye kullanma; gerçek responsive HTML/Blade/CSS bileşenlerini oluştur.
 Mevcut PHP/Laravel/Filament ve GitHub Pages mimarisini koru. Gerçek bilgi uydurma. Public repoya sır veya müşteri verisi ekleme. Kapsam dışı değişiklik yok. Her özellikte validasyon, yetki ve test. Ağır SPA ve gereksiz paket ekleme. İşlevi bitmeden tamamlandı deme. Müşteri ön izlemesini docs/ altında güncel tut; göreli asset yollarını ve GitHub Pages /kristal/ alt yolunu test et. Küçük anlamlı commitler kullan.
 
+Blog içeriği, SEO alanları, kaynak denetimi ve görsel standartları için [design/CONTENT-STANDARDS.md](design/CONTENT-STANDARDS.md) dosyasını uygula.
+
 ## Ziyaretçi sitesi tipografisi
 
 - Tüm sayfalarda ve ekran genişliklerinde ortak CSS, her metin bileşeninin mevcut satır yüksekliğini kendi yazı boyutu ve oranı üzerinden hesaplar ve 1 px ekler. Artışı iç içe metinlerde tekrar uygulama.

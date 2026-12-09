@@ -1,0 +1,132 @@
+{
+  "slug": "sogutma-kompresoru-secim-rehberi",
+  "title": "Endüstriyel Soğutma Kompresörü Nasıl Seçilir?",
+  "category": "Soğutma Ekipmanı",
+  "focus": "soğutma kompresörü seçim kriterleri",
+  "secondary": [
+    "kompresör çalışma zarfı",
+    "soğutma kapasitesi",
+    "kısmi yük kompresör seçimi"
+  ],
+  "long_tail": [
+    "kompresör seçiminde buharlaşma ve yoğuşma sıcaklığı nasıl kullanılır",
+    "kompresör kapasitesi ile motor gücü arasındaki fark",
+    "soğutma kompresörü değişiminde hangi veriler istenir"
+  ],
+  "seo_title": "Soğutma Kompresörü Seçim Rehberi ve Çalışma Koşulları",
+  "seo_description": "Soğutma kompresörünü kapasite, akışkan, buharlaşma ve yoğuşma koşullarıyla karşılaştırın. Kısmi yük, yedeklilik ve mevcut sisteme uyumu doğrulayın.",
+  "og_title": "Bir soğutma kompresörü hangi çalışma noktasında seçilir?",
+  "og_description": "Kapasite ve güç farkından çalışma zarfı, yük profili ve yenileme kontrollerine.",
+  "summary": "Kompresör seçiminde oda büyüklüğü veya motor gücü tek başına karar verdirmez. Gerçek çalışma noktası ve değişen yük için hangi bilgilerin gerektiğini görün.",
+  "intro": "Endüstriyel soğutma kompresörü, gerekli ısı çekme kapasitesi, buharlaşma ve yoğuşma koşulları, soğutucu akışkan ve yük dağılımı birlikte tanımlanarak seçilir. Üretici seçim verileri bu koşullarda kapasiteyi, elektrik gücünü ve güvenli çalışma aralığını karşılaştırmaya yarar. Oda hacmi ve motor gücü bunun yerine geçmez. Mevcut bir kompresörü değiştirirken de yeni cihazın fiziksel olarak yerine sığması yeterli değildir. Borulama, elektrik ve koruma sistemiyle uyum teyit edilmelidir. Uygun seçim, yıl boyunca karşılaşılacak çalışma durumlarında hizmeti karşılayan ve bakımı yönetilebilen bir sistem kurar.",
+  "sections": [
+    [
+      "İlk veri motor etiketi değil, soğutma yüküdür",
+      "İhtiyaç duyulan soğutma kapasitesi, sistemin belli bir sürede ısı çekmesiyle ilgilidir. Kompresör motorunun elektrik gücü, bu işi yaparken harcadığı enerjinin hızını ifade eder. İki sayı aynı birimle yazılsa da karşılıkları farklıdır. Teklifte hangi kW değerine bakıldığı mutlaka belirtilmelidir. Aynı motor gücüne sahip cihazlar farklı koşullarda farklı soğutma kapasitesi sağlayabilir.\n\nYük hesabında oda veya prosesin hedef koşulları, ürünün giriş sıcaklığı, kullanım saatleri ve en yoğun vardiya dikkate alınır. Cihazın yanındaki etiketten kapasiteyi tahmin etmek eski sistemin başlangıçtaki seçimini güncel ihtiyaca taşımış olur. Oysa ürünü hazırlama biçimi, oda kullanımı veya günlük miktar değişmiş olabilir. Mevcut sistem için sıcaklık ve çalışma süresi kayıtları, saha koşullarının yeniden anlaşılmasına yardımcı olur. Yeni sistem için en yüksek yük kadar tipik ve düşük yük de ayrı yazılmalıdır. Teklifin elektrik panosu, servis alanı ve olası yedeklilik gibi başka kalemlere etkisi bu aşamada görülmeye başlar."
+    ],
+    [
+      "Çalışma noktasını seçim raporunda görün",
+      "Buharlaşma sıcaklığı, evaporatördeki akışkanın koşuluyla ilişkilidir. Oda havasının kontrol hedefiyle aynı sayı değildir. Yoğuşma sıcaklığı ise yoğuşmalı çevrimde ısının dış ortama atıldığı koşulu ifade eder. Dış ortam sıcaklığı, kondenser seçimi ve hava akışı bu koşulu etkileyebilir. Seçim verisinde soğutucu akışkan, gerekli kızgınlık ve aşırı soğuma varsayımlarıyla birlikte bu değerler açıkça belirtilir.\n\nÜreticinin çalışma zarfı, bir cihazın hangi koşullarda kullanılabileceğini ve gerekebilecek ek soğutma veya koruma koşullarını belirtir. Sıcak bir günün pik yükünde sınırı aşan bir cihaz, daha ılıman günlerdeki uygun kapasitesiyle kabul edilmemelidir. Aynı şekilde çok düşük yük, yağ dönüşü veya çalışma kararlılığı gibi ayrı konuları gündeme getirebilir. Teknik ekibinizden teklifleri aynı çalışma noktası üzerinden düzenlemesini isteyin. Saha koşulları değişken olduğunda yalnız bir nokta değil, en azından beklenen pik ve sık tekrarlanan kısmi yük koşulları karşılaştırılır. Üreticinin güncel seçim raporu ve uygulama kılavuzu teslim dosyasına eklenir.",
+      [
+        {
+          "heading": "Teklifte aynı katalog koşulunu istemek",
+          "text": "Bir teklif, kompresör kapasitesini daha elverişli bir yoğuşma koşulunda raporlayabilir. Başka teklif aynı cihaz ailesini daha sıcak bir ortam noktası için seçmiş olabilir. İki tablo yan yana durduğunda ilk cihazın daha güçlü görünmesi bu farktan kaynaklanabilir. Karşılaştırma için akışkan, buharlaşma ve yoğuşma noktaları, modele özgü sınırlar ve ilgili güç değeri aynı başlıklarla gösterilir. Hangi ek donanımın gerektiği açıklandığında toplam teknik kapsam anlaşılır. İzin verilen ve normalde beklenen çalışma bölgesi üzerinde uzlaşmadan satın alma yapılmamalıdır. Yüksek dış sıcaklık veya düşük yük düzenli olarak görülecekse, bu koşulların sadece dipnotta kalmaması, seçim çıktısında yer alması gerekir. Akışkan uyumunu etiket ve üretici verisi üzerinden ayrı doğrulatın."
+        }
+      ]
+    ],
+    [
+      "Kompresör ailesini yük ve tesis düzeniyle eşleştirin",
+      "Pistonlu, vidalı veya scroll gibi kompresör aileleri farklı kapasite ve uygulama aralıklarında kullanılır. Her ailenin içinde farklı soğutucu akışkanlara ve çalışma koşullarına uygun birçok model bulunabilir. Bir sistemde birden fazla kompresörün kademeli çalışması istenen yükleri karşılayabilir. Bir başka tesiste uygun kapasite ayarı olan tek bir ekipman çözümü yeterli olabilir. Tür seçimi marka tercihinden önce işletmenin neye ihtiyaç duyduğunu açıklamalıdır.\n\nBakımda hangi parçalara erişilebildiği, titreşim ve gürültünün nerede yönetileceği, donanımın nasıl taşınıp yerleştirileceği de kararın parçasıdır. Yedek kapasite planlanırken, bir ekipman servis dışıyken hangi oda veya prosesin hangi süre boyunca korunacağı tanımlanır. Yedeklilik, sadece aynı tipten iki kompresör saymakla doğrulanmaz. Kontrol düzeninin ve elektrik altyapısının belirtilen arıza senaryosuna uygun olması gerekir. Tasarımda kullanılan ölçüt, sistemin planlanan kullanım biçimidir. Teklifte çok çeşitli çalışma şartlarının her biri için ekipmanın ne yapacağı anlaşılır biçimde gösterilmelidir."
+    ],
+    [
+      "Kısmi yükü, kontrolü ve ısı atımını kıyaslayın",
+      "Bir depoda mevsime veya vardiyaya bağlı olarak uzun süre düşük yük görülebilir. Kapasite kontrolü bu dönemlerde odanın ihtiyacıyla ekipmanın işini yakınlaştırır. Değişken hız ancak kompresör, sürücü, yağlama ve kontrol mantığı birlikte uygun olduğunda değerlendirilir. Paralel kompresör varsa hangi sırayla çalışacakları, minimum çalışma süreleri ve servis dışı durumlar sisteme özgü belirlenir.\n\nSistemin toplam elektrik tüketimine kompresör dışında kondenser fanları, pompalar ve diğer yardımcılar da katkı yapabilir. Bir kompresörün tek başına verimli görünmesi, eşleştiği sistemde toplam enerjinin daha düşük olacağını kanıtlamaz. Kondenserin dış koşullarda ısıyı karşılayabildiği, evaporatörün gerekli ürünü soğutabildiği ve kontrol sisteminin kararlı kaldığı birlikte incelenir. Karşılaştırma için üreticinin kapasite, güç ve uygunluk notlarını ortak tabloda kullanın. Yük profiline küçük bir duyarlılık analizi eklemek, değerlendirmeyi yalnız tek bir katalog noktasına bağlamayı önler. Bölgesel iklim bilgisi teknik girdidir, her sayfa için pazarlama iddiası değildir.",
+      [
+        {
+          "heading": "Bir makine durduğunda hangi yük kalır?",
+          "text": "Yedeklilik kararında en yararlı egzersiz, bir cihazın servis dışı bırakıldığı bir zaman çizelgesi çizmek olabilir. Bu esnada tüm odaları aynı kapasitede tutmak gerekmeyebilir. Stoktaki ürünün muhafazası öncelikliyse belirli prosesler durdurulabilir. Üretimin kesilmesi mümkün değilse, şartname bunu açıkça söylemelidir. Denetim, yalnız kafadaki yedek kompresörün devreye girmesiyle bitmez. Kontrolün görev paylaşımı, elektrik beslemesi, ısı atma kapasitesi ve kullanıcıya verilen alarm da senaryonun parçalarıdır. Ortak bir pompa veya kontrol bileşeni devre dışı kaldığında oluşacak etkileri de hesaba katın. Bu tip bir inceleme, yedek donanım masrafını asıl korunması gereken iş hedefiyle ilişkilendirir. Kabul testleri yerinde güvenli biçimde ve yetkili ekipçe planlanır."
+        }
+      ]
+    ],
+    [
+      "Yenilemede uyumluluk ve kabul dosyası",
+      "Mevcut kompresörün değiştirilmesi gerekiyorsa ilk adım arızanın nedenini kayda geçirmektir. Nedeni çözmeden aynı tip cihazı takmak sorunun tekrarlamasına yol açabilir. Uygunluk incelemesine akışkan ve yağ, boru çapı ve güzergâhı, bağlantı düzeni, elektrik beslemesi, koruma ve kontrol devreleri dahil edilir. Kullanılan akışkan, ekipman ve yerel güvenlik gerekleri üzerinden uzman kontrolüne tabidir.\n\nTeklif görüşmesine güncel ekipman listesi, son çalışma ve alarm kayıtları, ısı yükü ve tesis planını ekleyin. Yeni modelin normal yükte ve beklenen sınır koşullarında çalıştığını hangi ölçümlerle doğrulayacağınızı önceden yazın. Kabul sırasında sistemin hangi kontrollerden geçtiğini işletme ekibi görebilmelidir. Modelin servis desteği ve yedek parça erişimi de kullanım planını etkiler. Sonuç olarak kompresör seçimi, bir ürün listesinden en büyük cihazı seçme işi değildir. Sistemin gerçek işini tanımlayan, üretici verisiyle izlenebilen ve işletme ekibinin sürdürebileceği kararlar bütünüdür. Bu bilgilerle teknik ürün seçimi ve proje teklifi birlikte değerlendirilebilir."
+    ]
+  ],
+  "faq": [
+    [
+      "Aynı kW yazan iki kompresör birbirinin yerine kullanılabilir mi?",
+      "Değerin motor gücü mü soğutma kapasitesi mi olduğu ve hangi koşulda verildiği kontrol edilmelidir. Aynı katalog sayısı, akışkan, bağlantı, güç beslemesi veya çalışma zarfının aynı olduğu anlamına gelmez. Üreticinin montaj ve uygulama verisiyle projedeki koşulları birlikte karşılaştırın."
+    ],
+    [
+      "Soğuk oda sıcaklığı buharlaşma sıcaklığı olarak girilir mi?",
+      "Genellikle bu iki değer aynı değildir. Oda havasından akışkana ısı aktarımı için bir sıcaklık farkı söz konusudur. Gerekli çalışma koşulu evaporatör seçimi, hedef oda durumu ve ilgili tasarım değişkenleriyle belirlenir. Üretici seçim aracına projedeki buharlaşma koşulu girilmelidir."
+    ],
+    [
+      "Değişken hızlı kompresör her sistemde uygun mudur?",
+      "Kompresörün izin verilen hız aralığı, sürücü ve kontrol uyumu, yağlama ve sistemin gerçek yük profili değerlendirilir. Değişken hız donanımı tek başına uygun çalışma garantisi vermez. Bazı sistemlerde kademeli çalıştırma ve doğru cihaz boyutları daha uygulanabilir bir yol olabilir."
+    ],
+    [
+      "Yeni cihazı seçmeden önce arıza kaydı neden istenir?",
+      "Bir kompresör arızası, daha geniş bir sistem sorunuyla ilişkili olabilir. Akışkan beslemesi, yağ dönüşü, ısı atımı veya kontrol koruması gibi konular incelenmeden yapılan değişim aynı koşulları yeniden oluşturabilir. Kayıtlar uzman ekibe arızadan önceki davranışı görme imkânı verir."
+    ],
+    [
+      "Teklif raporunda minimum hangi satırlar bulunmalı?",
+      "Model, akışkan, buharlaşma ve yoğuşma koşulu, seçilen noktadaki kapasite, elektrik gücü ve üreticinin çalışma sınırları görülmelidir. Kısmi yükün nasıl karşılandığı, servis ihtiyaçları ve hangi güvenlik bileşenlerinin kapsamda olduğu da belirtilir. Böyle bir rapor tekliflerin eş zeminde karşılaştırılmasını sağlar."
+    ]
+  ],
+  "related": [
+    "/hizmetler/sogutma-makine-sistemleri",
+    "/urunler/sogutma-kompresorleri",
+    "/urunler/sogutma-gruplari",
+    "/blog/endustriyel-sogutma-enerji-tasarrufu",
+    "/blog/hava-sogutmali-kondenser-calisma-prensibi",
+    "/blog/endustriyel-sogutma-bakim-rehberi"
+  ],
+  "sources": [
+    [
+      "İSKİD · Soğuk Oda Tesisi Tasarım Kılavuzu",
+      "https://iskid.org.tr/wp-content/uploads/2024/05/ISKID_SogukOdaTesisiTasarimKilavuzu_07.12.2023.pdf"
+    ],
+    [
+      "Danfoss · Industrial Refrigeration Application Handbook",
+      "https://assets.danfoss.com/documents/latest/89440/AB137786416217en-000501.pdf"
+    ]
+  ],
+  "table": [
+    [
+      "Seçim verisi",
+      "Neyi açıklar?",
+      "Karşılaştırma koşulu"
+    ],
+    [
+      "Soğutma kapasitesi",
+      "Sistemin çekebildiği ısı",
+      "Aynı akışkan ve çalışma noktası"
+    ],
+    [
+      "Elektrik gücü",
+      "Bu noktadaki giriş ihtiyacı",
+      "Aynı yük ve kapsam"
+    ],
+    [
+      "Çalışma zarfı",
+      "İzin verilen koşullar",
+      "Pik ve düşük yük senaryoları"
+    ]
+  ],
+  "visuals": [
+    [
+      "sogutma-kompresoru-secim-kapak",
+      "Soğutma tesisine bağlı, yarı hermetik endüstriyel kompresör"
+    ],
+    [
+      "sogutma-kompresoru-paralel-grup",
+      "Ortak bir şase üzerinde paralel yerleştirilmiş endüstriyel kompresörler"
+    ],
+    [
+      "sogutma-kompresoru-montaj-erisim",
+      "Kompresör ayakları, titreşim izolatörleri ve yalıtımlı hat destekleri"
+    ]
+  ]
+}

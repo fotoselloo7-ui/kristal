@@ -6,6 +6,7 @@ use App\Models\Content;
 use App\Models\MediaAsset;
 use App\Models\SiteSetting;
 use Database\Seeders\KristalContent;
+use Database\Seeders\KristalBlog;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
 
@@ -32,7 +33,8 @@ final class Site
             : (SiteSetting::where('key', 'identity')->value('value') ?? []);
 
         $records = ($preview || $offline)
-            ? collect(KristalContent::records())->map(fn (array $attributes) => new Content($attributes))->sortBy('sort_order')
+            ? collect([...KristalContent::records(), ...($preview ? KristalBlog::previewPosts() : [])])
+                ->map(fn (array $attributes) => new Content($attributes))->sortBy('sort_order')
             : Content::query()->where('locale', $locale)->where('status', 'published')
                 ->where(fn ($query) => $query->whereNull('published_at')->orWhere('published_at', '<=', now()))
                 ->orderBy('sort_order')->orderBy('id')->get();
@@ -56,7 +58,7 @@ final class Site
     public function latestPosts(): Collection
     {
         return $this->records('post')->sortByDesc(
-            fn (Content $post): array => [$post->publicationDate()?->timestamp ?? 0, $post->id],
+            fn (Content $post): array => [$post->publicationDate()?->timestamp ?? 0, $post->id ?? $post->sort_order],
         )->values();
     }
 
@@ -117,7 +119,7 @@ final class Site
         if ($path === null) {
             return null;
         }
-        if (preg_match('~^site/images/[a-z0-9-]+\.webp$~D', $path) && is_file(public_path($path))) {
+        if (preg_match('~^site/images/(?:blog/)?[a-z0-9-]+\.webp$~D', $path) && is_file(public_path($path))) {
             return $this->asset($path);
         }
         if (! $this->preview && preg_match('~^cms/[a-z0-9/_-]+\.(?:webp|jpg|jpeg|png|pdf)$~iD', $path) && ! str_contains($path, '//')) {
@@ -134,7 +136,25 @@ final class Site
 
     public function coverAlt(Content $record): string
     {
+        if ($record->type === 'post' && filled($record->meta['alt'] ?? null)) {
+            return $record->meta['alt'];
+        }
+
         return $this->libraryAlt($record->meta['library_cover'] ?? null) ?? $record->meta['alt'] ?? $record->label();
+    }
+
+    public function blogThumbnail(Content $record): ?string
+    {
+        $meta = $record->meta ?? [];
+        if ($this->preview) {
+            return $this->media($meta['thumbnail'] ?? null);
+        }
+        $asset = $this->libraryAsset($meta['library_cover'] ?? null);
+        if (! $record->cover_path || $asset?->file_path !== 'cms/library/'.basename($record->cover_path)) {
+            return null;
+        }
+
+        return $this->libraryImage($meta['thumbnail_media_id'] ?? null);
     }
 
     public function libraryImage(int | string | null $id): ?string
@@ -158,6 +178,8 @@ final class Site
         $this->library ??= MediaAsset::whereKey($this->content->flatMap(fn (Content $record) => [
             $record->meta['library_cover'] ?? null,
             $record->meta['og_media_id'] ?? null,
+            $record->meta['thumbnail_media_id'] ?? null,
+            ...array_column($record->meta['blocks'] ?? [], 'media_id'),
             ...array_column($record->meta['gallery'] ?? [], 'media_id'),
         ])->filter()->unique()->all())->get()->keyBy('id');
         if (! $this->library->has($id)) {
