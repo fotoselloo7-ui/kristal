@@ -23,12 +23,19 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Tabs;
+use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
+use Filament\Support\Enums\Width;
+use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
@@ -37,6 +44,7 @@ abstract class ContentResource extends Resource
 {
     protected static ?string $model = Content::class;
     protected static ?string $modelLabel = 'İçerik';
+    protected static ?string $recordTitleAttribute = 'title';
     protected const CONTENT_TYPE = '';
 
     public static function contentType(): string
@@ -61,6 +69,18 @@ abstract class ContentResource extends Resource
         return in_array(static::contentType(), ['section', 'slide', 'benefit', 'menu'], true);
     }
 
+    public static function getGlobalSearchResultUrl(Model $record): ?string
+    {
+        return static::canEdit($record)
+            ? static::getUrl(parameters: ['tableAction' => 'edit', 'tableActionRecord' => $record->getKey()])
+            : null;
+    }
+
+    public static function getGlobalSearchResultsLimit(): int
+    {
+        return 4;
+    }
+
     public static function form(Schema $schema): Schema
     {
         $type = static::contentType();
@@ -73,7 +93,7 @@ abstract class ContentResource extends Resource
             }
         };
 
-        return $schema->components([
+        [$content, $links, $images, $details, $editorial, $seo] = [
             Section::make('İçerik')->columns(2)->schema([
                 Select::make('locale')->label('Dil')->options(fn () => SiteLanguages::options())->required()->default('tr')
                     ->live()->disabledOn('edit'),
@@ -214,6 +234,17 @@ abstract class ContentResource extends Resource
                     Textarea::make('meta.og_description')->label('Open Graph açıklaması')->maxLength(190)->visible($type === 'post'),
                     TextInput::make('meta.og_alt')->label('Open Graph görseli ALT metni')->maxLength(180)->visible($type === 'post'),
                 ]),
+        ];
+
+        return $schema->components([
+            Tabs::make('İçerik alanları')->columnSpanFull()->tabs([
+                Tab::make('İçerik')->icon('heroicon-o-document-text')->schema([$content]),
+                Tab::make('Yerleşim')->icon('heroicon-o-link')->visible(static::usesFixedStructure())->schema([$links]),
+                Tab::make('Görseller')->icon('heroicon-o-photo')->visible($hasVisual || $type === 'benefit')->schema([$images]),
+                Tab::make('Ayrıntılar')->icon('heroicon-o-list-bullet')->visible($hasPublicPage)->schema([$details]),
+                Tab::make('Kaynaklar')->icon('heroicon-o-book-open')->visible($type === 'post')->schema([$editorial]),
+                Tab::make('SEO')->icon('heroicon-o-magnifying-glass')->visible($hasPublicPage || str_ends_with($type, '-category'))->schema([$seo]),
+            ]),
         ]);
     }
 
@@ -237,12 +268,42 @@ abstract class ContentResource extends Resource
 
     public static function table(Table $table): Table
     {
-        return $table->columns([
-            TextColumn::make('title')->label('Başlık')->searchable()->sortable(),
+        $type = static::contentType();
+        $columns = [
+            ImageColumn::make('cover')->label('Kapak')->imageWidth(66)->imageHeight(41)
+                ->state(fn (Content $record) => once(fn () => new Site)->cover($record))
+                ->visible(in_array($type, ['service', 'product', 'post', 'slide'], true)),
+            TextColumn::make('title')->label('Başlık')->searchable()->sortable()->weight('semibold'),
             TextColumn::make('locale')->label('Dil')->formatStateUsing(fn ($state) => SiteLanguages::options()[$state] ?? $state),
-            TextColumn::make('status')->label('Durum')->badge()->formatStateUsing(fn ($state) => $state === 'published' ? 'Yayında' : 'Taslak'),
+            TextColumn::make('status')->label('Durum')->badge()
+                ->color(fn ($state) => $state === 'published' ? 'success' : 'gray')
+                ->formatStateUsing(fn ($state) => $state === 'published' ? 'Yayında' : 'Taslak'),
             TextColumn::make('sort_order')->label('Sıra')->sortable(),
-        ])->defaultSort('sort_order')->reorderable('sort_order', static::usesFixedStructure())
+        ];
+        if ($type === 'section') {
+            $table->contentGrid(['default' => 1, 'sm' => 2, 'xl' => 3])->columns([
+                Stack::make([
+                    IconColumn::make('slug')->color('primary')->icon(fn (string $state) => 'heroicon-o-'.match ($state) {
+                        'hero' => 'photo',
+                        'benefits' => 'shield-check',
+                        'services' => 'wrench-screwdriver',
+                        'about' => 'building-office',
+                        'products' => 'cube',
+                        'applications' => 'squares-plus',
+                        'blog' => 'newspaper',
+                        'cta' => 'megaphone',
+                        default => 'rectangle-stack',
+                    }),
+                    TextColumn::make('sort_order')->state(fn (Content $record) => 'Bölüm '.($record->sort_order + 1))->badge()->color('gray'),
+                    $columns[1], $columns[3],
+                    TextColumn::make('excerpt')->limit(100)->wrap()->color('gray'),
+                ])->space(2),
+            ]);
+        } else {
+            $table->columns($columns);
+        }
+
+        return $table->defaultSort('sort_order')->reorderable('sort_order', static::usesFixedStructure())
             ->filters([
                 SelectFilter::make('locale')->label('Dil')->options(fn () => SiteLanguages::options())
                     ->default(static::usesFixedStructure() ? 'tr' : null),
@@ -250,7 +311,8 @@ abstract class ContentResource extends Resource
             ])->recordActions([
                 Action::make('preview')->label('Ön izle')->url(fn (Content $record) => route('content.preview', $record))
                     ->openUrlInNewTab()->visible(fn (Content $record) => array_key_exists($record->type, config('kristal.collections')) || str_ends_with($record->type, '-category') || in_array($record->type, ['section', 'slide', 'benefit'], true)),
-                EditAction::make()->databaseTransaction()->mutateDataUsing(fn (array $data, Content $record) => static::keepHiddenMeta($data, $record)),
+                EditAction::make()->modalWidth(Width::FourExtraLarge)
+                    ->databaseTransaction()->mutateDataUsing(fn (array $data, Content $record) => static::keepHiddenMeta($data, $record)),
                 DeleteAction::make(),
             ]);
     }

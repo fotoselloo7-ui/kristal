@@ -13,6 +13,11 @@ class ManageMediaAssets extends ManageRecords
 {
     protected static string $resource = MediaAssetResource::class;
 
+    public function getExtraBodyAttributes(): array
+    {
+        return ['class' => 'kristal-media-grid'];
+    }
+
     protected function getHeaderActions(): array
     {
         return [

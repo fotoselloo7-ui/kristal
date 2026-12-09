@@ -14,6 +14,7 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Table;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Number;
@@ -43,18 +44,21 @@ class MediaAssetResource extends Resource
 
     public static function table(Table $table): Table
     {
-        return $table->columns([
+        return $table->contentGrid(['default' => 1, 'sm' => 2, 'lg' => 3, '2xl' => 4])
+            ->defaultSort('id', 'desc')->columns([Stack::make([
             ImageColumn::make('preview')->label('Ön izleme')->disk('public')->visibility('public')
-                ->state(fn (MediaAsset $asset) => $asset->isImage() ? $asset->file_path : null),
-            TextColumn::make('title')->label('Medya başlığı')->searchable(),
-            TextColumn::make('alt_text')->label('Alternatif metin'),
-            TextColumn::make('size')->label('Boyut')->state(function (MediaAsset $asset): string {
+                ->imageHeight('auto')->imageWidth('100%')
+                ->state(fn (MediaAsset $record) => $record->isImage() ? $record->file_path : null),
+            TextColumn::make('title')->label('Medya başlığı')->searchable()->weight('semibold')->wrap(),
+            TextColumn::make('alt_text')->label('Alternatif metin')->limit(100)->wrap(),
+            TextColumn::make('size')->label('Boyut')->badge()->color('gray')->state(function (MediaAsset $record): string {
                 $disk = Storage::disk('public');
-
-                return $disk->exists($asset->file_path) ? Number::fileSize($disk->size($asset->file_path)) : '—';
+                $kind = $record->isImage() ? 'Görsel' : 'PDF';
+                $size = $disk->exists($record->file_path) ? Number::fileSize($disk->size($record->file_path)) : '—';
+                return $kind.' · '.$size;
             }),
-        ])->recordActions([
-            Action::make('open')->label('Dosyayı aç')->url(fn (MediaAsset $asset) => Storage::disk('public')->url($asset->file_path))
+        ])->space(2)])->recordActions([
+            Action::make('open')->label('Dosyayı aç')->icon('heroicon-o-arrow-top-right-on-square')->url(fn (MediaAsset $record) => Storage::disk('public')->url($record->file_path))
                 ->openUrlInNewTab(),
             EditAction::make()->databaseTransaction(),
             DeleteAction::make()->databaseTransaction(),

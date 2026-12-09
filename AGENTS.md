@@ -5,6 +5,8 @@ Mevcut PHP/Laravel/Filament ve GitHub Pages mimarisini koru. Gerçek bilgi uydur
 
 Blog içeriği, SEO alanları, kaynak denetimi ve görsel standartları için [design/CONTENT-STANDARDS.md](design/CONTENT-STANDARDS.md) dosyasını uygula.
 
+Yönetim paneli revizyonlarında [design/ADMIN-DESIGN.md](design/ADMIN-DESIGN.md) ve [design/admin-reference.png](design/admin-reference.png) bağlayıcıdır. Paneli gerçek Laravel oturumunda doğrula; ziyaretçi stilini ve statik ön izlemeyi ayrı tut.
+
 ## Ziyaretçi sitesi tipografisi
 
 - Tüm sayfalarda ve ekran genişliklerinde ortak CSS, her metin bileşeninin mevcut satır yüksekliğini kendi yazı boyutu ve oranı üzerinden hesaplar ve 1 px ekler. Artışı iç içe metinlerde tekrar uygulama.
