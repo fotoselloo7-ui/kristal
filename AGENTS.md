@@ -17,7 +17,7 @@ Mevcut PHP/Laravel/Filament ve GitHub Pages mimarisini koru. Gerçek bilgi uydur
 - Buton metinlerini tek satırda tut.
 - Mobil footer'ı tam genişlikte tek kolon olarak düzenle.
 - Gerektiğinde kart butonlarını sağ alt köşeye hizala.
-- Ana ve alt sayfalarda bölüm sonu butonlarını tüm genişliklerde ortala. Bölüm içeriği ile buton arasında 12 px aralık kullan. Header, slider, kart içi ok ve form kontrolleri kendi hizalarını kullanır.
+- Ana ve alt sayfalarda bölüm sonu butonlarını tüm genişliklerde ortala ve buton satırının üstüne ve altına 4 px boşluk ekle. Kart dizilerinden sonraki butonların üst boşluğunu bölüm alt boşluğuyla eşitle. Header, slider, kart içi ok ve form kontrolleri kendi hizalarını kullanır.
 - Dar ekranlar için içeriğe uygun ayrı yerleşim kur. Onaylı masaüstü yerleşimini koru.
 
 ## Hizmet kartları (8 Aralık 2026 kullanıcı onayı)

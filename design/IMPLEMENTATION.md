@@ -22,7 +22,7 @@ Referansa azami görsel sadakat: yakın ekran genişliğinde blok yükseklikleri
 
 - Slider metni ve butonları tek grup olarak üstten hizalanır. Üst iç boşluk 20–25 px civarında tutulur. Slaytın yüksekliğini içeriği belirler ve göstergeler butonların yakınında yer alır. Görselle metin arasındaki kontrast korunur ve mobilde küçük başlığın solunda çizgi kullanılmaz.
 - Bilgilendirme ve teklif kartlarında başlık, açıklama ve buton arasında tutarlı aralıklar kullanılır. Teklif alanında dengeli iç kenar boşlukları, okunabilir metin, dağ görseli ve koyu turkuaz palet korunur. Mobilde eğik çizgi kaldırılır.
-- Buton etiketleri tek satırdır. Bölüm sonu aksiyonları tüm ekran genişliklerinde ortalanır ve bölüm içeriğini 12 px aralıkla izler. Bu düzen Hakkımızda ve genel teklif şeridini de kapsar. Slider, header, kart içi oklar ve form gönderme düğmeleri kendi yerleşimlerini kullanır.
+- Buton etiketleri tek satırdır. Bölüm sonu aksiyonları tüm ekran genişliklerinde ortalanır ve buton satırının üstünde ve altında 4 px iç boşluk bulunur. Kart dizilerinin altındaki butonlar için bölüm içeriğine ve alt kenarına eşit mesafe kullanılır. Slider, header, kart içi oklar ve form gönderme düğmeleri kendi yerleşimlerini kullanır.
 - Mobil footer, logo ve firma açıklaması, Hızlı Menü, Hizmet Alanlarımız, İletişim Bilgileri, telif ve yasal bağlantılar sırasıyla tek kolon olarak akar. Bölümler tam genişlikte ve aynı sol hizada açılır. İnce, düşük kontrastlı ayırıcılar, okunabilir başlıklar ve dokunmaya uygun bağlantılar kullanılır.
 - Mobil düzen içerik akışına göre kurulur. Gereksiz dikey boşluklar giderilir ve onaylı masaüstü yerleşimi korunur.
 

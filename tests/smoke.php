@@ -105,7 +105,9 @@ check(str_contains($demo, 'noindex,nofollow') && ! str_contains($demo, 'Test So�
 $quoteDemo = SiteController::contactView(new Site(preview: true, path: '/teklif'))->render();
 check(str_contains($quoteDemo, 'name="attachments[]"') && str_contains($quoteDemo, '<fieldset disabled')
     && ! str_contains($quoteDemo, 'name="_token"') && ! str_contains($quoteDemo, 'data-quote-form'), 'Quote preview includes disabled fields and no submission target');
-check(! str_contains($demo, 'id="bilgi-merkezi"'), 'Homepage does not display an empty blog section');
+check(str_contains($demo, 'id="bilgi-merkezi"') && str_contains($demo, 'Tüm Blog Yazılarını İncele')
+    && str_contains($demo, 'Bu bölümde henüz yayımlanmış içerik bulunmuyor.') && ! str_contains($demo, 'class="blog-card"'),
+    'Homepage preview displays the blog heading and link without placeholder posts');
 $blogSection = Content::where(['type' => 'section', 'slug' => 'blog', 'locale' => 'tr'])->firstOrFail();
 $blogPosts = collect(range(1, 4))->map(fn (int $index) => Content::create([
     'type' => 'post', 'slug' => 'blog-siralama-'.$index, 'title' => 'Blog sıralama yazısı '.$index,
