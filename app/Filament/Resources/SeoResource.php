@@ -62,7 +62,7 @@ class SeoResource extends Resource
                 ->orWhere('meta->seo_title', '')->orWhere('meta->seo_description', ''))),
         ])->recordActions([
             EditAction::make()->databaseTransaction()->mutateDataUsing(function (array $data, Content $record): array {
-                $data['meta'] = array_replace($record->meta ?? [], $data['meta'] ?? []);
+                $data['meta'] = SeoFields::mergeMeta($record->meta ?? [], $data['meta'] ?? []);
 
                 return $data;
             }),

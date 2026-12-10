@@ -185,3 +185,10 @@ check(! str_contains((string) $call('/admin/login')->headers->get('Content-Secur
 $audit = SeoAudit::run();
 check($audit['pages'] > 20 && $audit['score'] >= 0 && $audit['score'] <= 100, 'SEO audit runs over published pages');
 echo 'AUDIT errors='.$audit['issues']->where('level', 'error')->count().' warnings='.$audit['issues']->where('level', 'warning')->count().PHP_EOL;
+
+// Share images shipped with the application survive a save in the panel.
+$stored = ['og_image' => 'site/images/blog/endustriyel-soguk-oda-nedir-og.webp', 'blocks' => [['heading' => 'A']]];
+check(App\Filament\Resources\Support\SeoFields::mergeMeta($stored, ['og_image' => null])['og_image'] === $stored['og_image']
+    && App\Filament\Resources\Support\SeoFields::mergeMeta($stored, ['og_image' => 'cms/images/yeni.webp'])['og_image'] === 'cms/images/yeni.webp'
+    && App\Filament\Resources\Support\SeoFields::mergeMeta(['og_image' => 'cms/images/eski.webp'], ['og_image' => null])['og_image'] === null,
+    'Panel save keeps bundled share images and still lets uploads be replaced or removed');

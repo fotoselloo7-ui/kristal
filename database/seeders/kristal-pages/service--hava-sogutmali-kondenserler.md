@@ -1,4 +1,4 @@
-seo_title: Hava Soğutmalı Kondenser Seçimi, Montajı ve Bakımı
+seo_title: Hava Soğutmalı Kondenser Seçimi ve Montajı
 seo_description: Hava soğutmalı kondenser seçimi dış ortam sıcaklığı, hava yolu, ses sınırı ve temizlik erişimine göre yapılır. Yerleşim ve bakım ölçütlerini inceleyin.
 focus: hava soğutmalı kondenser seçimi
 secondary: kondenser montajı; kondenser yerleşimi; EC fanlı kondenser

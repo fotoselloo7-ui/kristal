@@ -334,6 +334,9 @@
 
 .kristal-admin-stack, .kristal-admin-details { display: grid; gap: 12px; }
 .kristal-admin-details { overflow-wrap: anywhere; }
+.kristal-admin-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px 22px; overflow-wrap: anywhere; }
+.kristal-admin-summary dt { color: var(--kg-muted); font-size: 12px; font-weight: 600; }
+.kristal-admin-summary dd { margin-top: 3px; }
 .kristal-admin-details dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding-block: 5px; border-bottom: 1px solid var(--kg-line); }
 .kristal-admin-details dt { color: var(--kg-muted); }
 .kristal-admin-details a { text-decoration: underline; text-underline-offset: 2px; }

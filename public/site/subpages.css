@@ -189,18 +189,23 @@
 /* Long-form service, product and application pages. */
 .button-whatsapp{border:1px solid #3fbf79;background:#0f6b39;color:#fff;gap:8px}
 .button-whatsapp:hover{background:#128c4a}
-.service-detail .page-heading .product-actions{margin-top:16px}
-.service-body{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2.4vw,28px);margin-top:18px}
+.service-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2.4vw,32px);margin-top:clamp(18px,3vw,36px);align-items:start}
+.service-body{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,2.6vw,32px)}
 .service-body>*{min-width:0}
+@media(min-width:1024px){
+    .service-layout.has-toc{grid-template-columns:minmax(0,1fr) minmax(240px,300px)}
+    .service-layout.has-toc .service-body{grid-column:1;grid-row:1}
+    .service-layout.has-toc .detail-toc{grid-column:2;grid-row:1;position:sticky;top:110px;max-height:calc(100vh - 126px);overflow-y:auto}
+}
 .detail-lead,.detail-chapter,.detail-toc{max-width:none;font-size:clamp(15px,1.25vw,17px);--line-height-ratio:1.65}
 .detail-lead p+p,.detail-chapter p+p,.product-body .prose p+p{margin-top:12px}
-.service-body>.detail-lead,.service-body>.detail-chapter{max-width:86ch}
+.service-layout:not(.has-toc) .service-body{max-width:86ch}
 .detail-chapter h2{font-size:clamp(20px,2.1vw,28px);--line-height-ratio:1.25;margin:0 0 12px;padding-bottom:9px;border-bottom:1px solid #315063;scroll-margin-top:110px}
 .detail-chapter h2[id]{scroll-margin-top:110px}
 .detail-chapter h3{font-size:clamp(17px,1.5vw,20px);color:#e2f2f7;margin:18px 0 7px}
-.detail-toc{padding:16px 18px;max-width:86ch}
+.detail-toc{padding:16px 18px;font-size:14px}
 .detail-toc>p{font-weight:600;margin-bottom:8px}
-.detail-toc ol{margin:0;padding-inline-start:20px;columns:2;column-gap:36px}
+.detail-toc ol{margin:0;padding-inline-start:20px}
 .detail-toc li{padding-block:4px;break-inside:avoid}
 .detail-toc li::marker{color:var(--cyan)}
 .detail-toc a:hover{color:var(--cyan)}
@@ -222,9 +227,6 @@
 .detail-cta .product-actions{margin-top:0}
 .product-body>.page-panel.detail-cta{margin-top:0}
 .product-body .blog-grid,.product-body .card-grid.page-grid{margin-top:12px}
-@media(max-width:700px){
-    .detail-toc ol{columns:1}
-}
 @media(max-width:480px){
     .detail-cta .product-actions{width:100%}
 }

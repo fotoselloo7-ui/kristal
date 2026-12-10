@@ -71,7 +71,7 @@ Artisan::command('kristal:content-import', function () {
         $this->line('Güncellendi: '.$path);
     }
     foreach ($result['kept'] as $path) {
-        $this->line('Panelde düzenlendiği için korundu: '.$path);
+        $this->line('Zaten güncel veya panelde düzenlenmiş, değiştirilmedi: '.$path);
     }
     $this->info(count($result['updated']).' sayfa güncellendi, '.count($result['kept']).' sayfa korundu.');
 })->purpose('Hizmet, ürün ve uygulama metinlerini düzenlenmemiş kayıtlara aktar');

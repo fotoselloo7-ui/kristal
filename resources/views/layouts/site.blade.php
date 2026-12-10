@@ -40,6 +40,10 @@
         <meta name="twitter:card" content="summary_large_image">
     @endunless
     <link rel="icon" href="{{ $site->appearance->customImage('favicon') ?? $site->asset(\App\Support\BrandAppearance::DEFAULT_IMAGES['favicon']) }}">
+    {{-- Preload the fonts used above the fold so text does not reflow after first paint. --}}
+    @foreach(['latin-400', 'latin-ext-400', 'latin-700', 'latin-ext-700'] as $font)
+        <link rel="preload" href="{{ $site->asset('site/fonts/poppins-'.$font.'-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+    @endforeach
     <link rel="stylesheet" href="{{ $site->asset('site/site.css') }}">
     @stack('styles')
     @if($brandStyles = $site->appearance->siteCss())

@@ -1,4 +1,4 @@
-seo_title: Endüstriyel Soğutma Makine Sistemleri ve Merkezi Çözümler
+seo_title: Soğutma Makine Sistemleri ve Merkezi Çözümler
 seo_description: Soğutma makine sistemlerinde kompresör grubu, kondenser, kontrol ve borulama tesisin yük profiline göre seçilir. Sistem tipleri ve karar ölçütleri.
 focus: soğutma makine sistemleri
 secondary: merkezi soğutma sistemi; proses soğutma; kompresör grubu

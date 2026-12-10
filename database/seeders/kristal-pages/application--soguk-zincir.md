@@ -1,4 +1,4 @@
-seo_title: Soğuk Zincir Lojistiği İçin Depo ve Rampa Çözümleri
+seo_title: Soğuk Zincir Deposu ve Rampa Çözümleri
 seo_description: Soğuk zincir depolarında kabul, bekleme, muhafaza ve yükleme alanları arasında sıcaklık sürekliliği ve kayıt planlanır. İhtiyaçları inceleyin.
 focus: soğuk zincir deposu
 secondary: soğuk lojistik deposu; yükleme rampası soğutma; sıcaklık kaydı

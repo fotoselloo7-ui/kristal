@@ -35,14 +35,14 @@ final class KristalContent
     public static function recordSeo(): array
     {
         return [
-            'page/hakkimizda' => ['Hakkımızda', 'Kristal Group Soğutma Proje Taahhüt LTD. ŞTİ. hakkında bilgi: endüstriyel soğutma ihtiyaçlarına yönelik projelendirme ve taahhüt çözümleri.'],
+            'page/hakkimizda' => ['Hakkımızda ve Şirket Bilgisi', 'Kristal Group Soğutma Proje Taahhüt LTD. ŞTİ. hakkında bilgi: endüstriyel soğutma ihtiyaçlarına yönelik projelendirme ve taahhüt çözümleri.'],
             'page/vizyon-misyon' => ['Vizyon ve Misyon', 'Kristal Group çalışma yaklaşımı: ihtiyacın doğru belirlenmesi, uygun ekipman seçimi ve enerji kullanımının tasarımın başında ele alınması.'],
             'page/kalite' => ['Kalite Yaklaşımı', 'Soğutma uygulamalarında ekipman seçimi, bakım erişimi ve devreye alma kontrollerinin tesisin kullanım koşullarıyla birlikte ele alınması.'],
             'page/belgeler' => ['Kurumsal Belgeler', 'Kristal Group kurumsal belge sayfası. Yayımlanan belgeler burada listelenir; güncel belge talebi için iletişim kanallarını kullanabilirsiniz.'],
             'service-category/soguk-depolama' => ['Soğuk Depolama Hizmetleri', 'Soğuk oda, soğuk hava deposu, atmosfer kontrollü depolama ve şoklama hizmetlerini kullanım amacına göre inceleyin.'],
-            'service-category/makine-sistemleri' => ['Soğutma Makine Sistemleri Hizmetleri', 'Makine sistemleri, hava soğutmalı kondenser, iklimlendirme ve anahtar teslim proje hizmetlerini inceleyin.'],
-            'product-category/sogutma-ekipmanlari' => ['Soğutma Ekipmanları', 'Soğutma grupları, soğutma kompresörleri ve evaporatörler için seçim ölçütleri ve teklif bilgileri.'],
-            'product-category/oda-bilesenleri' => ['Soğuk Oda Bileşenleri', 'Soğuk oda panelleri ve kapıları: yalıtım, yüzey, geçiş düzeni ve montaj ölçütleri.'],
+            'service-category/makine-sistemleri' => ['Soğutma Makine Sistemleri Hizmetleri', 'Soğutma makine sistemleri, hava soğutmalı kondenser, endüstriyel iklimlendirme ve anahtar teslim proje hizmetlerini inceleyin.'],
+            'product-category/sogutma-ekipmanlari' => ['Soğutma Ekipmanları', 'Soğutma grupları, soğutma kompresörleri ve evaporatörler için seçim ölçütleri, kullanım alanları ve teklif talebi bilgileri.'],
+            'product-category/oda-bilesenleri' => ['Soğuk Oda Bileşenleri', 'Soğuk oda panelleri ve soğuk oda kapıları: yalıtım, yüzey kaplaması, geçiş düzeni, montaj ve teklif için gereken ölçüler.'],
         ];
     }
 
@@ -50,15 +50,15 @@ final class KristalContent
     public static function staticSeo(): array
     {
         $pages = [
-            '/' => ['Endüstriyel Soğutma Sistemleri ve Soğuk Oda Çözümleri', 'Kristal Group; soğuk oda, soğuk hava deposu, soğutma makine sistemleri ve iklimlendirme için projelendirme, ekipman ve uygulama çözümleri sunar.'],
-            '/kurumsal' => ['Kurumsal', 'Kristal Group hakkında kurumsal bilgiler: hakkımızda, vizyon ve misyon, kalite yaklaşımı ve belgeler.'],
+            '/' => ['Endüstriyel Soğutma Sistemleri ve Soğuk Oda', 'Kristal Group; soğuk oda, soğuk hava deposu, soğutma makine sistemleri ve iklimlendirme için projelendirme, ekipman ve uygulama çözümleri sunar.'],
+            '/kurumsal' => ['Kurumsal Bilgiler ve Yaklaşımımız', 'Kristal Group hakkında kurumsal bilgiler: hakkımızda, vizyon ve misyon, soğutma projelerinde kalite yaklaşımı ve belgeler.'],
             '/hizmetler' => ['Endüstriyel Soğutma Hizmetleri', 'Soğuk oda kurulumu, depolama, makine sistemleri, kondenser, iklimlendirme, şoklama ve anahtar teslim proje hizmetleri.'],
-            '/urunler' => ['Soğutma Ürünleri ve Ekipmanları', 'Soğutma grupları, kompresörler, evaporatörler ve soğuk oda panelleri için seçim bilgileri ve teklif talebi.'],
+            '/urunler' => ['Soğutma Ürünleri ve Ekipmanları', 'Soğutma grupları, soğutma kompresörleri, evaporatörler ve soğuk oda panelleri için seçim bilgileri ve teklif talebi.'],
             '/uygulamalar' => ['Soğutma Uygulama Alanları', 'Gıda ve tarım depolama, soğuk zincir, et ve süt tesislerinde soğutma ihtiyaçlarını ve çözüm yaklaşımını inceleyin.'],
-            '/blog' => ['Endüstriyel Soğutma Blogu', 'Soğuk oda, depolama, enerji verimliliği, bakım ve soğuk zincir konularında kaynaklı Türkçe rehber yazılar.'],
-            '/iletisim' => ['İletişim ve Konum', 'Kristal Group telefon, WhatsApp, e-posta ve harita bilgileri. Sorunuzu iletişim formuyla gönderebilirsiniz.'],
+            '/blog' => ['Endüstriyel Soğutma Blogu', 'Soğuk oda, depolama, enerji verimliliği, bakım ve soğuk zincir konularında kaynakları belirtilen Türkçe rehber yazılar.'],
+            '/iletisim' => ['İletişim ve Konum', 'Kristal Group telefon, WhatsApp, e-posta ve harita konum bilgileri. Sorunuzu iletişim formuyla doğrudan gönderebilirsiniz.'],
             '/teklif' => ['Soğutma Projesi İçin Teklif Alın', 'Soğuk oda, depo veya soğutma sistemi projenizin bilgilerini iletin; teknik değerlendirme ve teklif talebi oluşturun.'],
-            '/site-haritasi' => ['Site Haritası', 'Kristal Group web sitesindeki hizmet, ürün, uygulama, blog ve kurumsal sayfaların listesi.'],
+            '/site-haritasi' => ['Site Haritası ve Tüm Sayfalar', 'Kristal Group web sitesindeki hizmet, ürün, uygulama alanı, blog yazısı ve kurumsal sayfaların tamamının listesi.'],
         ];
 
         return array_map(fn (array $seo) => ['seo_title' => $seo[0], 'seo_description' => $seo[1]], $pages);

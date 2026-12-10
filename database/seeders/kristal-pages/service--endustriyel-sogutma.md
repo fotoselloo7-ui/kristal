@@ -1,4 +1,4 @@
-seo_title: Soğuk Oda Kurulumu ve Endüstriyel Soğuk Oda Sistemleri
+seo_title: Soğuk Oda Kurulumu ve Soğuk Oda Sistemleri
 seo_description: Soğuk oda kurulumunda ürün, sıcaklık, panel, kapı ve soğutma kapasitesi birlikte planlanır. Seçim ölçütleri, süreç, bakım ve teklif için gerekli bilgiler.
 focus: soğuk oda kurulumu
 secondary: soğuk oda sistemleri; endüstriyel soğuk oda; soğuk oda projelendirme

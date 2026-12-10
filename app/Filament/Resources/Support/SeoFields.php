@@ -13,6 +13,20 @@ use Filament\Forms\Components\Toggle;
 
 final class SeoFields
 {
+    /**
+     * Merges edited meta over the stored one. Images shipped with the application live outside the
+     * upload disk, so the upload field reports them as empty; keep their path instead of erasing it.
+     */
+    public static function mergeMeta(array $stored, array $edited): array
+    {
+        $meta = array_replace($stored, $edited);
+        if (blank($meta['og_image'] ?? null) && str_starts_with((string) ($stored['og_image'] ?? ''), 'site/')) {
+            $meta['og_image'] = $stored['og_image'];
+        }
+
+        return $meta;
+    }
+
     public static function make(string $key, ?Closure $existingImage = null): array
     {
         return [

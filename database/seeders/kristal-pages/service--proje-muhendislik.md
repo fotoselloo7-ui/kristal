@@ -1,4 +1,4 @@
-seo_title: Soğutma Projesi, Mühendislik ve Anahtar Teslim Kurulum
+seo_title: Anahtar Teslim Soğutma Projesi ve Kurulum
 seo_description: Anahtar teslim soğutma projesinde keşif, yük hesabı, ekipman seçimi, montaj, test ve teslim adımları yazılı kapsamla yürütülür. Süreci inceleyin.
 focus: anahtar teslim soğutma projesi
 secondary: soğutma projelendirme; soğuk depo mühendisliği; devreye alma

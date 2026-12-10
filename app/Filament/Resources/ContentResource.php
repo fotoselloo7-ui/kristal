@@ -332,7 +332,7 @@ abstract class ContentResource extends Resource
 
     private static function keepHiddenMeta(array $data, Content $record): array
     {
-        $data['meta'] = array_replace($record->meta ?? [], $data['meta'] ?? []);
+        $data['meta'] = SeoFields::mergeMeta($record->meta ?? [], $data['meta'] ?? []);
 
         return $data;
     }
