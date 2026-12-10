@@ -12,7 +12,7 @@
 | SSL | `https://kristalgroups.com` geçerli sertifikayla yanıt veriyor. HTTP → HTTPS 301 yönlendirmesi `public/.htaccess` ile çalışıyor. |
 | Cron | Kurulmadı. `*/15 * * * * /PHP/YOLU /home/HESAP/apps/kristal/artisan schedule:run` |
 | SMTP | Sınanmadı |
-| Lisans | `netvera-corporate-cms` ürün kodu merkezde doğrulanmadı; anahtar verilmedi |
+| Lisans | `netvera-corporate-cms` ürünü ve `kristalgroups.com` için ömür boyu lisans merkezde açıldı; anahtar henüz sitede etkinleştirilmedi |
 | PHP eklentisi | Web ve terminal PHP 8.4; `intl` hesabın PHP 8.4 ayarına eklendi |
 | Kurulum paketi | `storage/app/private/releases/netvera-kristal-group-v1.0.0.zip` (yerel, depoda yok) |
 | Yedek (geliştirme) | `storage/app/private/backups/` |

@@ -20,7 +20,7 @@ Uygulama ve statik ön izleme güncellendi. **Canlıya alma yapılmadı.**
 | E-posta | `info@kristalgroups.com` kutusu açılmadı; gönderim sınanmadı: [SMTP durumu](design/SMTP-VERIFICATION.md) |
 | Hosting ve staging | Uygulama yüklenmedi, staging kurulmadı: [yayın planı](design/HOSTING-DEPLOYMENT.md) |
 | Müşteri yorumları | Panelden gerçek yorum girilip yayımlanır; hiç yorum eklenmedi. Google seçeneği için API anahtarı ve Place ID bekliyor: [entegrasyon](design/GOOGLE-INTEGRATION.md) |
-| Lisans | Ürün kodu doğrulaması ve anahtar bekliyor |
+| Lisans | Merkezde ürün ve lisans kaydı açıldı; sitede etkinleştirme bekliyor |
 | Metin uzunluğu | Başlık ve tablolar hariç hizmet sayfaları 600–970, ürünler 520–580, uygulamalar 150–170 kelime; hedefin altında |
 | Görseller | Yeni görsel üretilmedi; mevcut üretilmiş görseller kullanılıyor, sitede "temsili" etiketi kaldırıldı. Hizmet ve ürün kapakları 440×440 |
 | Yasal metinler | Firma bilgisi ve müşteri onayı bekliyor |
@@ -63,7 +63,7 @@ Doğrudan eski ana sayfa, robots ve site haritası istekleri denetim sırasında
 | Alan | Öneri veya gereksinim |
 |---|---|
 | Ürün adı | NetVera Corporate CMS |
-| Ürün kodu | `netvera-corporate-cms`. Merkezde ürün kaydı ve doğrulama bekliyor. |
+| Ürün kodu | `netvera-corporate-cms`. Merkezde ürün kaydı açıldı; canlı sitede etkinleştirme bekliyor. |
 | Uygulama sürümü | `1.0.0` |
 | Lisans türleri | Süreli lisans ve ömür boyu lisans. Aktivasyon belirli bir kurulum kimliği ve alan adına bağlanır. |
 | Kimlik | `install_id` 32 karakterlik rastgele hex değeridir. `domain`, `APP_URL` alan adından üretilir. Başındaki `www.` kaldırılır, diğer alt alan adları korunur. |
