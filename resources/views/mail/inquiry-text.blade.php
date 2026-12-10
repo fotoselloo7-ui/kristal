@@ -8,3 +8,6 @@ Mesaj:
 {!! $inquiry->message !!}
 
 Yönetim panelinde aç: {!! $panelUrl !!}
+
+
+@include('mail.signature-text', ['signature' => \App\Support\MailSignature::data()])

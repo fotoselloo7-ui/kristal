@@ -1,5 +1,9 @@
 # Kristal Group · Yönetim kılavuzu
 
+## E-posta imzası ve banner
+
+**Sistem ve Güvenlik → E-posta İmzası** ekranında ad, görev, iletişim bilgileri ve banner yazılarını düzenleyip kaydedin. İmza siteden giden e-postaların altında görünür; banner için kendi PNG veya JPEG görselinizi de yükleyebilirsiniz (önerilen 1200×300). Webmailde kullanmak için **İmzayı kopyala** düğmesine basıp webmail ayarlarındaki imza alanına yapıştırın. Gerçek görünümü **SMTP Ayarları → SMTP test iletisi gönder** ile kontrol edin.
+
 Panel adresi sitenin HTTPS alan adı altında `/admin`. **Profil** bölümünden güncel parolanızla parola değiştirebilir ve TOTP ayarlarını yönetebilirsiniz. Kurtarma kodlarını parola kasasında tutun.
 
 | Menü | İşlem |

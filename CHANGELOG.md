@@ -10,6 +10,7 @@
 - SEO alanları, arama ve paylaşım ön izlemesi, SEO denetim ekranı; Organization, WebSite, Service, Product ve FAQPage verileri; güvenlik başlıkları.
 - Panelden kaydederken uygulamayla gelen paylaşım görsellerinin silinmesi giderildi.
 - Ana sayfada harita footer'a kadar uzanır; altındaki düğmeler ve not kaldırıldı (İletişim sayfasında duruyor).
+- Panelde **E-posta İmzası**: giden e-postaların altında düzenlenebilir imza ve banner, webmail için kopyalanabilir imza.
 - Migrasyon `2026_12_10_000007`; `kristal:content-import` komutu.
 - Lisans merkezinin ayrıntıları iç `license` nesnesinde gönderdiği yanıt okunuyor; okunamayan yanıtın alan adları günlüğe yazılıyor.
 - Panelden müşteri yorumu ekleme ve yorum kaynağı seçimi (panel veya Google).

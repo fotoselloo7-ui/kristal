@@ -4,6 +4,7 @@ namespace App\Filament;
 
 use App\Filament\Pages\Backups;
 use App\Filament\Pages\BrandSettings;
+use App\Filament\Pages\EmailSignature;
 use App\Filament\Pages\Languages;
 use App\Filament\Pages\LicenseManagement;
 use App\Filament\Pages\LocationSettings;
@@ -50,6 +51,7 @@ final class AdminNavigation
         $system = self::items([
             UserResource::class => ['Kullanıcılar ve Yetkiler', 'users'],
             SystemMail::class => ['SMTP Ayarları', 'paper-airplane'],
+            EmailSignature::class => ['E-posta İmzası', 'pencil-square'],
             LicenseManagement::class => ['Lisans Yönetimi', 'key'],
             Backups::class => ['Yedekleme', 'circle-stack'],
             ActivityLogResource::class => ['İşlem Kayıtları', 'clipboard-document-list'],

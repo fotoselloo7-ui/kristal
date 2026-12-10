@@ -179,6 +179,29 @@ $accepted = $panel(['confirmed' => true] + $entry)->errors()->isEmpty() && Custo
 check($rejected && $accepted && GoogleReviews::settings()['source'] === 'manual', 'Panel saves a published comment only with the permission confirmation');
 auth()->logout();
 
+// E-mail signature and banner: company defaults, escaping, switch-off, and who may change it.
+$sample = Inquiry::latest('id')->firstOrFail();
+$render = fn () => (new InquiryNotification($sample, 'https://kristalgroups.com/admin'))->render();
+$mail = $render();
+check(str_contains($mail, 'tel:+905412251007') && str_contains($mail, 'https://wa.me/905412251007') && str_contains($mail, 'Tazelik Kalır')
+    && str_contains($mail, 'https://kristalgroups.com/teklif'), 'Outgoing mail carries the company signature and banner');
+SiteSetting::updateOrCreate(['key' => App\Support\MailSignature::KEY], ['value' => ['name' => '<script>x</script>', 'banner_url' => 'javascript:alert(1)', 'banner_image' => '../.env']]);
+$mail = $render();
+check(! str_contains($mail, '<script>x') && ! str_contains($mail, 'javascript:') && App\Support\MailSignature::data()['banner_image'] === null, 'Signature text is escaped and unsafe links and paths are ignored');
+SiteSetting::updateOrCreate(['key' => App\Support\MailSignature::KEY], ['value' => ['enabled' => false]]);
+check(! str_contains($render(), 'wa.me') && str_contains((new App\Mail\SmtpTest)->render(), 'SMTP bağlantısı'), 'A switched-off signature disappears and the test mail still renders');
+SiteSetting::where('key', App\Support\MailSignature::KEY)->delete();
+$signature = fn () => Livewire\Livewire::actingAs($reviewer)->test(App\Filament\Pages\EmailSignature::class);
+$bad = $signature()->set('data.banner_url', 'http://example.test')->call('save')->errors()->has('data.banner_url');
+$good = $signature()->set('data.name', 'Panel Person')->call('save')->errors()->isEmpty() && App\Support\MailSignature::data()['name'] === 'Panel Person';
+$editor = new App\Models\User(['name' => 'Fixture Editor', 'email' => 'editor@example.test', 'password' => bin2hex(random_bytes(12))]);
+$editor->save();
+auth()->login($editor);
+$blocked = ! App\Filament\Pages\EmailSignature::canAccess();
+auth()->logout();
+check($bad && $good && $blocked, 'Only an administrator edits the signature and only https links are saved');
+SiteSetting::where('key', App\Support\MailSignature::KEY)->delete();
+
 // The server setup creates the account with hidden, twice-typed input and the same 12-character rule.
 $answers = new ArrayObject;
 $app->bind(Illuminate\Console\OutputStyle::class, fn ($app, array $given) => new class($given['input'], $given['output'], $answers) extends Illuminate\Console\OutputStyle {

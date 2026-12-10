@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Mail\SmtpTest;
 use App\Models\SiteSetting;
 use App\Support\SmtpSettings;
 use Filament\Actions\Action;
@@ -89,8 +90,7 @@ class SystemMail extends Page
                     }
                     try {
                         $sent = RateLimiter::attempt('kristal-smtp:'.auth()->id(), 2, function () use ($settings, $data): void {
-                            SmtpSettings::mailer($settings)->raw('Kristal Group SMTP bağlantı testi.', fn ($message) =>
-                                $message->to($data['to'])->subject('Kristal Group SMTP testi'));
+                            SmtpSettings::mailer($settings)->to($data['to'])->send(new SmtpTest);
                         }, 60);
                         if ($sent === false) {
                             Notification::make()->title('Bir dakika sonra tekrar deneyin.')->warning()->send();
