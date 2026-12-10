@@ -181,7 +181,7 @@ final class KristalContent
     {
         return [
             self::record('section', 'reviews', 'Müşterilerimiz Ne Diyor?', $order,
-                'Google Haritalar üzerinden paylaşılan müşteri değerlendirmelerini inceleyin.', meta: ['kicker' => 'GOOGLE DEĞERLENDİRMELERİ']),
+                'Müşterilerimizin değerlendirmelerini inceleyin.', meta: ['kicker' => 'MÜŞTERİ GÖRÜŞLERİ']),
             self::record('section', 'quote', 'Projenize Özel Teklif Alın', $order + 1,
                 'Endüstriyel soğutma ihtiyaçlarınızı bize iletin. Projenize uygun çözüm için teknik değerlendirme talep edin.',
                 cover: 'cta.webp', meta: ['kicker' => 'PROJENİZ İÇİN']),
@@ -198,7 +198,7 @@ final class KristalContent
                 'hero.webp', 'plant.webp' => 'Endüstriyel soğutma makine dairesi ve turkuaz kompresör',
                 'slide-cold.webp', 'cold-room.webp' => 'Yalıtımlı kapıların sıralandığı soğuk oda koridoru',
                 'slide-project.webp', 'engineering.webp' => 'Baret ve endüstriyel tesis proje çizimleri',
-                'building.webp' => 'Mavi saat ışığında cam ve metal cepheli temsili tesis',
+                'building.webp' => 'Mavi saat ışığında cam ve metal cepheli tesis',
                 'food.webp', 'produce.webp' => 'Soğuk depoda kasalar içinde taze meyveler',
                 'logistics.webp' => 'Soğuk zincir lojistik deposunda yükleme rampaları',
                 'meat.webp' => 'Soğutulan et işleme alanı',

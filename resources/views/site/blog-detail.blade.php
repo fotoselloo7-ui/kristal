@@ -23,7 +23,6 @@
             @if($cover)
                 <figure class="blog-image blog-cover">
                     <img src="{{ $cover }}" width="1280" height="720" alt="{{ $site->coverAlt($record) }}" fetchpriority="high" decoding="async">
-                    @if($record->meta['illustrative'] ?? false)<figcaption>{{ $site->text('blog_illustration') }}</figcaption>@endif
                 </figure>
             @endif
             <div class="blog-reading">
@@ -62,7 +61,6 @@
                             @if($image = $site->libraryImage($block['media_id'] ?? null) ?? $site->media($block['illustration'] ?? null))
                                 <figure class="blog-image">
                                     <img src="{{ $image }}" width="1280" height="720" alt="{{ ($block['image_alt'] ?? null) ?: $site->libraryAlt($block['media_id'] ?? null) }}" loading="lazy" decoding="async">
-                                    @if($record->meta['illustrative'] ?? false)<figcaption>{{ $site->text('blog_illustration') }}</figcaption>@endif
                                 </figure>
                             @endif
                             @if($loop->iteration === 3 && filled($table['header'] ?? null) && filled($table['rows'] ?? null))

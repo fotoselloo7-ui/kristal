@@ -170,7 +170,6 @@ abstract class ContentResource extends Resource
                     ->options(fn (): array => $type === 'post' ? static::blogCoverOptions() : MediaAsset::imageOptions())
                     ->visible($hasVisual),
                 TextInput::make('meta.alt')->label('Görsel alternatif metni')->maxLength(180)->visible($hasVisual),
-                Toggle::make('meta.illustrative')->label('Temsili görsel')->visible($hasVisual),
                 Select::make('meta.icon')->label('İkon')->options(array_combine(config('kristal.icons'), config('kristal.icons')))
                     ->rules(['in:'.implode(',', config('kristal.icons'))])
                     ->visible(in_array($type, ['benefit', 'service', 'application', 'reference'], true)),

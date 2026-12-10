@@ -36,3 +36,8 @@
 - cPanel'den ekleme sağlayıcı politikasıyla reddedildi; kullanıcı onayıyla TürkTicaret müşteri panelinden eklendi (belge kökü `kristalgroups.com/public`).
 - Sonrasında A, MX ve SPF kayıtları genel DNS sunucularından okundu; HTTPS geçerli sertifikayla 404 döndü.
 - Diğer alan adlarına ve posta kutularına dokunulmadı. Uygulama yüklenmedi.
+
+### Yayın öncesi istekler
+- Görsellerdeki "temsili" etiketleri ve paneldeki ilgili anahtar kaldırıldı.
+- Uydurma yorum eklenmedi (tüketiciyi yanıltır). Panelden gerçek müşteri yorumu girme ve Google ile kaynak seçme eklendi; yorum bölümü başlığı tarafsız yapıldı.
+- Testler: `smoke`, `blog`, `channels` geçti.

@@ -19,7 +19,6 @@
         @if($image = $site->libraryImage($block['media_id'] ?? null) ?? $site->media($block['illustration'] ?? null))
             <figure class="detail-image">
                 <img src="{{ $image }}" width="1280" height="720" alt="{{ ($block['image_alt'] ?? null) ?: $site->libraryAlt($block['media_id'] ?? null) }}" loading="lazy" decoding="async">
-                @if($record->meta['illustrative'] ?? false)<figcaption>{{ $site->text('sample_image') }}</figcaption>@endif
             </figure>
         @endif
     </section>

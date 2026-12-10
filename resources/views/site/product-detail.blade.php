@@ -19,7 +19,6 @@
             @if($cover)
                 <figure class="product-visual">
                     <img src="{{ $cover }}" width="1280" height="720" alt="{{ $site->coverAlt($record) }}" fetchpriority="high" decoding="async">
-                    @if($record->meta['illustrative'] ?? false)<figcaption>{{ $site->text('sample_image') }}</figcaption>@endif
                 </figure>
             @endif
             <div class="product-summary">

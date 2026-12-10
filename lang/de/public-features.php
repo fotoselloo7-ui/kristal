@@ -46,7 +46,6 @@ return [
     'blog_author' => 'Von :author',
     'blog_read_time' => 'Ca. :minutes Min. Lesezeit',
     'blog_updated' => 'Aktualisiert',
-    'blog_illustration' => 'Symbolbild',
     'blog_comparison' => 'Technischer Vergleich',
     'blog_sources' => 'Technische Quellen',
     'blog_solutions' => 'Passende Lösungen',

@@ -8,7 +8,6 @@
 .page-content .page-grid{gap:clamp(10px,1.25vw,18px)}
 .page-grid .card-link{min-height:0;aspect-ratio:16/10}
 .page-grid .card-link:not(:has(img)){min-height:92px;aspect-ratio:auto}
-.page-content .visual-note{text-align:start;margin:12px 0 0;font-size:12px}
 .page-content .category-list a[aria-current=page]{border-color:#8cecf8;background:#174459}
 .page-cover{margin:16px 0 22px}
 .page-cover img,.media-gallery img{aspect-ratio:16/9;object-fit:cover}

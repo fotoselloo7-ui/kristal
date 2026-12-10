@@ -170,7 +170,6 @@ button:not(:disabled){cursor:pointer}
 .applications .card-link{min-height:clamp(110px,13.6vw,193px)}
 .applications .card-caption{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:7px;padding:7px 23px 7px 9px}
 .applications .card-caption h3{font-size:clamp(9px,1.1vw,15px)}
-.visual-note{margin:-4px 0 5px;text-align:center;color:var(--brand-site-text,#c6d8e3);font-size:clamp(9px,1vw,13px)}
 .cta{position:relative;isolation:isolate;background:#093249;color:var(--ink);border-bottom:1px solid #75aeca;border-top:1px solid #4387a5}
 .cta-image{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 90%}
 .cta::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#08395170,#062638ac 32%,#05293d4f 74%,transparent)}
@@ -239,7 +238,6 @@ button:not(:disabled){cursor:pointer}
 @media(min-width:800px){
     .applications .container{position:relative}
     .applications .section-heading{margin-bottom:8px}
-    .applications .visual-note{position:absolute;right:0;top:0;margin:0;font-size:9px}
     .applications{padding-block:12px 10px}
 }
 @media(max-width:799px){

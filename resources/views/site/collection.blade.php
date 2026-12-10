@@ -19,9 +19,6 @@
             </nav>
         @endif
         @if($items->isNotEmpty())
-            @if($items->contains(fn ($item) => $item->meta['illustrative'] ?? false))
-                <p class="visual-note">{{ $site->text('sample_images') }}</p>
-            @endif
             <h2 class="visually-hidden">{{ $title }} · {{ $site->text('content_list') }}</h2>
             <div class="{{ $type === 'post' ? 'blog-grid' : 'card-grid page-grid' }}">
                 @foreach($items as $item)

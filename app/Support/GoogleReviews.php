@@ -20,9 +20,12 @@ final class GoogleReviews
 
     public const SORTS = ['relevance' => 'Google ilgi düzeyi (varsayılan)', 'newest' => 'Dönen yorumlar içinde en yeni'];
 
+    public const SOURCES = ['manual' => 'Panelde eklediğim müşteri yorumları', 'google' => 'Google yorumları (API)'];
+
     public static function defaults(): array
     {
         return [
+            'source' => 'manual', 'manual_count' => 6,
             'enabled' => false, 'show_home' => true, 'count' => 3, 'ratings' => [1, 2, 3, 4, 5],
             'sort' => 'relevance', 'daily_limit' => 200,
         ];
@@ -32,6 +35,8 @@ final class GoogleReviews
     {
         $saved = $offline ? [] : (SiteSetting::where('key', self::KEY)->value('value') ?? []);
         $settings = array_replace(self::defaults(), array_intersect_key($saved, self::defaults()));
+        $settings['source'] = isset(self::SOURCES[$settings['source']]) ? $settings['source'] : 'manual';
+        $settings['manual_count'] = min(12, max(1, (int) $settings['manual_count']));
         $settings['count'] = min(5, max(1, (int) $settings['count']));
         $settings['ratings'] = array_values(array_intersect([1, 2, 3, 4, 5], array_map('intval', (array) $settings['ratings']))) ?: [1, 2, 3, 4, 5];
         $settings['sort'] = isset(self::SORTS[$settings['sort']]) ? $settings['sort'] : 'relevance';

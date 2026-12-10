@@ -18,7 +18,7 @@ Entegrasyon hazır, gerçek anahtar ve Place ID olmadığı için **gerçek Goog
 2. Anahtar oluşturun. API kısıtı yalnız Places API (New), uygulama kısıtı sunucunun çıkış IP adresi olsun.
 3. Anahtarı yalnız sunucudaki `.env` dosyasına `GOOGLE_PLACES_API_KEY=` olarak yazın.
 4. [Place ID Finder](https://developers.google.com/maps/documentation/places/web-service/place-id) ile işletmenin Place ID değerini alıp **Konum ve Harita** ekranına girin.
-5. **Müşteri Yorumları** ekranında entegrasyonu açın ve **Bağlantıyı sına ve ön izle** ile doğrulayın.
+5. **Müşteri Yorumları** ekranında yorum kaynağını **Google yorumları** yapın, entegrasyonu açın ve **Bağlantıyı sına ve ön izle** ile doğrulayın.
 
 ### Davranış ve maliyet
 

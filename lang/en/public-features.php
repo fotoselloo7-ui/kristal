@@ -46,7 +46,6 @@ return [
     'blog_author' => 'By :author',
     'blog_read_time' => 'About :minutes min read',
     'blog_updated' => 'Updated',
-    'blog_illustration' => 'Illustrative image',
     'blog_comparison' => 'Technical comparison',
     'blog_sources' => 'Technical sources',
     'blog_solutions' => 'Related solutions',

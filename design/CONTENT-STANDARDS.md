@@ -23,7 +23,7 @@
 
 - Her yazının ayrı kapak ve iki içerik görseli 1280 × 720 WebP, paylaşım türevi 1200 × 630 WebP, kart türevi 640 × 360 WebP olur. Ana görseller için yaklaşık 150–250 KB hedefle. Dosya adları içeriği açıklar.
 - Kapak öncelikli yüklenir. İçerik görselleri ve kartlar geç yüklenir. Boyutlar HTML'de tanımlanır ve kartlarda uygun boyut `srcset` ile seçilir.
-- Üretilmiş tesis, personel ve ekipman görselleri temsili olarak işaretlenir. Blog kartındaki küçük görsel ile Open Graph görseli aynı kapağın türevleridir. Bu türevlerde görseli doğru tarif eden kapak ALT metni kullanılabilir.
+- Üretilmiş tesis, personel ve ekipman görsellerinde sitede etiket gösterilmez (10 Aralık 2026 müşteri kararı). Bu görseller firmanın tesisi, tamamlanmış projesi veya referansı olarak sunulmaz. Blog kartındaki küçük görsel ile Open Graph görseli aynı kapağın türevleridir. Bu türevlerde görseli doğru tarif eden kapak ALT metni kullanılabilir.
 
 ## Hizmet, ürün ve uygulama sayfaları (10 Aralık 2026)
 

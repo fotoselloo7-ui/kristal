@@ -30,7 +30,7 @@ Hazır editoryal yazıları `php artisan kristal:blog-import` ile taslak olarak 
 |---|---|
 | Site Ayarları | Telefon, WhatsApp, e-posta, yüzen WhatsApp düğmesi ve hazır mesajlar. Sitedeki tüm bağlantılar bu kayıttan gelir. |
 | Konum ve Harita | Google Haritalar yerleştirme adresi, işletme bağlantısı, Place ID, görünürlük ve yükseklik. |
-| Müşteri Yorumları | Google entegrasyonu, kart sayısı, yıldız filtresi, günlük istek sınırı ve bağlantı sınaması. API anahtarı panele girilmez. |
+| Müşteri Yorumları | Kaynak seçimi: panelde eklenen müşteri yorumları veya Google. Elle girilen yorum yalnız "yayınla" ve "gerçek yorum, izin alındı" işaretliyse görünür. Google için kart sayısı, yıldız filtresi, günlük istek sınırı ve bağlantı sınaması; API anahtarı panele girilmez. |
 | SMTP Ayarları | Sunucu, port, şifreleme, gönderen, bildirim adresi ve isteğe bağlı "talebiniz alındı" iletisi. |
 | Teklif Talepleri | Kaynak (ana sayfa, teklif sayfası vb.) ve bildirim durumunu görün; gönderilemeyen bildirimi yeniden gönderin. |
 | SEO Denetimi | Eksik başlık, açıklama, bağlantı ve görsel metni uyarıları; ilgili kayda geçiş. Puan NetVera kontrol listesidir. |

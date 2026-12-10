@@ -11,7 +11,8 @@ final class GoogleReviewsController
 {
     public function __invoke(): Response
     {
-        $data = GoogleReviews::fetch('tr');
+        // No paid API call while the panel's own comments are the chosen source.
+        $data = GoogleReviews::settings()['source'] === 'google' ? GoogleReviews::fetch('tr') : null;
         if ($data === null || $data['reviews'] === []) {
             return response()->noContent(headers: ['Cache-Control' => 'no-store']);
         }

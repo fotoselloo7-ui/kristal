@@ -46,7 +46,6 @@ return [
     'blog_author' => 'Автор: :author',
     'blog_read_time' => 'Около :minutes мин чтения',
     'blog_updated' => 'Обновлено',
-    'blog_illustration' => 'Иллюстрация',
     'blog_comparison' => 'Техническое сравнение',
     'blog_sources' => 'Технические источники',
     'blog_solutions' => 'Связанные решения',

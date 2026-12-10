@@ -6,6 +6,7 @@ use App\Mail\InquiryNotification;
 use App\Models\Content;
 use App\Models\Inquiry;
 use App\Models\SiteSetting;
+use App\Support\CustomerReviews;
 use App\Support\GoogleReviews;
 use App\Support\InquiryNotifier;
 use App\Support\MapSettings;
@@ -135,7 +136,7 @@ SiteSetting::where('key', MapSettings::KEY)->delete();
 check(! GoogleReviews::ready() && $call('/google-yorumlari')->getStatusCode() === 204, 'Reviews stay empty without credentials');
 config(['kristal.google_places_key' => 'test-key']);
 SiteSetting::create(['key' => MapSettings::KEY, 'value' => ['place_id' => 'ChIJtest_place_identifier_123']]);
-SiteSetting::create(['key' => GoogleReviews::KEY, 'value' => ['enabled' => true, 'ratings' => [4, 5], 'count' => 3, 'daily_limit' => 2]]);
+SiteSetting::create(['key' => GoogleReviews::KEY, 'value' => ['source' => 'google', 'enabled' => true, 'ratings' => [4, 5], 'count' => 3, 'daily_limit' => 2]]);
 Http::fake(['places.googleapis.com/*' => Http::response(['displayName' => ['text' => 'Kristal'], 'rating' => 4.2, 'userRatingCount' => 37, 'reviews' => [
     ['rating' => 5, 'text' => ['text' => 'Fixture five star'], 'originalText' => ['text' => 'Original fixture'], 'authorAttribution' => ['displayName' => 'Fixture Author', 'uri' => 'https://www.google.com/maps/contrib/1'], 'googleMapsUri' => 'https://www.google.com/maps/reviews/1'],
     ['rating' => 2, 'text' => ['text' => 'Fixture two star'], 'authorAttribution' => ['displayName' => 'Other']],
@@ -152,6 +153,32 @@ check($call('/google-yorumlari')->getStatusCode() === 204 && GoogleReviews::stat
 $home = $call('/')->getContent();
 check(str_contains($home, 'data-reviews=') && ! str_contains($home, 'test-key') && ! str_contains($home, 'AggregateRating'), 'Homepage never exposes the key or review schema');
 
+// Comments typed in the panel: only switched-on and confirmed entries, never presented as Google content.
+SiteSetting::updateOrCreate(['key' => GoogleReviews::KEY], ['value' => ['source' => 'manual', 'enabled' => true]]);
+check(! str_contains($call('/')->getContent(), 'class="review-card"'), 'No comment cards are shown before one is added');
+SiteSetting::updateOrCreate(['key' => CustomerReviews::KEY], ['value' => ['items' => [
+    ['author' => 'Fixture Customer', 'text' => 'Fixture own comment', 'rating' => 4, 'published' => true, 'confirmed' => true],
+    ['author' => 'Draft', 'text' => 'Fixture draft comment', 'published' => false, 'confirmed' => true],
+    ['author' => 'Unconfirmed', 'text' => 'Fixture unconfirmed comment', 'published' => true, 'confirmed' => false],
+]]]);
+$own = $call('/')->getContent();
+check(str_contains($own, 'Fixture own comment') && ! str_contains($own, 'Fixture draft comment') && ! str_contains($own, 'Fixture unconfirmed comment')
+    && ! str_contains($own, 'data-reviews=') && ! str_contains($own, 'google-attribution') && ! str_contains($own, 'AggregateRating')
+    && $call('/google-yorumlari')->getStatusCode() === 204, 'Homepage shows only confirmed own comments, without Google attribution or API calls');
+check(! str_contains(App\Http\Controllers\SiteController::homeView(new App\Support\Site(preview: true))->render(), 'Fixture own comment'), 'Own comments never reach the static preview');
+
+$reviewer = new App\Models\User(['name' => 'Fixture Admin', 'email' => 'reviews@example.test', 'password' => bin2hex(random_bytes(12))]);
+$reviewer->is_admin = true;
+$reviewer->save();
+Filament\Facades\Filament::setCurrentPanel(Filament\Facades\Filament::getPanel('admin'));
+$entry = ['author' => 'Panel Customer', 'role' => null, 'rating' => 5, 'text' => 'Saved from the panel', 'published' => true, 'confirmed' => false];
+$panel = fn (array $item) => Livewire\Livewire::actingAs($reviewer)->test(App\Filament\Pages\ReviewSettings::class)
+    ->set('data.items', ['one' => $item])->call('save');
+$rejected = $panel($entry)->errors()->has('data.items.one.confirmed') && CustomerReviews::published(6)[0]['author'] === 'Fixture Customer';
+$accepted = $panel(['confirmed' => true] + $entry)->errors()->isEmpty() && CustomerReviews::published(6)[0]['author'] === 'Panel Customer';
+check($rejected && $accepted && GoogleReviews::settings()['source'] === 'manual', 'Panel saves a published comment only with the permission confirmation');
+auth()->logout();
+
 // Long-form pages, preselection and the content import.
 $service = $call('/hizmetler/soklama')->getContent();
 check(substr_count($service, '<h1') === 1 && str_contains($service, '"@type":"FAQPage"') && str_contains($service, '"@type":"Service"')
@@ -159,7 +186,7 @@ check(substr_count($service, '<h1') === 1 && str_contains($service, '"@type":"FA
     'Service page has one H1, FAQ data, selection table and preselected quote link');
 $product = $call('/urunler/evaporatorler')->getContent();
 check(str_contains($product, '?urun=evaporatorler') && str_contains($product, 'button-whatsapp') && ! str_contains($product, '"offers"')
-    && str_contains($product, 'Temsili'), 'Product page offers quote and WhatsApp without an invented offer');
+    && ! str_contains($product, 'Temsili'), 'Product page offers quote and WhatsApp without an invented offer');
 check(str_contains($call('/teklif?hizmet=soklama')->getContent(), 'value="soklama" selected')
     && str_contains($call('/teklif?urun=evaporatorler')->getContent(), 'name="product" value="evaporatorler"')
     && ! str_contains($call('/teklif?urun=olmayan')->getContent(), 'name="product"'), 'Only published records are preselected');
