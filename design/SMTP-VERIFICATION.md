@@ -6,14 +6,13 @@
 - Panel → **SMTP Ayarları**: `smtp.turkticaret.net`, 465, TLS ([TürkTicaret yönergesi](https://support-center.turkticaret.net/outlook-mail-kurulumu-nasil-yapabilirim/)). Parolayı hesap sahibi girdi.
 - Hosting sunucusundan bağlantıda sertifika doğrulandı (TLS 1.3).
 - Deneme teklifinin bildirimi yeniden gönderildi; panelde durum "E-posta gönderildi".
-- Gelen kutusuna ulaştığı ve spam durumu **doğrulanmadı**.
+- Hesap sahibi bildirimin posta kutusuna ulaştığını doğruladı (10 Aralık 2026).
 - MX `10 mx.turkticaret.net`, SPF `v=spf1 include:_spf.turkticaret.net ~all`. DMARC kaydı yok. DKIM için yalnız `default` seçicisi sorgulandı ve kayıt bulunmadı.
 - Hosting hesabında cPanel e-posta özelliği kapalıdır; posta kutuları TürkTicaret panelinden yönetilir.
 
 ## Kalanlar
 
-1. Webmailde bildirimi açın; spam klasörüne de bakın.
-2. TürkTicaret → **E-posta Yönetimi → Yönet → DKIM Kaydı** değerini ve bir DMARC kaydını onayınızla DNS’e ekleyin.
+1. TürkTicaret → **E-posta Yönetimi → Yönet → DKIM Kaydı** değerini ve bir DMARC kaydını onayınızla DNS’e ekleyin.
 
 ## Yerelde doğrulananlar
 

@@ -17,7 +17,7 @@ Hazır ZIP proje içindeki özel `storage/app/private/releases/netvera-kristal-g
 | Konu | Durum |
 |---|---|
 | Alan adı | `kristalgroups.com` yayında; HTTPS ve HTTP yönlendirmesi çalışıyor. 32 sayfa, 19 diğer bağlantı ve 47 dosya kontrol edildi; hepsi 200. |
-| E-posta | `info@kristalgroups.com` açık; site teklif bildirimini gönderiyor. Gelen kutusu teslimi ve DKIM/DMARC doğrulanmadı: [SMTP durumu](design/SMTP-VERIFICATION.md) |
+| E-posta | `info@kristalgroups.com` açık; teklif bildirimi posta kutusuna ulaştı. DKIM/DMARC eklenmedi: [SMTP durumu](design/SMTP-VERIFICATION.md) |
 | Hosting | cPanel üzerinde kurulu; zamanlanmış görev tanımlı. Staging kurulmadı: [yayın planı](design/HOSTING-DEPLOYMENT.md) |
 | Müşteri yorumları | Panelden gerçek yorum girilip yayımlanır; hiç yorum eklenmedi. Google seçeneği için API anahtarı ve Place ID bekliyor: [entegrasyon](design/GOOGLE-INTEGRATION.md) |
 | Lisans | Ömür boyu lisans sitede doğrulandı |
