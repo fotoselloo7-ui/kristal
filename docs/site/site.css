@@ -566,3 +566,11 @@ form[aria-busy=true] button[type=submit]::before{content:"";width:13px;height:13
     .content-card:hover,.blog-card:hover,.review-card:hover,.content-card:hover .card-arrow,.button:hover>.icon:last-child,.blog-card:hover .blog-card-cover img,.card-link:hover>img{translate:none;scale:none}
     .reveal{opacity:1;translate:none}
 }
+
+.location-section.map-to-footer{padding-bottom:0}
+.map-to-footer .location-info{margin-bottom:24px}
+.map-to-footer .location-map{display:flex;flex-direction:column}
+.map-to-footer .map-frame{flex:1 0 var(--map-height,380px);height:auto;border-bottom:0;border-radius:12px 12px 0 0}
+.map-to-footer .map-frame iframe{position:absolute;inset:0}
+@media(max-width:1023px){.map-to-footer .location-info{margin-bottom:0}}
+@media(max-width:799px){.map-to-footer .map-frame{flex-basis:var(--map-height-mobile,270px)}}
