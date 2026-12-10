@@ -159,7 +159,7 @@ class SiteController
                 ->concat($otherPosts)->unique('slug')->take(3);
         }
 
-        return view($record->type === 'post' ? 'site.blog-detail' : 'site.detail', [
+        return view(match ($record->type) { 'post' => 'site.blog-detail', 'product' => 'site.product-detail', default => 'site.detail' }, [
             'site' => $site, 'record' => $record, 'related' => $related, 'noindex' => $noindex, 'schema' => $schema,
             'relatedContent' => $relatedContent ?? collect(), 'relatedPosts' => $relatedPosts ?? collect(),
             'title' => $record->label(), 'description' => $schema['description'],

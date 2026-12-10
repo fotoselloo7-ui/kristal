@@ -10,7 +10,7 @@
     <div class="blog-card-content">
         @include('site.blog-meta')
         <h3><a href="{{ $postUrl }}">{{ $post->label() }}</a></h3>
-        @if($post->excerpt)<p class="blog-card-excerpt">{{ $post->excerpt }}</p>@endif
+        @if(($showExcerpt ?? true) && $post->excerpt)<p class="blog-card-excerpt">{{ $post->excerpt }}</p>@endif
         <a class="blog-card-more" href="{{ $postUrl }}" aria-label="{{ $site->text('blog_more') }} · {{ $post->label() }}">
             {{ $site->text('blog_more') }} <x-site-icon name="arrow-right" />
         </a>

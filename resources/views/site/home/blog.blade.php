@@ -5,7 +5,7 @@
         @if($posts->isNotEmpty())
             <div class="blog-grid">
                 @foreach($posts as $post)
-                    @include('site.blog-card')
+                    @include('site.blog-card', ['showExcerpt' => false])
                 @endforeach
             </div>
         @else

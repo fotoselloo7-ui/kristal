@@ -33,3 +33,8 @@ Yönetim paneli revizyonlarında [design/ADMIN-DESIGN.md](design/ADMIN-DESIGN.md
 - Onaylı ana sayfa bölüm sırası, görseller, kartlar, tipografi ve masaüstü gridleri korunur. Header kaydırma sırasında üstte kalır; mobilde 799 px ve altında mevcut menüye ek olarak Ana Sayfa, Hizmetler, Ürünler, Blog ve Teklif Al alt sekmeleri görünür. Yalnız mevcut ve dilde yayımlanan bağlantılar kullanılır; blog yoksa sekme gizlenir.
 - Aktif sekme marka vurgu rengiyle işaretlenir. Alt çubuk için güvenli alan ve footer boşluğu ayrılır. Çerez bildirimi çubuğun üstünde kalır, form alanı odaklandığında çubuk gizlenir. Mevcut menü ve bağlantılar JavaScript kapalıyken çalışmaya devam eder. PWA veya çevrimdışı destek iddiası yoktur.
 - Mobil dokunma hedefleri ve bölüm sonu butonları okunabilir olmalı. PHP ve GitHub Pages ortak CSS/JS dosyaları eşleşir. Admin teması ve iş kuralları bu değişiklikten bağımsızdır.
+
+## Ziyaretçi detayları ve mobil gezinme (10 Aralık 2026)
+- Ana sayfa blog kartlarında makale özeti gösterilmez; kategori, tarih, başlık, kapak ve devam bağlantısı korunur. Blog liste ve ilgili yazı kartlarında özetler kalır.
+- Mobil alt menü kenarlardan boşluklu, yuvarlatılmış dock olarak görünür; eşit ikon yuvaları, aktif sekme ve teklif vurgusu, güvenli alan, form ve çerez davranışı korunur.
+- Blog detaylarında başlık/kapak vitrini, okunabilir makale paneli, içindekiler, tablo ve SSS tasarımı kullanılır. İçerik ve SEO verileri değiştirilmez. Ürün detayları ayrı ürün vitrini, teklif ve ürün listesi bağlantıları, mevcut teknik bilgiler ve ilgili ürünler içerir. Eksik teknik değerler uydurulmaz; boş bölümler gösterilmez. Dar ekranlar tek kolona döner. PHP ve statik ön izleme ortak varlıkları eşit tutulur. Diğer sayfalar ve admin paneli korunur.
