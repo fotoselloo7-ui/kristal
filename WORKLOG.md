@@ -46,3 +46,5 @@
 - Paket dört parça olarak yüklendi, özetleri doğrulandı, belge kökü dışında açıldı. Özgün `.htaccess` `.hosting-original/` içinde saklandı.
 - Parolalar için `deploy/server-setup.sh` eklendi; yerelde sahte `uapi`/`crontab` ile iki kez koşturuldu. Sunucuda ilk soruda bekliyor.
 - Lisans etkinleşene kadar ziyaretçi sayfaları kapalı kalır; kontrol atlatılmadı.
+
+- Kullanıcının isteğiyle betik yürütüldü: `intl` eklendi, veritabanı (parola sunucuda üretildi), `.env`, tablolar ve 10 taslak yazı hazır. `/admin/login` 200, ziyaretçi sayfaları lisans olmadığı için 503, HTTP → HTTPS 301.

@@ -91,6 +91,10 @@ original="$APP/.hosting-original/htaccess"
 if [ -f "$original" ] && ! grep -q 'cPanel-generated' public/.htaccess; then
     { echo; cat "$original"; } >> public/.htaccess
 fi
+if ! grep -q 'R=301' public/.htaccess; then
+    printf '<IfModule mod_rewrite.c>\n    RewriteEngine On\n    RewriteCond %%{HTTPS} !=on\n    RewriteCond %%{REQUEST_URI} !^/\\.well-known/\n    RewriteRule ^ https://%%{HTTP_HOST}%%{REQUEST_URI} [R=301,L]\n</IfModule>\n\n' | cat - public/.htaccess > public/.htaccess.new
+    mv public/.htaccess.new public/.htaccess
+fi
 "$PHP" artisan view:cache
 
 say "Yönetici hesabı"
