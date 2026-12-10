@@ -179,6 +179,29 @@ $accepted = $panel(['confirmed' => true] + $entry)->errors()->isEmpty() && Custo
 check($rejected && $accepted && GoogleReviews::settings()['source'] === 'manual', 'Panel saves a published comment only with the permission confirmation');
 auth()->logout();
 
+// The server setup creates the account with hidden, twice-typed input and the same 12-character rule.
+$answers = new ArrayObject;
+$app->bind(Illuminate\Console\OutputStyle::class, fn ($app, array $given) => new class($given['input'], $given['output'], $answers) extends Illuminate\Console\OutputStyle {
+    public function __construct($input, $output, private ArrayObject $answers) { parent::__construct($input, $output); }
+
+    public function askQuestion(Symfony\Component\Console\Question\Question $question): mixed
+    {
+        $next = $this->answers->offsetGet(0);
+        $this->answers->exchangeArray(array_slice($this->answers->getArrayCopy(), 1));
+
+        return $next;
+    }
+});
+$make = function (string $first, string $second) use ($answers): int {
+    $answers->exchangeArray([$first, $second]);
+
+    return Artisan::call('kristal:admin', ['--name' => 'Server Admin', '--email' => 'server@example.test']);
+};
+$secret = bin2hex(random_bytes(9));
+check($make('Short2025-', 'Short2025-') === 1 && $make($secret, $secret.'x') === 1 && $make($secret, $secret) === 0
+    && App\Models\User::where('email', 'server@example.test')->value('is_admin'), 'Setup command refuses short or mismatched passwords');
+$app->offsetUnset(Illuminate\Console\OutputStyle::class);
+
 // Long-form pages, preselection and the content import.
 $service = $call('/hizmetler/soklama')->getContent();
 check(substr_count($service, '<h1') === 1 && str_contains($service, '"@type":"FAQPage"') && str_contains($service, '"@type":"Service"')

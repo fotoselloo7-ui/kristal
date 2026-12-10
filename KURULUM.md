@@ -31,6 +31,16 @@ cPanel ana alan adı belge kökünü panelden değiştirtmiyorsa eşlemeyi hosti
 5. HTTPS üzerinden `/kurulum` ekranına gidip düz metin kurulum koduyla ilk yöneticiyi oluşturun. Kurulum başarılı olunca ekran kapanır. `KRISTAL_INSTALL_ENABLED=false` yapın ve özet değerini silin. Temiz pakette yapılandırma önbelleği bulunmaz. Sonradan önbellek kullandıysanız ayar değişikliklerinden sonra `php artisan config:cache` çalıştırın.
 6. Yönetici olarak `/admin` paneline girin, TOTP'yi kurun ve kurtarma kodlarını özel olarak saklayın. SMTP ayarlarını kaydedip yetkili bir test adresine gönderim kontrolü yapın. TOTP'nin tüm yetkili hesaplara zorunlu kılınması için `KRISTAL_REQUIRE_TOTP=true` kullanın.
 
+## cPanel Terminal ile kurulum
+
+Paketi proje dizinine açtıktan sonra 2–5. adımların yerine tek komut yeterlidir:
+
+```sh
+bash deploy/server-setup.sh kristalgroups.com info@kristalgroups.com
+```
+
+Betik veritabanını ve `.env` dosyasını oluşturur, tabloları kurar, tek yöneticiyi açar ve cron satırını ekler. Parolaları gizli satırlara siz yazarsınız; yönetici parolası en az 12 karakterdir. Lisans yine panelden etkinleştirilir.
+
 ## Lisans ve yayına alma
 
 NetVera operatörü ürün kodunu doğruladığında `NETVERA_LICENSE_PRODUCT` alanına girin. Üretimde kamu sayfalarının açılması için **Lisans Yönetimi** ekranından bu alan adına ait lisansı etkinleştirin. Yönetim ekranları lisans kurtarması için erişilebilir kalır. Cron komutunda cPanel'in doğru PHP yolu ile proje kökünü kullanın. HTTPS, canonical alan adı, hedef yönlendirmeler, SMTP ve yedekten dönüşü hostingde sınayın.

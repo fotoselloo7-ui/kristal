@@ -13,7 +13,7 @@ final class CpanelPackage
     private const DIRECTORIES = ['app', 'config', 'database/migrations', 'database/seeders', 'lang', 'resources/views', 'routes', 'public/site'];
     private const FILES = [
         '.env.example', 'artisan', 'bootstrap/app.php', 'bootstrap/providers.php', 'composer.json', 'composer.lock',
-        'deploy/install.sql', 'deploy/README.md', 'KURULUM.md', 'ADMIN-KULLANIM.md', 'CHANGELOG.md', 'public/.htaccess', 'public/index.php',
+        'deploy/install.sql', 'deploy/server-setup.sh', 'deploy/README.md', 'KURULUM.md', 'ADMIN-KULLANIM.md', 'CHANGELOG.md', 'public/.htaccess', 'public/index.php',
         'public/css/kristal/admin.css',
     ];
     private const WRITABLE = [
