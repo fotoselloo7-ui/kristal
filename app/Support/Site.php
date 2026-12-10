@@ -109,6 +109,11 @@ final class Site
 
     public function asset(string $path): string
     {
+        // Stylesheets and scripts are cached for a week; the file time shows an update at once.
+        if (! $this->preview && preg_match('/\.(css|js)$/', $path) && is_file(public_path($path))) {
+            return asset($path).'?v='.filemtime(public_path($path));
+        }
+
         return $this->preview ? $this->prefix().$path : asset($path);
     }
 
