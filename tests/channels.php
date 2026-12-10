@@ -124,6 +124,16 @@ config(['mail.default' => 'log']);
 check(InquiryNotifier::send($failed->fresh(), false) === 'not_configured', 'The log mailer is never reported as sent');
 config(['mail.default' => 'array']);
 
+// The confirmation to the visitor goes out only when it is switched on in the panel.
+SiteSetting::updateOrCreate(['key' => 'smtp'], ['value' => ['send_receipt' => true]]);
+Mail::mailer()->getSymfonyTransport()->flush();
+$call('/teklif', 'POST', ['email' => 'visitor@example.test'] + $valid);
+$sent = Mail::mailer()->getSymfonyTransport()->messages();
+$last = $sent->last()?->getOriginalMessage();
+check($sent->count() === 2 && $last->getTo()[0]->getAddress() === 'visitor@example.test'
+    && str_contains($last->getHtmlBody(), 'Saygılarımızla') && str_contains($last->getHtmlBody(), 'wa.me'), 'The visitor receives a signed confirmation when it is enabled');
+SiteSetting::where('key', 'smtp')->delete();
+
 // Map validation.
 SiteSetting::updateOrCreate(['key' => MapSettings::KEY], ['value' => ['embed_url' => 'https://evil.example/embed', 'business_url' => 'javascript:alert(1)']]);
 $map = MapSettings::current();
