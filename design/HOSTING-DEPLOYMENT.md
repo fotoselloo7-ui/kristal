@@ -4,12 +4,12 @@
 
 | Alan | Durum |
 |---|---|
-| Alan adı | `kristalgroups.com` · tescilli, **DNS çözümlenmiyor** (bkz. [SMTP-VERIFICATION.md](SMTP-VERIFICATION.md)) |
-| Hosting / cPanel erişimi | Verilmedi. Sunucuda hiçbir işlem yapılmadı. |
+| Alan adı | `kristalgroups.com` hosting paketine tanımlandı, DNS çözümleniyor |
+| Hosting / cPanel | TürkTicaret cPanel. Alan adı ve alt alan adı ekleme yalnız müşteri panelinden yapılabiliyor. Yalnız bu alan adına ait öğelere dokunulur. |
 | PHP sürümü (sunucu) | Doğrulanmadı. 8.3 veya üzeri gerekir. |
-| Uygulama yolu | Öneri `/home/HESAP/apps/kristal`, belge kökü `.../public` |
+| Uygulama yolu | `/home/HESAP/kristalgroups.com`, belge kökü `.../kristalgroups.com/public` (oluşturuldu, uygulama yüklenmedi) |
 | Veritabanı | Oluşturulmadı |
-| SSL | Doğrulanmadı |
+| SSL | `https://kristalgroups.com` geçerli sertifikayla yanıt veriyor; yanıt 404, çünkü site yüklenmedi. HTTP → HTTPS yönlendirmesi kapalı. |
 | Cron | Kurulmadı. `*/15 * * * * /PHP/YOLU /home/HESAP/apps/kristal/artisan schedule:run` |
 | SMTP | Sınanmadı |
 | Lisans | `netvera-corporate-cms` ürün kodu merkezde doğrulanmadı; anahtar verilmedi |
@@ -22,7 +22,7 @@ Eski WordPress sitesinin şu an nerede barındığı bu denetimde belirlenemedi.
 
 ## 1. Staging
 
-1. DNS düzeldikten sonra `test.kristalgroups.com` alt alan adı, ayrı veritabanı ve ayrı kullanıcı açın.
+1. TürkTicaret müşteri panelinden `test.kristalgroups.com` alt alan adı, cPanel'den ayrı veritabanı ve ayrı kullanıcı açın.
 2. cPanel **Directory Privacy** ile parola koruması ekleyin. `.env`: `APP_ENV=production`, `APP_DEBUG=false`, `KRISTAL_INDEXING=false`, `SESSION_SECURE_COOKIE=true`.
 3. Gerçek müşteri kaydı ve canlı sırları taşımayın. [KURULUM.md](../KURULUM.md) adımlarıyla kurun.
 4. Kontrol listesi: form kaydı, SMTP, harita, yönetim girişi ve TOTP, lisans, cron, `storage:link`, 404 ve HTTPS yönlendirmesi.
@@ -41,4 +41,4 @@ Belge kökünü veya DNS A kaydını eski değerine alın. Yeni sürümdeki tale
 
 ## Sizden gerekenler
 
-Hosting sağlayıcısı ve cPanel oturumu (parolayı sohbete yazmayın, tarayıcıda siz girin), alan adı DNS paneli, e-posta kutusu, lisans anahtarı ve ürün kodu onayı, istenirse Google API anahtarı, onaylı yasal metinler.
+Kurulum onayı, açık hosting oturumu (parolayı sohbete yazmayın, tarayıcıda siz girin), e-posta kutusu, lisans anahtarı ve ürün kodu onayı, istenirse Google API anahtarı, onaylı yasal metinler.

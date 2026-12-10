@@ -16,9 +16,9 @@ Uygulama ve statik ön izleme güncellendi. **Canlıya alma yapılmadı.**
 
 | Konu | Durum |
 |---|---|
-| Alan adı | `kristalgroups.com` DNS çözümlenmiyor; ad sunucusunda bölge tanımlı görünmüyor. |
-| E-posta | Gerçek gönderim sınanmadı: [SMTP durumu](design/SMTP-VERIFICATION.md) |
-| Hosting ve staging | Erişim verilmedi: [yayın planı](design/HOSTING-DEPLOYMENT.md) |
+| Alan adı | `kristalgroups.com` hosting paketine tanımlandı; DNS ve HTTPS yanıt veriyor, site yüklenmedi (404). |
+| E-posta | `info@kristalgroups.com` kutusu açılmadı; gönderim sınanmadı: [SMTP durumu](design/SMTP-VERIFICATION.md) |
+| Hosting ve staging | Uygulama yüklenmedi, staging kurulmadı: [yayın planı](design/HOSTING-DEPLOYMENT.md) |
 | Google yorumları | API anahtarı ve Place ID bekliyor: [entegrasyon](design/GOOGLE-INTEGRATION.md) |
 | Lisans | Ürün kodu doğrulaması ve anahtar bekliyor |
 | Metin uzunluğu | Başlık ve tablolar hariç hizmet sayfaları 600–970, ürünler 520–580, uygulamalar 150–170 kelime; hedefin altında |

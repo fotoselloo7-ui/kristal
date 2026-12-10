@@ -30,3 +30,9 @@
 ### Yayın hazırlığı
 - `kristalgroups.com` DNS `SERVFAIL`; RDAP kaydı etkin, ad sunucusu sorguyu reddediyor. Hiçbir DNS kaydı değiştirilmedi.
 - Hosting oturumu verilmediği için staging ve canlı işlem yapılmadı.
+
+### DNS düzeltmesi (kullanıcının açtığı oturumlarla)
+- Neden: `kristalgroups.com` hosting paketine tanımlı değildi, bu yüzden DNS bölgesi yoktu.
+- cPanel'den ekleme sağlayıcı politikasıyla reddedildi; kullanıcı onayıyla TürkTicaret müşteri panelinden eklendi (belge kökü `kristalgroups.com/public`).
+- Sonrasında A, MX ve SPF kayıtları genel DNS sunucularından okundu; HTTPS geçerli sertifikayla 404 döndü.
+- Diğer alan adlarına ve posta kutularına dokunulmadı. Uygulama yüklenmedi.

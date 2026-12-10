@@ -2,19 +2,18 @@
 
 ## Sonuç: gerçek gönderim SINANMADI
 
-- `kristalgroups.com` için `8.8.8.8` ve `1.1.1.1` DNS sunucuları `SERVFAIL` döndürdü; A, MX, TXT (SPF), DMARC ve DKIM kaydı okunamadı.
-- `.com` kayıt otoritesi (RDAP): alan adı etkin, tescil 13.11.2026, bitiş 13.11.2027, son değişiklik 09.12.2026, ad sunucuları `NS1-3.TURKTICARET.NET`.
-- `ns1.turkticaret.net` alan adı sorgusunu reddediyor (`Query refused`): ad sunucusunda bölge tanımlı görünmüyor.
-- Sonuç: bu haliyle `info@kristalgroups.com` e-posta alamaz ve site alan adından açılmaz. DNS veya posta kaydı değiştirilmedi.
+- DNS sorunu giderildi: alan adı hosting paketine tanımlı değildi. TürkTicaret müşteri panelinden eklendi; ad sunucuları değiştirilmedi.
+- Eklemeden sonra `8.8.8.8` ve `1.1.1.1` ile okunanlar: A kaydı hosting sunucusu, MX `10 mx.turkticaret.net`, SPF `v=spf1 include:_spf.turkticaret.net ~all`, `mail` alt adı TürkTicaret webmail.
+- DMARC kaydı yok. DKIM için yalnız `default` seçicisi sorgulandı ve kayıt bulunmadı; sağlayıcının kullandığı seçici doğrulanmadı.
+- `info@kristalgroups.com` kutusu henüz açılmadı. E-posta alınamaz ve gönderim sınanamaz.
 
 ## Yapılması gerekenler
 
-1. Alan adı panelinde (TürkTicaret) DNS bölgesini oluşturun veya ad sunucularını hosting sağlayıcısının verdiklerine yönlendirin.
-2. cPanel → **Email Accounts** içinde `info@kristalgroups.com` kutusunu açın.
-3. cPanel → **Email Deliverability** ekranında SPF, DKIM ve MX durumunu "Valid" yapın; DMARC kaydı ekleyin. [Kılavuz](https://docs.cpanel.net/cpanel/email/email-deliverability-in-cpanel/)
-4. cPanel → **Connect Devices** ekranındaki sunucu, port ve güvenlik türünü aynen alın. [Kılavuz](https://docs.cpanel.net/cpanel/email/set-up-mail-client/) Değer tahmin etmeyin.
-5. Panel → **SMTP Ayarları**: değerleri ve parolayı siz girin. Sertifika doğrulaması açık kalır.
-6. **SMTP test iletisi gönder**, ardından sitedeki formdan gerçek bir teklif gönderin. Kutuda konu `[Kristal Group] Yeni Teklif Talebi – KG-XXXXXXXX`, yanıt adresi ziyaretçi olmalı. SPF/DKIM/DMARC sonucunu iletinin başlıklarından kontrol edin.
+1. TürkTicaret → **E-posta İşlemleri → Kurumsal E-posta Yönetimi** içinde `info@kristalgroups.com` kutusunu açın. Parolayı siz belirleyin.
+2. Aynı ekrandaki DNS uyarısını ve **Kurulum** yönergesini kontrol edin; DKIM ve DMARC kayıtlarını sağlayıcının verdiği değerlerle ekleyin.
+3. Sunucu, port ve güvenlik türünü **E-posta Kurulumu** ekranından aynen alın. Değer tahmin etmeyin.
+4. Panel → **SMTP Ayarları**: değerleri ve parolayı siz girin. Sertifika doğrulaması açık kalır.
+5. **SMTP test iletisi gönder**, ardından sitedeki formdan gerçek bir teklif gönderin. Kutuda konu `[Kristal Group] Yeni Teklif Talebi – KG-XXXXXXXX`, yanıt adresi ziyaretçi olmalı. SPF/DKIM/DMARC sonucunu iletinin başlıklarından kontrol edin.
 
 ## Yerelde doğrulananlar
 
