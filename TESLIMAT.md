@@ -16,7 +16,7 @@ Uygulama ve statik ön izleme güncellendi. **Canlıya alma yapılmadı.**
 
 | Konu | Durum |
 |---|---|
-| Alan adı | `kristalgroups.com` hosting paketine tanımlandı; DNS ve HTTPS yanıt veriyor, site yüklenmedi (404). |
+| Alan adı | `kristalgroups.com` hosting paketine tanımlandı; DNS ve HTTPS yanıt veriyor; dosyalar sunucuda, veritabanı ve yönetici kurulumu bekliyor. |
 | E-posta | `info@kristalgroups.com` kutusu açılmadı; gönderim sınanmadı: [SMTP durumu](design/SMTP-VERIFICATION.md) |
 | Hosting ve staging | Uygulama yüklenmedi, staging kurulmadı: [yayın planı](design/HOSTING-DEPLOYMENT.md) |
 | Müşteri yorumları | Panelden gerçek yorum girilip yayımlanır; hiç yorum eklenmedi. Google seçeneği için API anahtarı ve Place ID bekliyor: [entegrasyon](design/GOOGLE-INTEGRATION.md) |

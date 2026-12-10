@@ -41,3 +41,8 @@
 - Görsellerdeki "temsili" etiketleri ve paneldeki ilgili anahtar kaldırıldı.
 - Uydurma yorum eklenmedi (tüketiciyi yanıltır). Panelden gerçek müşteri yorumu girme ve Google ile kaynak seçme eklendi; yorum bölümü başlığı tarafsız yapıldı.
 - Testler: `smoke`, `blog`, `channels` geçti.
+
+### Sunucuya yükleme
+- Paket dört parça olarak yüklendi, özetleri doğrulandı, belge kökü dışında açıldı. Özgün `.htaccess` `.hosting-original/` içinde saklandı.
+- Parolalar için `deploy/server-setup.sh` eklendi; yerelde sahte `uapi`/`crontab` ile iki kez koşturuldu. Sunucuda ilk soruda bekliyor.
+- Lisans etkinleşene kadar ziyaretçi sayfaları kapalı kalır; kontrol atlatılmadı.
