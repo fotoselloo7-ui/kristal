@@ -55,6 +55,7 @@ Artisan::command('kristal:preview', function () {
     foreach (['/iletisim', '/teklif'] as $path) {
         $write($index($path), SiteController::contactView(new Site(preview: true, path: $path)));
     }
+    $write($index('/destek'), SiteController::supportView(new Site(preview: true, path: '/destek')));
     $write($index('/site-haritasi'), SiteController::directoryView(new Site(preview: true, path: '/site-haritasi')));
     $write($docs.'/404.html', view('errors.404', ['site' => new Site(preview: true, path: '/404')]));
     $this->info('Statik ön izleme güncellendi.');

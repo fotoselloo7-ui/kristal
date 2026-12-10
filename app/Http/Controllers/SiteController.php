@@ -248,6 +248,23 @@ class SiteController
         ]);
     }
 
+    public function support(): View
+    {
+        return self::supportView(new Site(path: '/destek'));
+    }
+
+    public static function supportView(Site $site): View
+    {
+        $title = 'Teknik Destek';
+
+        return view('site.support', [
+            'site' => $site, 'title' => $title,
+            'schema' => ['@context' => 'https://schema.org', '@type' => 'WebPage', 'name' => $title, 'url' => $site->seoLink($site->path)],
+            'breadcrumbs' => SiteSeo::breadcrumbs($site, $title),
+            'description' => 'Soğutma sisteminizle ilgili arıza, bakım veya teknik sorularınızı bize iletin.',
+        ]);
+    }
+
     public static function directoryView(Site $site): View
     {
         $title = $site->text('search_map');

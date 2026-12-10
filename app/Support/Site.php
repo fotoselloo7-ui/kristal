@@ -217,6 +217,9 @@ final class Site
         if ($this->locale === 'tr' || ! empty($this->language['forms'])) {
             $pages->put('/iletisim', null)->put('/teklif', null);
         }
+        if ($this->locale === 'tr') {
+            $pages->put('/destek', null);
+        }
         foreach (config('kristal.collections') as $type => [$slug]) {
             if ($this->locale === 'tr' || $this->records($type)->isNotEmpty() || $this->records($type.'-category')->isNotEmpty()) {
                 $pages->put('/'.$slug, null);

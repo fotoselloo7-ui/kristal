@@ -15,6 +15,7 @@
             <li><a class="text-link" href="{{ $site->link('/iletisim') }}">{{ $site->text('search_contact') }}</a></li>
             <li><a class="text-link" href="{{ $site->link('/teklif') }}">{{ $site->text('search_quote') }}</a></li>
             @endif
+            @if($site->locale === 'tr')<li><a class="text-link" href="{{ $site->link('/destek') }}">Teknik Destek</a></li>@endif
         </ul>
     </div>
 </div>

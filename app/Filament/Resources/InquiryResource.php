@@ -68,10 +68,10 @@ class InquiryResource extends Resource
         return $table->columns([
             TextColumn::make('name')->label('Gönderen')->searchable(),
             TextColumn::make('reference')->label('Talep numarası')->searchable(),
-            TextColumn::make('kind')->label('Tür')->visible(static::KIND === null)->formatStateUsing(fn ($state) => $state === 'quote' ? 'Teklif' : 'Mesaj'),
+            TextColumn::make('kind')->label('Tür')->visible(static::KIND === null)->formatStateUsing(fn ($state) => Inquiry::KINDS[$state] ?? $state),
             TextColumn::make('subject')->label('Konu')->limit(60)->searchable(),
             TextColumn::make('status')->label('Durum')->badge()->color(fn ($state) => match ($state) {
-                'new' => 'primary', 'approved', 'closed' => 'success', 'rejected' => 'danger', default => 'warning',
+                'new' => 'primary', 'approved', 'answered', 'closed' => 'success', 'rejected' => 'danger', default => 'warning',
             })->formatStateUsing(fn ($state, Inquiry $record) => $record->statuses()[$state] ?? $state),
             TextColumn::make('source')->label('Kaynak')->formatStateUsing(fn ($state) => Inquiry::SOURCES[$state] ?? $state)->placeholder('—')->toggleable(),
             TextColumn::make('notification_status')->label('E-posta')->badge()->placeholder('—')
@@ -79,11 +79,11 @@ class InquiryResource extends Resource
                 ->formatStateUsing(fn ($state) => Inquiry::NOTIFICATIONS[$state] ?? $state),
             TextColumn::make('created_at')->label('Tarih')->dateTime('d.m.Y H:i')->timezone('Europe/Istanbul')->sortable(),
         ])->defaultSort('created_at', 'desc')->filters([
-            SelectFilter::make('kind')->label('Tür')->visible(static::KIND === null)->options(['quote' => 'Teklif', 'message' => 'Mesaj']),
-            SelectFilter::make('status')->label('Durum')->options(static::KIND === 'message' ? Inquiry::STATUSES : Inquiry::QUOTE_STATUSES),
+            SelectFilter::make('kind')->label('Tür')->visible(static::KIND === null)->options(Inquiry::KINDS),
+            SelectFilter::make('status')->label('Durum')->options(in_array(static::KIND, ['message', 'support'], true) ? Inquiry::STATUSES : Inquiry::QUOTE_STATUSES),
         ])->recordActions([
             EditAction::make()->label('Ayrıntılar')->icon('heroicon-o-eye')->modalWidth(Width::FourExtraLarge)
-                ->modalHeading(fn (Inquiry $record) => $record->kind === 'quote' ? 'Teklif ayrıntıları' : 'İletişim mesajı')
+                ->modalHeading(fn (Inquiry $record) => match ($record->kind) { 'quote' => 'Teklif ayrıntıları', 'support' => 'Destek talebi', default => 'İletişim mesajı' })
                 ->using(function (Inquiry $record, array $data): Inquiry {
                 return DB::transaction(function () use ($record, $data): Inquiry {
                     $current = Inquiry::query()->lockForUpdate()->findOrFail($record->id);
@@ -101,6 +101,29 @@ class InquiryResource extends Resource
                     return $current;
                 });
             }),
+            Action::make('reply')->label('Yanıtla')->icon('heroicon-o-paper-airplane')
+                ->visible(fn (Inquiry $record) => filled($record->email) && auth()->user()?->can('update', $record))
+                ->modalHeading(fn (Inquiry $record) => 'Yanıt · '.$record->reference)
+                ->modalDescription(fn (Inquiry $record) => 'Yanıtınız '.$record->email.' adresine imzalı e-posta olarak gönderilir.')
+                ->modalSubmitActionLabel('Yanıtı gönder')
+                ->schema([Textarea::make('body')->label('Yanıtınız')->required()->maxLength(5000)->rows(8)])
+                ->action(function (Inquiry $record, array $data, Action $action): void {
+                    abort_unless(auth()->user()?->can('update', $record), 403);
+                    $status = null;
+                    RateLimiter::attempt('kristal-reply:'.$record->id, 3, function () use ($record, $data, &$status): void {
+                        $status = InquiryNotifier::reply($record->fresh(), $data['body'], auth()->id());
+                    }, 60);
+                    match ($status) {
+                        'sent' => Notification::make()->title('Yanıt müşteriye e-posta ile gönderildi.')->success()->send(),
+                        'not_configured' => Notification::make()->title('SMTP ayarları henüz etkin değil.')->warning()->send(),
+                        'no_email' => Notification::make()->title('Bu talepte geçerli bir e-posta adresi yok.')->warning()->send(),
+                        null => Notification::make()->title('Bir dakika sonra tekrar deneyin.')->warning()->send(),
+                        default => Notification::make()->title('Yanıt gönderilemedi. Yazdığınız metin korunuyor; SMTP ayarlarını kontrol edin.')->danger()->send(),
+                    };
+                    if ($status !== 'sent') {
+                        $action->halt();
+                    }
+                }),
             Action::make('resend')->label('Yeniden gönder')->icon('heroicon-o-arrow-path')->color('warning')
                 ->requiresConfirmation()->modalDescription('Bildirim e-postası aynı kayıt için yeniden gönderilir. Yeni talep oluşturulmaz.')
                 ->visible(fn (Inquiry $record) => $record->notification_status !== 'sent' && auth()->user()?->can('update', $record))

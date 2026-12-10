@@ -1,6 +1,6 @@
 @extends('mail.layout')
 @section('body')
-<h1 style="margin:0 0 16px;font-size:19px;color:#081521;">{{ $inquiry->kind === 'quote' ? 'Yeni teklif talebi' : 'Yeni iletişim mesajı' }}</h1>
+<h1 style="margin:0 0 16px;font-size:19px;color:#081521;">{{ $inquiry->heading() }}</h1>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;font-size:14px;">
 @foreach($rows as $label => $value)
 <tr>

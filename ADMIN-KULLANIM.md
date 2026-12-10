@@ -28,6 +28,15 @@ Editör içerikleri ve medya kütüphanesini yönetebilir. Kullanıcılar, marka
 
 Hazır editoryal yazıları `php artisan kristal:blog-import` ile taslak olarak ekleyin. Blog Yönetimi'nde metin içi görselleri, karşılaştırma tablosunu, kaynakları, ilgili ürünleri ve paylaşım verilerini düzenleyebilirsiniz. Onayladığınız yazıları panelden yayımlayın. Aktarım, mevcut yazıları ve düzenlemeleri korur. `--publish-demo` seçeneği yalnız yerel ve test ortamlarında çalışır.
 
+## Destek talepleri ve yanıtlama
+
+- Ziyaretçiler **kristalgroups.com/destek** sayfasından destek talebi açar. E-posta ve konu zorunludur.
+- Talep gelince bildirim adresine e-posta gider. **Sistem Maili > Onay e-postası** açıksa ziyaretçiye de "talebiniz alındı" iletisi gider.
+- **Destek Talepleri**, **Teklif Talepleri** ve **İletişim Mesajları** listelerinde **Yanıtla** düğmesine basıp metni yazın. Yanıt, imzanızla birlikte müşteriye e-posta olarak gider.
+- Yalnız posta sunucusunun kabul ettiği yanıt kaydedilir; **Ayrıntılar** penceresinde "Gönderilen yanıtlar" altında görünür. Destek ve mesaj kayıtları "Yanıtlandı", yeni teklifler "Müşteriyle İletişime Geçildi" olur.
+- E-posta adresi olmayan kayıtlarda **Yanıtla** görünmez; telefonla dönüş yapın.
+- Müşteri e-postanıza yanıt verirse ileti panele değil, bildirim adresinizin posta kutusuna düşer.
+
 ## İletişim, teklif ve SEO ekranları
 
 | Menü | İşlem |

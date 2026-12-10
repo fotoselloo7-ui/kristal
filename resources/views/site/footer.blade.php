@@ -11,6 +11,7 @@
                 @continue(! $site->canLink($item->meta['link'] ?? '/'))
                 <a href="{{ $site->link($item->meta['link'] ?? '/') }}"><x-site-icon name="chevron-right" />{{ $item->title }}</a>
             @endforeach
+            @if($site->locale === 'tr')<a href="{{ $site->link('/destek') }}"><x-site-icon name="chevron-right" />Teknik Destek</a>@endif
         </nav>
         <nav aria-label="{{ $site->locale === 'tr' ? 'Hizmet alanlarımız' : $site->text('footer_services') }}">
             <h2>{{ $site->text('footer_services') }}</h2>

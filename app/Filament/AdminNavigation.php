@@ -35,6 +35,7 @@ use App\Filament\Resources\ServiceResource;
 use App\Filament\Resources\SiteRedirectResource;
 use App\Filament\Resources\SiteSettingResource;
 use App\Filament\Resources\SlideResource;
+use App\Filament\Resources\SupportInquiryResource;
 use App\Filament\Resources\UserResource;
 use Filament\Navigation\NavigationBuilder;
 use Filament\Navigation\NavigationGroup;
@@ -66,6 +67,7 @@ final class AdminNavigation
             self::group('Müşteri Yönetimi', self::items([
                 QuoteInquiryResource::class => ['Teklif Talepleri', 'document-currency-dollar'],
                 MessageInquiryResource::class => ['İletişim Mesajları', 'envelope'],
+                SupportInquiryResource::class => ['Destek Talepleri', 'lifebuoy'],
             ])),
             self::group('İçerik Yönetimi', self::items([
                 HomeSectionResource::class => ['Ana Sayfa Yönetimi', 'home'],

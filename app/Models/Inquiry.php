@@ -15,14 +15,16 @@ class Inquiry extends Model
 
     public const SOURCES = [
         'home' => 'Ana sayfa', 'quote' => 'Teklif sayfası', 'product' => 'Ürün sayfası',
-        'service' => 'Hizmet sayfası', 'contact' => 'İletişim sayfası', 'other' => 'Diğer',
+        'service' => 'Hizmet sayfası', 'contact' => 'İletişim sayfası', 'support' => 'Destek sayfası', 'other' => 'Diğer',
     ];
 
     public const NOTIFICATIONS = [
         'sent' => 'E-posta gönderildi', 'failed' => 'Gönderim başarısız', 'not_configured' => 'SMTP bekleniyor',
     ];
 
-    public const STATUSES = ['new' => 'Yeni', 'in_progress' => 'İşlemde', 'closed' => 'Kapandı'];
+    public const STATUSES = ['new' => 'Yeni', 'in_progress' => 'İşlemde', 'answered' => 'Yanıtlandı', 'closed' => 'Kapandı'];
+
+    public const KINDS = ['quote' => 'Teklif', 'message' => 'Mesaj', 'support' => 'Destek'];
 
     public const QUOTE_STATUSES = [
         'new' => 'Yeni Talep', 'in_progress' => 'İnceleniyor', 'contacted' => 'Müşteriyle İletişime Geçildi',
@@ -32,7 +34,7 @@ class Inquiry extends Model
 
     protected function casts(): array
     {
-        return ['project' => 'array', 'attachments' => 'array', 'status_history' => 'array', 'notified_at' => 'datetime'];
+        return ['project' => 'array', 'attachments' => 'array', 'status_history' => 'array', 'replies' => 'array', 'notified_at' => 'datetime'];
     }
 
     protected static function booted(): void
@@ -51,6 +53,18 @@ class Inquiry extends Model
         } while (self::where('reference', $reference)->exists());
 
         return $reference;
+    }
+
+    /** Heading of the message sent to the company about this record. */
+    public function heading(): string
+    {
+        return match ($this->kind) { 'quote' => 'Yeni Teklif Talebi', 'support' => 'Yeni Destek Talebi', default => 'Yeni İletişim Mesajı' };
+    }
+
+    /** How the sender's own record is named in messages to them. */
+    public function noun(): string
+    {
+        return match ($this->kind) { 'quote' => 'teklif talebiniz', 'support' => 'destek talebiniz', default => 'mesajınız' };
     }
 
     public function statuses(): array

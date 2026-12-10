@@ -23,6 +23,7 @@ class InquiryController
         $site = $request->attributes->get('inquirySite');
         $kind = $request->route('kind');
         $quote = $kind === 'quote';
+        $support = $kind === 'support';
         $quoteSite = $quote ? ($site ?? new Site(path: '/teklif')) : null;
         $rules = [
             'name' => ['required', 'string', 'max:100'],
@@ -39,6 +40,12 @@ class InquiryController
             'name' => 'ad soyad', 'company' => 'firma', 'email' => 'e-posta', 'phone' => 'telefon',
             'subject' => 'konu', 'message' => 'mesaj', 'privacy' => 'bilgilendirme onayı',
         ];
+        if ($support) {
+            // Answers go by e-mail, so a support request needs an address and a subject.
+            $rules['email'] = ['required', 'email:rfc', 'max:254'];
+            $rules['phone'] = ['nullable', 'string', 'regex:/^\+?[0-9() .-]{7,25}$/', 'regex:/^(?:\D*\d){7,15}\D*$/'];
+            $rules['subject'] = ['required', 'string', 'max:150'];
+        }
         if ($quoteSite) {
             $rules += ProjectQuote::rules($quoteSite);
             $rules['subject'] = ['prohibited'];
@@ -51,7 +58,7 @@ class InquiryController
         // The homepage form returns to its own anchor; no visitor-supplied URL is followed.
         $fromHome = $quote && $request->input('source') === 'home';
         $return = fn (): string => $fromHome ? $quoteSite->link('/').'#teklif-formu'
-            : ($site instanceof Site ? $site->link($site->path) : ($quote ? $quoteSite->link('/teklif') : '/iletisim'));
+            : ($site instanceof Site ? $site->link($site->path) : ($quote ? $quoteSite->link('/teklif') : ($support ? '/destek' : '/iletisim')));
 
         try {
             $data = $quoteSite
@@ -70,6 +77,7 @@ class InquiryController
         }
 
         $source = match (true) {
+            $support => 'support',
             ! $quote => 'contact',
             $fromHome => 'home',
             filled($data['product'] ?? null) => 'product',

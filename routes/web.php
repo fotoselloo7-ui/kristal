@@ -28,6 +28,9 @@ Route::middleware(RequireSiteLicense::class)->group(function (): void {
         Route::post($path, [InquiryController::class, 'store'])->defaults('kind', $kind)->middleware('throttle:5,10,kristal-inquiry:');
     }
 
+    Route::get('/destek', [SiteController::class, 'support']);
+    Route::post('/destek', [InquiryController::class, 'store'])->defaults('kind', 'support')->middleware('throttle:5,10,kristal-inquiry:');
+
     foreach (config('kristal.collections') as $type => [$path]) {
         Route::get('/'.$path, [SiteController::class, 'collection'])->defaults('kind', $type);
         if (in_array($type, ['service', 'product'], true)) {

@@ -12,6 +12,8 @@
 - Ana sayfada harita footer'a kadar uzanır; altındaki düğmeler ve not kaldırıldı (İletişim sayfasında duruyor).
 - Panelde **E-posta İmzası**: giden e-postaların altında düzenlenebilir imza ve banner, webmail için kopyalanabilir imza.
 - Migrasyon `2026_12_10_000007`; `kristal:content-import` komutu.
+- **Teknik Destek** sayfası (`/destek`) ve panelde **Destek Talepleri**; talep gelince şirkete bildirim, ziyaretçiye onay e-postası.
+- Teklif, mesaj ve destek taleplerine panelden **Yanıtla**: yanıt imzalı e-posta ile müşteriye gider ve kayıtta saklanır. Migrasyon `2026_12_11_000008`.
 - Lisans merkezinin ayrıntıları iç `license` nesnesinde gönderdiği yanıt okunuyor; okunamayan yanıtın alan adları günlüğe yazılıyor.
 - Panelden müşteri yorumu ekleme ve yorum kaynağı seçimi (panel veya Google).
 - Görsellerdeki "temsili" etiketleri kaldırıldı.

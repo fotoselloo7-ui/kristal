@@ -26,6 +26,17 @@
         <h3>{{ $inquiry->subject ?: 'Mesaj' }}</h3>
         <p class="kristal-inquiry-message">{{ $inquiry->message ?: 'Mesaj eklenmemiş.' }}</p>
     </section>
+    @if($inquiry->replies)
+    <section class="kristal-inquiry-card">
+        <h3>Gönderilen yanıtlar</h3>
+        <ol class="kristal-admin-list">
+            @foreach($inquiry->replies as $reply)
+                <li><p class="kristal-inquiry-message">{{ $reply['body'] }}</p>
+                    <span>{{ \Illuminate\Support\Carbon::parse($reply['at'])->setTimezone('Europe/Istanbul')->format('d.m.Y H:i') }}</span></li>
+            @endforeach
+        </ol>
+    </section>
+    @endif
     @if($inquiry->kind === 'quote')
     <section class="kristal-inquiry-card">
     <h3>Proje bilgileri · {{ $inquiry->reference ?? 'KG-'.$inquiry->id }}</h3>

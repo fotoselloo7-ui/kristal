@@ -134,6 +134,61 @@ check($sent->count() === 2 && $last->getTo()[0]->getAddress() === 'visitor@examp
     && str_contains($last->getHtmlBody(), 'Saygılarımızla') && str_contains($last->getHtmlBody(), 'wa.me'), 'The visitor receives a signed confirmation when it is enabled');
 SiteSetting::where('key', 'smtp')->delete();
 
+// Support requests: own page, company notification, visitor confirmation.
+$page = $call('/destek')->getContent();
+check(substr_count($page, '<h1') === 1 && str_contains($page, 'Destek Talebi Oluşturun') && str_contains($page, 'name="email"'), 'Support page offers its own form');
+$support = ['name' => 'Destek Kişi', 'email' => 'destek@example.test', 'subject' => 'Soğuk oda arızası', 'message' => 'Evaporatör buz tutuyor, bakım istiyorum.', 'privacy' => '1'];
+$count = Inquiry::count();
+$call('/destek', 'POST', ['email' => '', 'phone' => '0541 225 10 07'] + $support);
+$call('/destek', 'POST', ['subject' => ''] + $support);
+check(Inquiry::count() === $count, 'A support request needs an e-mail address and a subject');
+SiteSetting::updateOrCreate(['key' => 'smtp'], ['value' => ['send_receipt' => true]]);
+Mail::mailer()->getSymfonyTransport()->flush();
+$response = $call('/destek', 'POST', $support);
+$ticket = Inquiry::latest('id')->firstOrFail();
+[$notice, $receipt] = Mail::mailer()->getSymfonyTransport()->messages()->map->getOriginalMessage()->values()->all();
+check($response->getStatusCode() === 302 && str_ends_with($response->headers->get('Location'), '/destek') && $ticket->kind === 'support' && $ticket->source === 'support' && $ticket->status === 'new', 'Support request is stored as its own kind');
+check(str_contains($notice->getSubject(), 'Yeni Destek Talebi – '.$ticket->reference) && str_contains($notice->getHtmlBody(), '/admin/destek-talepleri')
+    && $receipt->getTo()[0]->getAddress() === 'destek@example.test' && str_contains($receipt->getHtmlBody(), 'destek talebiniz'), 'Company and visitor are both told about the support request');
+
+// Answering from the panel mails the visitor and keeps the answer.
+Mail::mailer()->getSymfonyTransport()->flush();
+$answer = "Yarın saat 10:00'da ekibimiz gelecek.\n<b>Not</b>";
+check(InquiryNotifier::reply($ticket, $answer, 1) === 'sent', 'Answer is handed to the mail server');
+$reply = Mail::mailer()->getSymfonyTransport()->messages()->sole()->getOriginalMessage();
+$ticket->refresh();
+check($reply->getTo()[0]->getAddress() === 'destek@example.test' && $reply->getReplyTo()[0]->getAddress() === 'info@kristalgroups.com'
+    && str_contains($reply->getSubject(), 'Talebinize yanıt – '.$ticket->reference) && str_contains($reply->getHtmlBody(), '&lt;b&gt;Not')
+    && str_contains($reply->getHtmlBody(), 'wa.me') && str_contains((string) $reply->getTextBody(), 'ekibimiz gelecek'), 'The visitor receives the signed, escaped answer');
+check($ticket->status === 'answered' && $ticket->replies[0]['body'] === $answer && $ticket->replies[0]['user_id'] === 1, 'The answer and its status are recorded');
+$quote = Inquiry::where('kind', 'quote')->where('status', 'new')->whereNotNull('email')->latest('id')->firstOrFail();
+InquiryNotifier::reply($quote, 'Teklifiniz hazırlanıyor.', 1);
+$quote->refresh();
+check($quote->status === 'contacted' && collect($quote->status_history)->last()['status'] === 'contacted', 'Answering a quote moves it to contacted');
+SiteSetting::updateOrCreate(['key' => 'smtp'], ['value' => ['enabled' => true, 'scheme' => 'smtp', 'host' => '127.0.0.1', 'port' => 9, 'from' => 'info@kristalgroups.com']]);
+$unsent = InquiryNotifier::reply($ticket, 'Ulaşmayacak yanıt', 1);
+SiteSetting::where('key', 'smtp')->delete();
+config(['mail.default' => 'log']);
+$logged = InquiryNotifier::reply($ticket, 'Günlüğe düşecek yanıt', 1);
+config(['mail.default' => 'array']);
+$ticket->email = null;
+check($unsent === 'failed' && $logged === 'not_configured' && InquiryNotifier::reply($ticket, 'Adres yok', 1) === 'no_email'
+    && count($ticket->fresh()->replies) === 1, 'An answer that was not sent is never recorded as sent');
+$agent = new App\Models\User(['name' => 'Fixture Agent', 'email' => 'agent@example.test', 'password' => bin2hex(random_bytes(12))]);
+$agent->is_admin = true;
+$agent->save();
+$app['cache']->flush();
+Filament\Facades\Filament::setCurrentPanel('admin');
+$desk = fn () => Livewire\Livewire::actingAs($agent)->test(App\Filament\Resources\InquiryResource\Pages\ManageSupport::class);
+$answerFromPanel = fn (string $body) => $desk()->call('mountAction', 'reply', [], ['table' => true, 'recordKey' => (string) $ticket->id])
+    ->set('mountedActions.0.data.body', $body)->call('callMountedAction');
+$empty = $answerFromPanel('')->errors()->has('mountedActions.0.data.body');
+$done = $answerFromPanel('Panelden yazılan yanıt')->errors()->isEmpty();
+check($empty && $done && collect($ticket->fresh()->replies)->last()['body'] === 'Panelden yazılan yanıt', 'The panel requires text and sends the answer');
+auth()->login(App\Models\User::create(['name' => 'Fixture Writer', 'email' => 'writer@example.test', 'password' => bin2hex(random_bytes(12))]));
+check(! App\Filament\Resources\SupportInquiryResource::canViewAny() && ! auth()->user()->can('update', $ticket), 'Only an administrator reads and answers requests');
+auth()->logout();
+
 // Map validation.
 SiteSetting::updateOrCreate(['key' => MapSettings::KEY], ['value' => ['embed_url' => 'https://evil.example/embed', 'business_url' => 'javascript:alert(1)']]);
 $map = MapSettings::current();

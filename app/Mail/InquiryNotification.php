@@ -15,7 +15,7 @@ class InquiryNotification extends Mailable
 
     public function envelope(): Envelope
     {
-        $heading = $this->inquiry->kind === 'quote' ? 'Yeni Teklif Talebi' : 'Yeni İletişim Mesajı';
+        $heading = $this->inquiry->heading();
 
         // The visitor address is only a reply target; the sender stays the company mailbox.
         return new Envelope(

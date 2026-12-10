@@ -1,4 +1,4 @@
-{{ $inquiry->kind === 'quote' ? 'YENİ TEKLİF TALEBİ' : 'YENİ İLETİŞİM MESAJI' }}
+{!! $inquiry->heading() !!}
 
 @foreach($rows as $label => $value)
 {!! $label !!}: {!! $value !!}

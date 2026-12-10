@@ -23,6 +23,8 @@
                     icon="heroicon-o-document-currency-dollar">Yeni teklifler · {{ $pending['quote'] ?? 0 }}</x-filament::dropdown.list.item>
                 <x-filament::dropdown.list.item tag="a" :href="\App\Filament\Resources\MessageInquiryResource::getUrl()"
                     icon="heroicon-o-envelope">Yeni mesajlar · {{ $pending['message'] ?? 0 }}</x-filament::dropdown.list.item>
+                <x-filament::dropdown.list.item tag="a" :href="\App\Filament\Resources\SupportInquiryResource::getUrl()"
+                    icon="heroicon-o-lifebuoy">Yeni destek talepleri · {{ $pending['support'] ?? 0 }}</x-filament::dropdown.list.item>
             </x-filament::dropdown.list>
         @else
             <x-filament::dropdown.header>Yeni bildirim yok</x-filament::dropdown.header>

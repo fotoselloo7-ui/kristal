@@ -10,7 +10,7 @@ final class SiteSeo
 {
     public static function paths(): array
     {
-        $pages = ['/' => 'Ana Sayfa', '/iletisim' => 'İletişim', '/teklif' => 'Teklif Al', '/site-haritasi' => 'Site Haritası'];
+        $pages = ['/' => 'Ana Sayfa', '/iletisim' => 'İletişim', '/teklif' => 'Teklif Al', '/destek' => 'Teknik Destek', '/site-haritasi' => 'Site Haritası'];
         foreach (config('kristal.collections') as [$slug, $title]) {
             $pages['/'.$slug] = $title;
         }
@@ -64,6 +64,7 @@ final class SiteSeo
                 '/blog' => 'Endüstriyel soğutma hakkında yayıma açılan Kristal Group yazılarını bulun.',
                 '/e-katalog' => 'Kristal Group’un yayıma açılan ürün ve hizmet kataloglarına ulaşın.',
                 '/yasal' => 'Kristal Group sitesinde yayıma açılan yasal bilgilere ulaşın.',
+                '/destek' => 'Soğutma sisteminizle ilgili arıza, bakım ve teknik soruları Kristal Group’a iletin.',
                 '/site-haritasi' => 'Kristal Group hizmetleri, ürünleri, uygulamaları ve iletişim sayfalarının dizini.',
                 '/404' => 'Aradığınız sayfa bulunamadı. Kristal Group ana sayfasından mevcut bölümlere ulaşabilirsiniz.',
             ];

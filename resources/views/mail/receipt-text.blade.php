@@ -1,6 +1,6 @@
 Talebiniz alındı
 
-Sayın {!! $inquiry->name !!}, {!! $inquiry->kind === 'quote' ? 'teklif talebiniz' : 'mesajınız' !!} kaydedildi.
+Sayın {!! $inquiry->name !!}, {!! $inquiry->noun() !!} kaydedildi.
 Talep numaranız: {!! $inquiry->reference !!}
 
 Bu ileti yalnızca talebinizin ulaştığını bildirir.@if($identity['phone'] ?? null) Telefon: {!! $identity['phone'] !!}@endif
