@@ -419,3 +419,30 @@ html{scroll-padding-top:110px}
     .carousel-arrow{min-height:44px}
     .footer-grid a,.footer-bottom a{min-height:40px}
 }
+
+/* Homepage editorial summaries are intentionally omitted; listing cards retain them. */
+.blog-section .blog-card-excerpt{display:none}
+.blog-section .blog-card-content{grid-template-rows:auto 1fr auto;gap:8px}
+.blog-section .blog-card-more{grid-row:3}
+.blog-section .blog-card h3{align-self:start}
+@media(max-width:799px){
+    html{scroll-padding-bottom:100px}
+    body.has-app-nav{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+    .mobile-app-nav{
+        inset:auto max(9px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(9px,env(safe-area-inset-left,0px));
+        min-height:70px;max-width:620px;margin-inline:auto;padding:5px 6px;gap:3px;
+        border:1px solid color-mix(in srgb,var(--cyan) 24%,#355363);border-radius:20px;
+        background:var(--brand-header-background,#0b1e2d);
+        background:linear-gradient(165deg,color-mix(in srgb,var(--brand-header-background,#0b1e2d) 94%,white),var(--brand-header-background,#0b1e2d));
+        box-shadow:0 10px 32px #0009,0 1px 0 #ffffff0e inset;
+    }
+    .mobile-app-nav a{min-height:58px;gap:3px;padding:3px 1px;border-radius:13px;font-size:clamp(9px,2.5vw,11px);font-weight:600;--line-height-ratio:1.1;background:transparent;transition:background-color .18s,color .18s}
+    .mobile-app-nav .app-tab-icon{display:grid;place-items:center;width:34px;height:29px;border-radius:10px;color:inherit;transition:background-color .18s,transform .18s}
+    .mobile-app-nav .icon{font-size:21px;stroke-width:1.65}
+    .mobile-app-nav a[aria-current]{background:transparent;color:var(--cyan)}
+    .mobile-app-nav a[aria-current] .app-tab-icon{background:color-mix(in srgb,var(--cyan) 16%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--cyan) 26%,transparent)}
+    .mobile-app-nav .app-quote .app-tab-icon{background:var(--cyan);color:#081521;box-shadow:0 3px 12px color-mix(in srgb,var(--cyan) 24%,transparent)}
+    .mobile-app-nav a:active .app-tab-icon{transform:scale(.92)}
+    body.has-app-nav .cookie-consent{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+}
+@media(prefers-reduced-motion:reduce){.mobile-app-nav a,.mobile-app-nav .app-tab-icon{transition:none}.mobile-app-nav a:active .app-tab-icon{transform:none}}

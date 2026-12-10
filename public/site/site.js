@@ -262,7 +262,8 @@ document.querySelector('[data-quote-result]')?.focus();
             svg.append(use);
         }
         const span = document.createElement('span'); span.textContent = item.label;
-        a.append(svg,span); nav.append(a);
+        const badge = document.createElement('span'); badge.className = 'app-tab-icon'; badge.append(svg);
+        a.append(badge,span); nav.append(a);
     }
     if (nav.children.length < 2) return;
     document.body.append(nav);
