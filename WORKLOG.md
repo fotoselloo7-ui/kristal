@@ -53,3 +53,4 @@
 - İlk etkinleştirmede merkez başarılı saydığı hâlde site yanıtı okuyamadı; `NetveraClient` düzeltildi, sunucuya yazıldı (eski dosya `.hosting-original/NetveraClient.php`). `tests/smoke.php` geçti.
 - Lisans doğrulandı; site yayında. Tarama: 32 sitemap sayfası, 19 diğer bağlantı, 47 dosya 200; gizli yollar 403/404; masaüstü ve 375 px görünüm kontrol edildi.
 - `info@kristalgroups.com` açıldı, SMTP panelden kuruldu (parolaları hesap sahibi girdi). Canlı formdan deneme teklifi KG-I29OB0CA gönderildi; bildirim durumu "E-posta gönderildi".
+- E-posta imzası ve banner modülü (`80bda86`) canlıya yazıldı (önceki dosyalar `.hosting-original/mail-old/`). `tests/channels.php`, `smoke.php`, `blog.php` geçti; örnek ileti 700 ve 375 px genişlikte kontrol edildi; canlı SMTP testi sunucuya teslim edildi. Posta istemcilerinde (Outlook, Gmail) görünüm ayrıca denenmedi.
