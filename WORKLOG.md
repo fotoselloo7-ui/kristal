@@ -54,3 +54,10 @@
 - Lisans doğrulandı; site yayında. Tarama: 32 sitemap sayfası, 19 diğer bağlantı, 47 dosya 200; gizli yollar 403/404; masaüstü ve 375 px görünüm kontrol edildi.
 - `info@kristalgroups.com` açıldı, SMTP panelden kuruldu (parolaları hesap sahibi girdi). Canlı formdan deneme teklifi KG-I29OB0CA gönderildi; bildirim durumu "E-posta gönderildi".
 - E-posta imzası ve banner modülü (`80bda86`) canlıya yazıldı (önceki dosyalar `.hosting-original/mail-old/`). `tests/channels.php`, `smoke.php`, `blog.php` geçti; örnek ileti 700 ve 375 px genişlikte kontrol edildi; canlı SMTP testi sunucuya teslim edildi. Posta istemcilerinde (Outlook, Gmail) görünüm ayrıca denenmedi.
+
+## 11 Aralık 2026
+
+- Ziyaretçiye "talebiniz alındı" onayı sunucudan açıldı (diğer SMTP ayarları değişmedi).
+- `/destek` formu, Destek Talepleri listesi ve tüm taleplere panelden yanıt eklendi (`a83c1d3`). `smoke`, `blog`, `channels` geçti; sayfa yerelde 1366 ve 375 px genişlikte kontrol edildi.
+- Canlıya yazıldı: 27 dosya eski sürümle karşılaştırıldı, veritabanı yedeği alındı, `2026_12_11_000008` çalıştı (önceki dosyalar `.hosting-original/support-*/backup/`).
+- Canlıda `/destek` ve temel sayfalar 200; site haritası ve alt menü bağlantısı var. Canlıda destek talebi gönderilmedi, panel ekranı oturum kapalı olduğu için görülmedi.
