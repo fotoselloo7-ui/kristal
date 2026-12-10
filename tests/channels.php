@@ -152,6 +152,29 @@ check($call('/google-yorumlari')->getStatusCode() === 204 && GoogleReviews::stat
 $home = $call('/')->getContent();
 check(str_contains($home, 'data-reviews=') && ! str_contains($home, 'test-key') && ! str_contains($home, 'AggregateRating'), 'Homepage never exposes the key or review schema');
 
+// Long-form pages, preselection and the content import.
+$service = $call('/hizmetler/soklama')->getContent();
+check(substr_count($service, '<h1') === 1 && str_contains($service, '"@type":"FAQPage"') && str_contains($service, '"@type":"Service"')
+    && str_contains($service, 'class="detail-table"') && str_contains($service, '?hizmet=soklama') && ! str_contains($service, 'AggregateRating'),
+    'Service page has one H1, FAQ data, selection table and preselected quote link');
+$product = $call('/urunler/evaporatorler')->getContent();
+check(str_contains($product, '?urun=evaporatorler') && str_contains($product, 'button-whatsapp') && ! str_contains($product, '"offers"')
+    && str_contains($product, 'Temsili'), 'Product page offers quote and WhatsApp without an invented offer');
+check(str_contains($call('/teklif?hizmet=soklama')->getContent(), 'value="soklama" selected')
+    && str_contains($call('/teklif?urun=evaporatorler')->getContent(), 'name="product" value="evaporatorler"')
+    && ! str_contains($call('/teklif?urun=olmayan')->getContent(), 'name="product"'), 'Only published records are preselected');
+
+$edited = Content::where(['type' => 'service', 'slug' => 'soklama'])->firstOrFail();
+$edited->update(['body' => 'Panelde yazılan metin']);
+$starter = collect(Database\Seeders\KristalContent::starterRecords())->firstWhere('slug', 'iklimlendirme');
+$untouched = Content::where(['type' => 'service', 'slug' => 'iklimlendirme'])->firstOrFail();
+$untouched->update(['body' => $starter['body'], 'excerpt' => null, 'meta' => ['subtitle' => '(HVAC) Sistemleri', 'seo_title' => 'Panel başlığı']]);
+$result = Database\Seeders\KristalPages::import();
+check($edited->fresh()->body === 'Panelde yazılan metin' && in_array('/hizmetler/soklama', $result['kept'], true), 'Import keeps pages edited in the panel');
+$untouched->refresh();
+check(filled($untouched->meta['blocks'] ?? null) && $untouched->meta['seo_title'] === 'Panel başlığı' && filled($untouched->meta['related'] ?? null),
+    'Import fills untouched pages without replacing filled search fields');
+
 // Structured data, headers and audit.
 check(str_contains($home, '"@type":"Organization"') && str_contains($home, '"@type":"WebSite"') && str_contains($home, '"telephone":"+905412251007"')
     && ! str_contains($home, 'LocalBusiness'), 'Organization and WebSite data without an unverified address');

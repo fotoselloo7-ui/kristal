@@ -118,10 +118,14 @@ class SiteController
         $meta = $record->meta ?? [];
         $related = $site->content->filter(fn (Content $item) => in_array($item->id, $meta['related'] ?? []) && array_key_exists($item->type, config('kristal.collections')));
         $cover = $site->cover($record);
+        if ($site->preview || empty($meta['related'])) {
+            $related = collect($meta['editorial_links'] ?? [])->map(fn (string $path) => $site->pages()->get($path))->filter();
+        }
         $schema = [
             '@context' => 'https://schema.org',
-            '@type' => match ($record->type) {
-                'post' => 'BlogPosting', 'product' => 'Product', 'service' => 'Service', default => 'WebPage',
+            '@type' => match (true) {
+                $record->type === 'post' => 'BlogPosting', $record->type === 'product' => 'Product',
+                $record->type === 'service' => 'Service', $record->slug === 'hakkimizda' => 'AboutPage', default => 'WebPage',
             },
             'name' => $record->label(),
             'description' => $meta['seo_description'] ?? $record->excerpt ?? $record->body,
@@ -149,9 +153,6 @@ class SiteController
             if ($cover !== null) {
                 $schema['image'] = ['@type' => 'ImageObject', 'url' => $cover, 'caption' => $site->coverAlt($record)];
             }
-            if ($site->preview) {
-                $related = collect($meta['editorial_links'] ?? [])->map(fn (string $path) => $site->pages()->get($path))->filter();
-            }
             $relatedContent = $related->whereIn('type', ['service', 'product', 'application']);
             $otherPosts = $site->latestPosts()->where('slug', '!=', $record->slug);
             $relatedPosts = $related->where('type', 'post')->where('slug', '!=', $record->slug)
@@ -159,8 +160,26 @@ class SiteController
                 ->concat($otherPosts)->unique('slug')->take(3);
         }
 
+        if ($record->type === 'service') {
+            $schema['provider'] = ['@type' => 'Organization', 'name' => $site->setting('title', 'Kristal Group'), 'url' => $site->seoLink('/')];
+        }
+        if (in_array($record->type, ['service', 'product', 'application'], true)) {
+            // Articles that point back to this page are listed together with the ones it points to.
+            $linking = $site->latestPosts()->filter(fn (Content $post) => in_array($site->path, $post->meta['editorial_links'] ?? [], true)
+                || ($record->id && in_array($record->id, $post->meta['related'] ?? [])));
+            $relatedPosts = $related->where('type', 'post')->concat($linking)->unique('slug')->take(3);
+            $relatedContent = $related->whereIn('type', ['service', 'product', 'application']);
+        }
+        $faqSchema = empty($meta['faq']) ? null : [
+            '@context' => 'https://schema.org', '@type' => 'FAQPage',
+            'mainEntity' => array_map(fn (array $item) => [
+                '@type' => 'Question', 'name' => $item['question'],
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $item['answer']],
+            ], array_values($meta['faq'])),
+        ];
+
         return view(match ($record->type) { 'post' => 'site.blog-detail', 'product' => 'site.product-detail', default => 'site.detail' }, [
-            'site' => $site, 'record' => $record, 'related' => $related, 'noindex' => $noindex, 'schema' => $schema,
+            'site' => $site, 'record' => $record, 'related' => $related, 'noindex' => $noindex, 'schema' => $schema, 'faqSchema' => $faqSchema,
             'relatedContent' => $relatedContent ?? collect(), 'relatedPosts' => $relatedPosts ?? collect(),
             'title' => $record->label(), 'description' => $schema['description'],
             'seoRecord' => $record, 'ogImage' => $cover,

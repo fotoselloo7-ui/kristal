@@ -1,6 +1,10 @@
 @extends('layouts.subpage')
 @section('page')
-<article class="page-content">
+@php
+    $blocks = array_values($record->meta['blocks'] ?? []);
+    $commercial = in_array($record->type, ['service', 'product', 'application'], true);
+@endphp
+<article class="page-content service-detail">
     <div class="container">
         <header class="page-heading">
         <nav class="breadcrumbs" aria-label="{{ $site->text('crumbs') }}">
@@ -10,6 +14,7 @@
         @if($noindex)<p class="notice">{{ $site->text('preview') }}</p>@endif
         <h1>{{ $record->label() }}</h1>
         @if($record->excerpt)<p class="prose">{{ $record->excerpt }}</p>@endif
+        @if($commercial)<div class="product-actions">@include('site.detail-actions')</div>@endif
         </header>
         @if($cover = $site->cover($record))
             <figure class="page-cover">
@@ -17,30 +22,44 @@
                 @if($record->meta['illustrative'] ?? false)<figcaption>{{ $site->text('sample_image') }}</figcaption>@endif
             </figure>
         @endif
-        @if($record->body)<div class="prose">{!! nl2br(e($record->body)) !!}</div>@endif
-        @foreach($record->meta['blocks'] ?? [] as $block)
-            <section class="prose"><h2>{{ $block['heading'] }}</h2><p>{!! nl2br(e($block['text'])) !!}</p></section>
-        @endforeach
-        @if($record->meta['specs'] ?? [])
-            <h2>{{ $site->text('specs') }}</h2>
-            <table>
-                <thead><tr><th scope="col">{{ $site->text('feature') }}</th><th scope="col">{{ $site->text('value') }}</th></tr></thead>
-                <tbody>@foreach($record->meta['specs'] as $line)<tr><th scope="row">{{ $line['name'] }}</th><td>{{ $line['value'] }}</td></tr>@endforeach</tbody>
-            </table>
+        <div class="service-body">
+            @if($record->body)<section class="prose detail-lead">@include('site.blog-text', ['copy' => $record->body])</section>@endif
+            @if(count($blocks) > 2)
+                <nav class="page-panel detail-toc" aria-label="{{ $site->text('on_this_page') }}">
+                    <p>{{ $site->text('on_this_page') }}</p>
+                    <ol>
+                        @foreach($blocks as $block)<li><a href="#bolum-{{ $loop->iteration }}">{{ $block['heading'] }}</a></li>@endforeach
+                        @if($record->meta['faq'] ?? [])<li><a href="#sik-sorulanlar">{{ $site->text('faq') }}</a></li>@endif
+                    </ol>
+                </nav>
+            @endif
+            @include('site.sections')
+            @if($record->meta['specs'] ?? [])
+                <section class="detail-chapter detail-table"><h2>{{ $site->text('specs') }}</h2>
+                    <table>
+                        <thead><tr><th scope="col">{{ $site->text('feature') }}</th><th scope="col">{{ $site->text('value') }}</th></tr></thead>
+                        <tbody>@foreach($record->meta['specs'] as $line)<tr><th scope="row">{{ $line['name'] }}</th><td>{{ $line['value'] }}</td></tr>@endforeach</tbody>
+                    </table>
+                </section>
+            @endif
+            @include('site.content-media')
+            @include('site.faq-sources')
+        </div>
+        @if($relatedContent->isNotEmpty())
+            <section class="product-related"><h2>{{ $site->text('related') }}</h2>
+                <div class="card-grid page-grid">@foreach($relatedContent as $item) @include('site.card') @endforeach</div>
+            </section>
         @endif
-        @include('site.content-media')
-        @if($record->meta['faq'] ?? [])
-            <h2>{{ $site->text('faq') }}</h2>
-            @foreach($record->meta['faq'] as $item)
-                <details class="prose"><summary>{{ $item['question'] }}</summary><p>{{ $item['answer'] }}</p></details>
-            @endforeach
+        @if($relatedPosts->isNotEmpty())
+            <section class="product-related"><h2>{{ $site->text('related_posts') }}</h2>
+                <div class="blog-grid">@foreach($relatedPosts as $post) @include('site.blog-card') @endforeach</div>
+            </section>
         @endif
-        @if($related->isNotEmpty())
-            <h2>{{ $site->text('related') }}</h2>
-            <ul class="simple-list">@foreach($related as $item)<li><a class="text-link" href="{{ $site->link($site->recordPath($item)) }}">{{ $item->label() }}</a></li>@endforeach</ul>
-        @endif
-        @if(in_array($record->type, ['service', 'product', 'application'], true) && $site->canLink('/teklif'))
-            <div class="section-action"><a class="button button-primary" href="{{ $site->link('/teklif') }}">{{ $site->text('search_quote') }} <x-site-icon name="arrow-right" /></a></div>
+        @if($commercial && $site->canLink('/teklif'))
+            <section class="page-panel detail-cta">
+                <div><h2>{{ $site->text('quote_title') }}</h2><p>{{ $site->text('quote_description') }}</p></div>
+                <div class="product-actions">@include('site.detail-actions')</div>
+            </section>
         @endif
     </div>
 </article>

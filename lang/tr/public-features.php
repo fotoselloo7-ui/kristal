@@ -73,4 +73,7 @@ return [
     'reviews_original' => 'Orijinal metin',
     'reviews_view' => 'Google Maps\'te gör',
     'reviews_stars' => '5 üzerinden :rating yıldız',
+    'selection_table' => 'Seçim ve değerlendirme tablosu',
+    'related_posts' => 'İlgili yazılar',
+    'on_this_page' => 'Bu sayfada',
 ];

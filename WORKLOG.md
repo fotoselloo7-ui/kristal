@@ -14,3 +14,9 @@
 - Google yorumları Places API (New) ile istek anında alınır, saklanmaz. Anahtar yalnız `.env` içindedir.
 - Karar: harita iframe'i `loading="lazy"` ile doğrudan yüklenir, altında gizlilik notu vardır.
 - `tests/channels.php` eklendi ve geçti.
+
+### Sayfa içerikleri ve SEO
+- 8 hizmet, 4 ürün ve 4 uygulama için ayrı metinler `database/seeders/kristal-pages/` altında. `php artisan kristal:content-import` yalnız başlangıç metni değişmemiş kayıtları günceller.
+- Hizmetler yaklaşık 700–1.100, ürünler 620–720 görünür kelime. İstenen 1.200–1.600 / 900–1.500 aralığının altında; dolgu yapılmadı.
+- MEB bakım PDF kaynağı 404 verdiği için kaldırıldı.
+- Google TR aramasında dört sorgu okundu, beşincide reCAPTCHA çıktı; aşılmadı.

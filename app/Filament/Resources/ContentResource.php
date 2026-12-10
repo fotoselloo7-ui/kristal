@@ -15,6 +15,7 @@ use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TagsInput;
@@ -187,6 +188,9 @@ abstract class ContentResource extends Resource
                     Select::make('media_id')->label('Metin içi görsel')->searchable()
                         ->options(fn (): array => static::blogCoverOptions())->visible($rich),
                     TextInput::make('image_alt')->label('Metin içi görsel ALT metni')->maxLength(180)->visible($rich),
+                    // Bundled artwork path and table position set by the content import; kept when the page is saved.
+                    Hidden::make('illustration'),
+                    Hidden::make('table'),
                     Repeater::make('subsections')->label('Alt başlıklar')->defaultItems(0)->maxItems(8)->visible($rich)->schema([
                         TextInput::make('heading')->label('Alt başlık')->required()->maxLength(125),
                         Textarea::make('text')->label('Metin')->required()->maxLength(6000),

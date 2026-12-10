@@ -47,7 +47,7 @@
     @endif
     <script src="{{ $site->asset('site/site.js') }}" defer></script>
     @unless($site->preview || ($noindex ?? false) || $excludeFromIndex)
-        @foreach(array_filter([$schema ?? null, $breadcrumbs ?? null]) as $schema)
+        @foreach(array_filter([$schema ?? null, $faqSchema ?? null, $breadcrumbs ?? null]) as $schema)
             <script type="application/ld+json">{!! json_encode($schema, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
         @endforeach
     @endunless

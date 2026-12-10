@@ -73,4 +73,7 @@ return [
     'reviews_original' => 'Originaltext',
     'reviews_view' => 'In Google Maps ansehen',
     'reviews_stars' => ':rating von 5 Sternen',
+    'selection_table' => 'Auswahl- und Bewertungstabelle',
+    'related_posts' => 'Passende Beiträge',
+    'on_this_page' => 'Auf dieser Seite',
 ];

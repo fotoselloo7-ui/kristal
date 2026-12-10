@@ -73,4 +73,7 @@ return [
     'reviews_original' => 'Оригинал',
     'reviews_view' => 'Смотреть в Google Maps',
     'reviews_stars' => 'Оценка :rating из 5',
+    'selection_table' => 'Таблица выбора и оценки',
+    'related_posts' => 'Статьи по теме',
+    'on_this_page' => 'На этой странице',
 ];

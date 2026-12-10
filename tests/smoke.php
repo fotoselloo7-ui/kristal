@@ -194,7 +194,7 @@ try {
     check(true, 'Media pipeline rejects an invalid image body despite a JPG extension');
 }
 
-SiteSetting::create(['key' => 'seo_pages', 'value' => ['/iletisim' => [
+SiteSetting::updateOrCreate(['key' => 'seo_pages'], ['value' => ['/iletisim' => [
     'seo_title' => 'İletişim SEO testi', 'seo_description' => 'Özel açıklama',
     'canonical' => '/teklif', 'noindex' => true,
 ]]]);

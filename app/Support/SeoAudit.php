@@ -29,6 +29,9 @@ final class SeoAudit
             $record->meta['link'] ?? null, $record->meta['secondary_link'] ?? null, ...($record->meta['editorial_links'] ?? []),
         ])->filter()->flip();
 
+        $drafts = Content::where('locale', $site->locale)->whereIn('type', ['service', 'product', 'application', 'post'])->get()
+            ->mapWithKeys(fn (Content $record) => [Site::pathFor($record) => true]);
+
         foreach ($pages as $path => $record) {
             if (SiteSeo::emptyCollection($site, $path, $record)) {
                 continue;
@@ -74,7 +77,9 @@ final class SeoAudit
             }
             foreach ($record->meta['editorial_links'] ?? [] as $target) {
                 if (! $pages->has($target)) {
-                    $add('error', 'Bozuk iç bağlantı', $target.' yayımda değil.', $path, $record);
+                    $drafts->has($target)
+                        ? $add('warning', 'Yayımlanmamış bağlantı hedefi', $target.' taslakta; sayfada gösterilmiyor.', $path, $record)
+                        : $add('error', 'Bozuk iç bağlantı', $target.' bulunamadı.', $path, $record);
                 }
             }
             if (in_array($record->type, ['service', 'product'], true)) {

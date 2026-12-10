@@ -27,19 +27,15 @@
                 <header class="page-heading"><h1>{{ $record->label() }}</h1></header>
                 @if($record->excerpt)<p class="prose">{{ $record->excerpt }}</p>@elseif($shortBody)<div class="prose">{!! nl2br(e($record->body)) !!}</div>@endif
                 <div class="product-actions">
-                    @if($site->canLink('/teklif'))<a class="button button-primary" href="{{ $site->link('/teklif') }}">{{ $site->text('search_quote') }} <x-site-icon name="arrow-right" /></a>@endif
+                    @include('site.detail-actions')
                     <a class="button button-outline" href="{{ $site->link($collectionPath) }}">{{ $collectionName }} <x-site-icon name="arrow-right" /></a>
                 </div>
             </div>
         </div>
-        @if(($record->body && ! $shortBody) || !empty($record->meta['blocks']) || !empty($record->meta['specs']) || $hasMedia || !empty($record->meta['faq']) || $related->where('type', '!=', 'product')->isNotEmpty())
+        @if(($record->body && ! $shortBody) || !empty($record->meta['blocks']) || !empty($record->meta['specs']) || $hasMedia || !empty($record->meta['faq']) || $relatedContent->where('type', '!=', 'product')->isNotEmpty())
             <div class="product-body">
-                @if(($record->body && ! $shortBody) || !empty($record->meta['blocks']))
-                    <section class="page-panel">
-                        @if($record->body && ! $shortBody)<div class="prose">{!! nl2br(e($record->body)) !!}</div>@endif
-                        @foreach($record->meta['blocks'] ?? [] as $block)<section class="prose"><h2>{{ $block['heading'] }}</h2><p>{!! nl2br(e($block['text'])) !!}</p></section>@endforeach
-                    </section>
-                @endif
+                @if($record->body && ! $shortBody)<section class="page-panel prose">@include('site.blog-text', ['copy' => $record->body])</section>@endif
+                @include('site.sections', ['panel' => true])
                 @if($record->meta['specs'] ?? [])
                     <section class="page-panel"><h2>{{ $site->text('specs') }}</h2>
                         <div class="product-spec-scroll"><table><thead><tr><th scope="col">{{ $site->text('feature') }}</th><th scope="col">{{ $site->text('value') }}</th></tr></thead>
@@ -48,11 +44,18 @@
                     </section>
                 @endif
                 @if($hasMedia)<section class="page-panel">@include('site.content-media')</section>@endif
-                @if($record->meta['faq'] ?? [])
-                    <section class="page-panel"><h2>{{ $site->text('faq') }}</h2>@foreach($record->meta['faq'] as $item)<details class="prose"><summary>{{ $item['question'] }}</summary><p>{{ $item['answer'] }}</p></details>@endforeach</section>
+                @include('site.faq-sources', ['panel' => true])
+                @if($relatedContent->where('type', '!=', 'product')->isNotEmpty())
+                    <section class="page-panel"><h2>{{ $site->text('related') }}</h2><div class="card-grid page-grid">@foreach($relatedContent->where('type', '!=', 'product') as $item) @include('site.card') @endforeach</div></section>
                 @endif
-                @if($related->where('type', '!=', 'product')->isNotEmpty())
-                    <section class="page-panel"><h2>{{ $site->text('related') }}</h2><div class="card-grid page-grid">@foreach($related->where('type', '!=', 'product') as $item) @include('site.card') @endforeach</div></section>
+                @if($relatedPosts->isNotEmpty())
+                    <section class="page-panel"><h2>{{ $site->text('related_posts') }}</h2><div class="blog-grid">@foreach($relatedPosts as $post) @include('site.blog-card') @endforeach</div></section>
+                @endif
+                @if($site->canLink('/teklif'))
+                    <section class="page-panel detail-cta">
+                        <div><h2>{{ $site->text('quote_title') }}</h2><p>{{ $site->text('quote_description') }}</p></div>
+                        <div class="product-actions">@include('site.detail-actions')</div>
+                    </section>
                 @endif
             </div>
         @endif

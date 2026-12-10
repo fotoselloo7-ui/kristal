@@ -1,0 +1,9 @@
+<div class="detail-table" tabindex="0" role="region" aria-label="{{ $site->text('selection_table') }}">
+    <table>
+        <caption>{{ $site->text('selection_table') }}</caption>
+        <thead><tr>@foreach($table['header'] as $heading)<th scope="col">{{ $heading }}</th>@endforeach</tr></thead>
+        <tbody>@foreach($table['rows'] as $row)
+            <tr><th scope="row">{{ $row['item'] }}</th><td>{{ $row['method'] }}</td><td>{{ $row['check'] }}</td></tr>
+        @endforeach</tbody>
+    </table>
+</div>
