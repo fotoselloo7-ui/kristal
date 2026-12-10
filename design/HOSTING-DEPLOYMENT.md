@@ -11,7 +11,7 @@
 | Veritabanı | Oluşturuldu, tablolar ve başlangıç içeriği yüklendi |
 | SSL | `https://kristalgroups.com` geçerli sertifikayla yanıt veriyor. HTTP → HTTPS 301 yönlendirmesi `public/.htaccess` ile çalışıyor. |
 | Cron | Kuruldu: 15 dakikada bir `artisan schedule:run`; önceki kayıtlar korundu |
-| SMTP | Kurulmadı (`MAIL_MAILER=log`). Formlar panele kaydedilir, e-posta bildirimi gönderilmez |
+| SMTP | Panelden kuruldu: `smtp.turkticaret.net`, 465, TLS; bildirim gönderildi |
 | Lisans | `netvera-corporate-cms`, `kristalgroups.com`, ömür boyu: sitede doğrulandı (10 Aralık 2026) |
 | PHP eklentisi | Web ve terminal PHP 8.4; `intl` hesabın PHP 8.4 ayarına eklendi |
 | Kurulum paketi | `storage/app/private/releases/netvera-kristal-group-v1.0.0.zip` (yerel, depoda yok) |

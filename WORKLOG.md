@@ -52,3 +52,4 @@
 - Yönetici hesabı, hesap sahibinin parolayı kendisinin yazdığı tek kullanımlık geçici sayfayla oluşturuldu; sayfalar silindi (404). Cron eklendi, artık kalan kurulum süreci durduruldu.
 - İlk etkinleştirmede merkez başarılı saydığı hâlde site yanıtı okuyamadı; `NetveraClient` düzeltildi, sunucuya yazıldı (eski dosya `.hosting-original/NetveraClient.php`). `tests/smoke.php` geçti.
 - Lisans doğrulandı; site yayında. Tarama: 32 sitemap sayfası, 19 diğer bağlantı, 47 dosya 200; gizli yollar 403/404; masaüstü ve 375 px görünüm kontrol edildi.
+- `info@kristalgroups.com` açıldı, SMTP panelden kuruldu (parolaları hesap sahibi girdi). Canlı formdan deneme teklifi KG-I29OB0CA gönderildi; bildirim durumu "E-posta gönderildi".
