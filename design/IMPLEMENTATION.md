@@ -48,3 +48,8 @@ Referansa azami görsel sadakat: yakın ekran genişliğinde blok yükseklikleri
 - Onaylı ana sayfa bölüm sırası, görseller, kartlar, tipografi ve masaüstü gridleri korunur. Header kaydırma sırasında üstte kalır; mobilde 799 px ve altında mevcut menüye ek olarak Ana Sayfa, Hizmetler, Ürünler, Blog ve Teklif Al alt sekmeleri görünür. Yalnız mevcut ve dilde yayımlanan bağlantılar kullanılır; blog yoksa sekme gizlenir.
 - Aktif sekme marka vurgu rengiyle işaretlenir. Alt çubuk için güvenli alan ve footer boşluğu ayrılır. Çerez bildirimi çubuğun üstünde kalır, form alanı odaklandığında çubuk gizlenir. Mevcut menü ve bağlantılar JavaScript kapalıyken çalışmaya devam eder. PWA veya çevrimdışı destek iddiası yoktur.
 - Mobil dokunma hedefleri ve bölüm sonu butonları okunabilir olmalı. PHP ve GitHub Pages ortak CSS/JS dosyaları eşleşir. Admin teması ve iş kuralları bu değişiklikten bağımsızdır.
+
+## 10 Aralık 2026 – detay sayfaları ve mobil gezinme
+- Ana sayfa blog kartlarında özet yoktur; kategori, tarih, başlık, kapak ve devam bağlantısı korunur. Blog liste ve ilgili yazı kartlarında özet kalır.
+- Mobil alt menü kenarlardan boşluklu yuvarlatılmış dock, eşit ikon yuvaları, aktif sekme, teklif vurgusu ve güvenli alan kullanır. Form odaklanması ve çerez bildirimi önceki davranışı korur.
+- Blog detaylarında başlık/kapak vitrini, okunabilir makale paneli, içindekiler, tablo ve SSS tasarımı bulunur. İçerik ve SEO verileri korunur. Ürün detayları ayrı ürün vitrini, teklif ve ürün listesi bağlantıları, mevcut teknik bilgiler ve ilgili ürünleri kullanır. Eksik teknik değerler uydurulmaz. Dar ekranlar tek kolona döner. PHP ve statik ön izleme aynı varlıkları kullanır.
