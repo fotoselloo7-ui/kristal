@@ -316,8 +316,10 @@ check($license->check(force: true) === 'grace' && $network[0][2] === $network[co
 \Illuminate\Support\Carbon::setTestNow(now()->addHours(72));
 check($license->details()['status'] === 'unreachable' && $license->check(force: true) === 'unreachable', 'Outage tolerance ends after 72 hours');
 \Illuminate\Support\Carbon::setTestNow();
-$reply = ['success' => true];
+$reply = ['success' => true, 'license_status' => 'active', 'license' => ['type' => 'lifetime', 'expires_at' => null]];
 $httpStatus = 200;
+check($license->activate('FIXTURE-KEY-ONLY') === 'active' && $license->details()['kind'] === 'lifetime', 'Nested license details are read');
+$reply = ['success' => true];
 check($license->deactivate() === 'deactivated' && ! $license->details()['hasKey'], 'Confirmed mock deactivation clears the secret');
 config(['kristal.license_product' => null]);
 $app->instance('env', 'production');

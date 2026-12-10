@@ -47,7 +47,27 @@ final class NetveraClient
             }
         }
 
-        return ['status' => 'active', 'kind' => $data['license_type'] ?? null, 'expires' => $data['expires_at'] ?? null];
+        // The center may put the license details in a nested "license" object.
+        $license = is_array($data['license'] ?? null) ? $data['license'] : (is_array($json['license'] ?? null) ? $json['license'] : []);
+        $kind = $data['license_type'] ?? $license['license_type'] ?? $license['type'] ?? $data['type'] ?? null;
+        $expires = $data['expires_at'] ?? $license['expires_at'] ?? null;
+        if (! $expires && (! is_string($kind) || strtolower(trim($kind)) !== 'lifetime')) {
+            Log::notice('NetVera license reply had no readable type or expiry.', ['shape' => $this->shape($json)]);
+        }
+
+        return ['status' => 'active', 'kind' => $kind, 'expires' => $expires];
+    }
+
+    /** Field names of a reply for diagnosis; only status, type and expiry values are kept. */
+    private function shape(array $reply): array
+    {
+        $shape = [];
+        foreach ($reply as $name => $value) {
+            $shape[$name] = is_array($value) ? $this->shape($value)
+                : (preg_match('/type|status|expir|lifetime|success|plan/i', (string) $name) ? $value : get_debug_type($value));
+        }
+
+        return $shape;
     }
 
     private function failed(string $operation, string $reason, ?int $http = null): array
