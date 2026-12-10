@@ -23,3 +23,17 @@ Editör içerikleri ve medya kütüphanesini yönetebilir. Kullanıcılar, marka
 **Blog.** Yazıları **Blog Yönetimi** bölümünde oluşturun. Metin bölümleri, alt başlıklar ve ilgili hizmet seçimleri yazının içindekiler, H2/H3 ve bağlantılarını oluşturur. Doğrudan yüklenen kapak 1280 × 720 WebP olarak hazırlanır. Ana Sayfa Yönetimi'ndeki `blog` kaydı başlık, açıklama, bağlantı, sıra, görünürlük ve yazı sayısını yönetir. Bölümde ilgili dilde yayında olan yazılar görünür.
 
 Hazır editoryal yazıları `php artisan kristal:blog-import` ile taslak olarak ekleyin. Blog Yönetimi'nde metin içi görselleri, karşılaştırma tablosunu, kaynakları, ilgili ürünleri ve paylaşım verilerini düzenleyebilirsiniz. Onayladığınız yazıları panelden yayımlayın. Aktarım, mevcut yazıları ve düzenlemeleri korur. `--publish-demo` seçeneği yalnız yerel ve test ortamlarında çalışır.
+
+## İletişim, teklif ve SEO ekranları
+
+| Menü | İşlem |
+|---|---|
+| Site Ayarları | Telefon, WhatsApp, e-posta, yüzen WhatsApp düğmesi ve hazır mesajlar. Sitedeki tüm bağlantılar bu kayıttan gelir. |
+| Konum ve Harita | Google Haritalar yerleştirme adresi, işletme bağlantısı, Place ID, görünürlük ve yükseklik. |
+| Müşteri Yorumları | Google entegrasyonu, kart sayısı, yıldız filtresi, günlük istek sınırı ve bağlantı sınaması. API anahtarı panele girilmez. |
+| SMTP Ayarları | Sunucu, port, şifreleme, gönderen, bildirim adresi ve isteğe bağlı "talebiniz alındı" iletisi. |
+| Teklif Talepleri | Kaynak (ana sayfa, teklif sayfası vb.) ve bildirim durumunu görün; gönderilemeyen bildirimi yeniden gönderin. |
+| SEO Denetimi | Eksik başlık, açıklama, bağlantı ve görsel metni uyarıları; ilgili kayda geçiş. Puan NetVera kontrol listesidir. |
+| Ana Sayfa Yönetimi | `reviews`, `quote` ve `location` bölümlerinin başlığı, açıklaması, sırası ve görünürlüğü. |
+
+İçerik formundaki **SEO** sekmesinde odak terim, arama niyeti, paylaşım başlığı ve görseli ile arama ve sosyal paylaşım ön izlemesi bulunur.

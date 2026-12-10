@@ -24,3 +24,11 @@
 - Her yazının ayrı kapak ve iki içerik görseli 1280 × 720 WebP, paylaşım türevi 1200 × 630 WebP, kart türevi 640 × 360 WebP olur. Ana görseller için yaklaşık 150–250 KB hedefle. Dosya adları içeriği açıklar.
 - Kapak öncelikli yüklenir. İçerik görselleri ve kartlar geç yüklenir. Boyutlar HTML'de tanımlanır ve kartlarda uygun boyut `srcset` ile seçilir.
 - Üretilmiş tesis, personel ve ekipman görselleri temsili olarak işaretlenir. Blog kartındaki küçük görsel ile Open Graph görseli aynı kapağın türevleridir. Bu türevlerde görseli doğru tarif eden kapak ALT metni kullanılabilir.
+
+## Hizmet, ürün ve uygulama sayfaları (10 Aralık 2026)
+
+- Metinler `database/seeders/kristal-pages/{tür}--{kısa-ad}.md` dosyalarındadır. `php artisan kristal:content-import` yalnız başlangıç metni değişmemiş kayıtlara yazar.
+- İlk paragraf tanımı ve doğrudan yanıtı verir. Tek H1, genellikle 4–8 H2, alt konular H3. Hizmet ve ürünlerde seçim tablosu ve en az beş SSS, ilgili sayfalar, kaynaklar ve teklif çağrısı bulunur.
+- Hedef uzunluk hizmette 1.200–1.600, üründe 900–1.500 kelimedir; doğrulanabilir yeni bilgi yoksa metin şişirilmez ve eksik SEO raporunda yazılır.
+- Kapasite, fiyat, stok, marka, garanti, sertifika ve deneyim bilgisi belge olmadan yazılmaz.
+- `FAQPage` işaretlemesi yalnız hizmet, ürün ve uygulama sayfalarında görünen soru-cevaplar için kullanılır.

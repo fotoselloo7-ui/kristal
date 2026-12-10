@@ -1,5 +1,16 @@
 # Değişiklik günlüğü
 
+## 1.0.0 · 10 Aralık 2026
+
+- Onaylı telefon, WhatsApp ve e-posta; yüzen WhatsApp düğmesi.
+- Ana sayfada teklif formu, müşteri yorumları alanı, iletişim ve Google Haritalar bölümü.
+- Teklif bildirimi e-postası, gönderim durumu ve panelden yeniden gönderim.
+- Google Places (New) yorum modülü (anahtar girilene kadar kapalı).
+- 8 hizmet, 4 ürün ve 4 uygulama sayfası için yeni metinler, SSS, tablo, kaynak ve ilgili içerik bağlantıları.
+- SEO alanları, arama ve paylaşım ön izlemesi, SEO denetim ekranı; Organization, WebSite, Service, Product ve FAQPage verileri; güvenlik başlıkları.
+- Panelden kaydederken uygulamayla gelen paylaşım görsellerinin silinmesi giderildi.
+- Migrasyon `2026_12_10_000007`; `kristal:content-import` komutu.
+
 ## 1.0.0 · Teslimat denetimi
 
 - `15efeb1` ile onaylanan hizmet kartı ölçüleri, ince ikon çizgisi, üst orta hizalama ve iki yüzeydeki vurgu tasarım şartnamesine işlendi.

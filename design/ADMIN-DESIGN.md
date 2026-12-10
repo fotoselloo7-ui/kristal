@@ -31,3 +31,8 @@
 - Önceki panelde özel stil dosyası yükleniyordu. Tarayıcıdaki kayıtlı tema seçimi koyu stilleri devre dışı bırakabiliyordu. Ana alan 1280 px ile sınırlıydı ve 22 menü bağlantısının sekizinde ikon vardı.
 - Yeni görünüm mevcut yönetici oturumunda koyu açıldı. 1920 px kontrolünde 250 px sidebar ve 32 ikonlu bağlantı görüldü. Temiz Chromium oturumunda 320, 390, 768, 1024, 1440 ve 1920 px genişliklerde yatay taşma ölçülmedi.
 - Ayrı test veritabanında 31 yönetim rotası, altı kısayol, genel arama, bildirimler, tema seçimi, mobil navigasyon, içerik oluşturma ve yayımlama, çıkış ve TOTP doğrulandı. Editörün teklif, mesaj ve lisans ekranlarına erişimi engellendi. Referansla yan yana karşılaştırma ve teslim ekranları çalışan PHP panelinden alındı.
+
+## 10 Aralık 2026 ekleri
+- Yeni ekranlar mevcut panel bileşenlerini kullanır: **Konum ve Harita**, **Müşteri Yorumları**, **SEO Denetimi** (Site Yönetimi grubu).
+- Durum özetleri `.kristal-admin-summary` ızgarasıyla gösterilir.
+- SEO Denetimi puanı NetVera'nın kendi kontrol listesidir; arayüzde Google puanı olmadığı yazılır.

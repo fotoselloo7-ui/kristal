@@ -41,4 +41,13 @@ Mevcut bir kurulumu güncellerken veritabanını ve gerekiyorsa `storage/app/pri
 
 Kurulum paketindeki on editoryal yazıyı ve medya kayıtlarını eklemek için proje kökünde `php artisan kristal:blog-import` çalıştırın. Yazılar taslak olarak eklenir. Mevcut bir yazının üzerine yazılmaz ve üretim yayını Blog Yönetimi'nden onaylanır.
 
+## 10 Aralık 2026 güncellemesi
+
+- Mevcut kurulum: yedek alın, dosyaları yükleyin, `php artisan migrate --force` çalıştırın. Yeni sayfa metinleri için bir kez `php artisan kristal:content-import`; panelde düzenlenmiş sayfalar değişmez.
+- Temiz kurulumda sayfa metinleri başlangıç verisiyle gelir.
+- E-posta: önce cPanel'de `info@kristalgroups.com` kutusunu açın, **Connect Devices** değerlerini **SMTP Ayarları** ekranına girin ve test iletisi gönderin.
+- Arama motorları: `.env.example` içinde `KRISTAL_INDEXING=false` gelir. Yayın kontrolleri bittikten sonra `true` yapın.
+- Google yorumları isteğe bağlıdır: `GOOGLE_PLACES_API_KEY` yalnız sunucu `.env` dosyasında durur. Ücretli bir Google Cloud hizmetidir.
+- `APP_URL=https://kristalgroups.com` olmalıdır; e-postadaki panel bağlantısı bu değerden üretilir.
+
 [Ayrıntılı dağıtım ve yedekleme kılavuzu](deploy/README.md) · [Yönetim kılavuzu](ADMIN-KULLANIM.md)

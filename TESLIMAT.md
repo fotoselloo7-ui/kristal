@@ -10,6 +10,23 @@ Hazır ZIP proje içindeki özel `storage/app/private/releases/netvera-kristal-g
 - [Değişiklik günlüğü](CHANGELOG.md)
 - [Müşteri ön izlemesi](https://fotoselloo7-ui.github.io/kristal/)
 
+## 10 Aralık 2026 durumu
+
+Uygulama ve statik ön izleme güncellendi. **Canlıya alma yapılmadı.**
+
+| Konu | Durum |
+|---|---|
+| Alan adı | `kristalgroups.com` DNS çözümlenmiyor; ad sunucusunda bölge tanımlı görünmüyor. |
+| E-posta | Gerçek gönderim sınanmadı: [SMTP durumu](design/SMTP-VERIFICATION.md) |
+| Hosting ve staging | Erişim verilmedi: [yayın planı](design/HOSTING-DEPLOYMENT.md) |
+| Google yorumları | API anahtarı ve Place ID bekliyor: [entegrasyon](design/GOOGLE-INTEGRATION.md) |
+| Lisans | Ürün kodu doğrulaması ve anahtar bekliyor |
+| Metin uzunluğu | Başlık ve tablolar hariç hizmet sayfaları 600–970, ürünler 520–580, uygulamalar 150–170 kelime; hedefin altında |
+| Görseller | Yeni görsel üretilmedi; mevcut temsili görseller kullanıldı. Hizmet ve ürün kapakları 440×440 |
+| Yasal metinler | Firma bilgisi ve müşteri onayı bekliyor |
+
+Sayfa bazlı rapor: [SEO-AUDIT](design/SEO-AUDIT.md) · [anahtar kelime haritası](design/KEYWORD-MAP.md) · [araştırma](design/SEO-RESEARCH.md). Ekran görüntüleri yereldeki `storage/app/private/kristal-ekran-goruntuleri-20261210.zip` dosyasındadır.
+
 ## Firma içeriği
 
 Doğrudan eski ana sayfa, robots ve site haritası istekleri denetim sırasında zaman aşımına uğradı. Aşağıdaki karşılaştırma arama dizininde erişilen firma sayfalarını ve projede daha önce onaylanan kartviziti esas alır. Tam bir WordPress URL envanteri için eski sunucunun site haritası veya dışa aktarımı gerekir.
@@ -19,7 +36,7 @@ Doğrudan eski ana sayfa, robots ve site haritası istekleri denetim sırasında
 | Hizmetler | Soğuk odalar, depolama, atmosfer kontrollü muhafaza, şoklama, soğuk zincir ve gıda uygulamaları eski yayınla örtüşüyor. Su soğutma, meyve olgunlaştırma, dondurma ve deniz ürünleri için eski ayrı sayfalar bulunuyor. Bunların ayrıntıları müşteri onayı bekliyor. |
 | Ürünler | Eski yayında raf, hava perdesi ve soğuk oda kapısı geçiyor. Kapılar yeni portföyde yer alıyor. Raf ve hava perdesi için ayrı yeni ürün kaydı açılmadı. Kompresör, evaporatör ve soğutma gruplarının model listesi ve teknik belgeleri müşteri tarafından doğrulanmalı. |
 | Kurumsal | Endüstriyel soğutma, iklimlendirme, projelendirme ve kurulum iki kaynakta örtüşüyor. Eski sayfa altlığındaki yasal şirket adı ile projede onaylanan kartvizit unvanı farklı. Fatura veya ticaret sicili unvanı isteniyor. |
-| İletişim | Sabit hat `0242 528 50 01` iki kaynakta eşleşiyor. Mobil hat `0555 152 10 07` onaylı kartvizitten geliyor. Eski dizinde `info@kristalgroups.com` ve Alanya/Mahmutlar adresi kayıtlı. Bunların güncel kullanımı doğrulandıktan sonra panelden yayımlanabilir. |
+| İletişim | 10 Aralık 2026 onaylı bilgiler yayında: telefon ve WhatsApp `0541 225 10 07`, e-posta `info@kristalgroups.com`. Açık adres onay bekliyor. |
 | İddialar ve görseller | Eski ana sayfadaki deneyim süresi, referans logoları, sertifika ve garanti iddiaları için destekleyici belge bekleniyor. Mevcut üretilmiş görseller, temsili görsel olarak işaretlenmeye devam ediyor. |
 
 [Eski ana sayfanın dizin kaydı](https://www.kristalgroups.com/) · [Kurumsal sayfa](https://www.kristalgroups.com/kurumsal/) · [Eski raf sayfası](https://www.kristalgroups.com/soguk-oda-raflari/)
@@ -59,7 +76,7 @@ Prodüksiyon aktivasyonu için NetVera operatörü ürün kodunu merkezde oluşt
 
 ## Müşteriden beklenen içerik ve belgeler
 
-- Ticaret sicili veya fatura unvanı, güncel ofis adresi, e-posta ve WhatsApp numarası.
+- Ticaret sicili veya fatura unvanı ve güncel ofis adresi.
 - Hizmet ve ürün listelerinin onayı. Ürün modelleri, teknik föyler, kullanım koşulları ve PDF kataloğu.
 - Kullanım izni olan gerçek tesis, ekipman ve proje fotoğrafları. Proje adı ve müşteri referansını yayımlama izni.
 - Yayımlanabilir sertifikalar ile deneyim veya garanti iddialarını doğrulayan belgeler.

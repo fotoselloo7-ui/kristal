@@ -75,3 +75,18 @@ Yayımlanacak gerçek tesis ve proje görselleri, müşteri referansları, katal
 - `netvera-kristal-group-v1.0.0.zip` özel sürümler dizininde üretildi. 14.384 arşiv girdisi incelendi. Üretim bağımlılıkları, derlenmiş varlıklar, Türkçe kılavuzlar, `.env.example` ve yalnız bir SQL şeması doğrulandı. SQL içindeki tek kayıt grubu migrasyon geçmişiydi. Arşivde gerçek ortam dosyası, test veritabanı, anahtar, özel yedek veya Git geçmişi bulunmadı.
 - ZIP temiz dizine açıldı. Composer çalıştırmadan web kurulum ekranı boş MariaDB veritabanında kurulum yaptı, otomatik kilitlendi ve yeni 301 kuralı çalıştı. Ayrı sınamada paketteki SQL içe aktarıldı. SQL yedeği başka boş şemaya geri yüklendi ve 48 içerik döndü. Medya geri yüklemesinin SHA-256 değeri kaynakla eşleşti.
 - Çıkarılan pakette izole süresi dolmuş lisansla halka açık sayfa HTTP 503 döndürdü. Yönetici giriş GET ve POST işlemleri ile etkinleştirme ve manuel kontrol düğmelerini içeren yetkili lisans ekranı açıldı. NetVera üretim aktivasyonu, gerçek cPanel yapılandırması ve müşterinin SMTP hesabı bu yerel doğrulamanın dışındadır.
+
+## 10 Aralık 2026 denetimi
+
+Ortam: PHP 8.3, yerel MariaDB (site), geçici SQLite kopyası (yönetim paneli), Chrome.
+
+- `tests/smoke.php`, `tests/blog.php`, `tests/channels.php` geçti.
+- Site haritasındaki 43 sayfa 320, 360, 390, 414, 768, 1024, 1440 ve 1920 px'te otomatik tarandı: yatay taşma, kırılan buton, birden fazla H1 ve eksik ALT bulunmadı. 260 iç bağlantı ve 67 görselde kırık yok.
+- Statik ön izleme: 48 HTML, tümü noindex, kırık yol, POST formu veya sır benzeri değer yok.
+- Tarayıcıdan ana sayfa formu gönderildi; kayıt ve talep numarası oluştu, test kaydı silindi.
+- Mobil 360 px: hizmet ön seçimi çalıştı; form odağında dock ve WhatsApp gizlendi; dock hedefleri 63×59 px.
+- Harita iframe'i yüklendi; işletme ve yol tarifi bağlantıları doğru işletmeyi açtı.
+- Yönetim: 27 ekran 1440 ve 390 px'te HTTP 200 ve taşmasız. İki hizmet kaydı panelden kaydedildi; paylaşım görselinin silinmesi bulunup düzeltildi. TOTP bu turda yeniden sınanmadı.
+- Lighthouse mobil (yerel): ana sayfa erişilebilirlik 100, en iyi uygulamalar 100, SEO 100. Hizmet detayı aynı üçünde 100; CLS 0,104 idi, font ön yüklemesinden sonra tarayıcı ölçümünde 0.
+- Performans (412 px, Slow 4G, 4× CPU, tek işlemli yerel PHP sunucusu): LCP ana sayfa 2,54–2,57 sn, hizmet 2,33 sn, ürün 2,21 sn; CLS ≤ 0,001. Ana sayfa 2,5 sn hedefinin hemen üstündedir. Lighthouse performans puanı ve INP ölçülmedi; üretim sunucusunda tekrar ölçülmelidir.
+- JSON-LD blokları ayrıştırıldı; Google Zengin Sonuç Testi ve Schema Markup Validator canlı adres olmadığı için çalıştırılmadı.

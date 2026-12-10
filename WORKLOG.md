@@ -17,6 +17,16 @@
 
 ### Sayfa içerikleri ve SEO
 - 8 hizmet, 4 ürün ve 4 uygulama için ayrı metinler `database/seeders/kristal-pages/` altında. `php artisan kristal:content-import` yalnız başlangıç metni değişmemiş kayıtları günceller.
-- Hizmetler yaklaşık 700–1.100, ürünler 620–720 görünür kelime. İstenen 1.200–1.600 / 900–1.500 aralığının altında; dolgu yapılmadı.
+- Hizmetler yaklaşık 700–1.100, ürünler 620–720 görünür kelime. İstenen 1.200–1.600 / 900–1.500 aralığının altında; dolgu yapılmadı. Başlık ve tablo hariç sayımda 600–970 / 520–580 (SEO raporundaki değerler).
 - MEB bakım PDF kaynağı 404 verdiği için kaldırıldı.
 - Google TR aramasında dört sorgu okundu, beşincide reCAPTCHA çıktı; aşılmadı.
+
+### Tarayıcı denetimi ve düzeltmeler
+- 43 sayfa × 8 genişlik tarandı, sorun yok. Yönetim ekranları geçici SQLite kopyasında ve yalnız orada geçerli test hesabıyla denetlendi; kullanıcının veritabanı ve hesabı kullanılmadı.
+- Düzeltildi: panel kaydında `og_image` silinmesi; hizmet sayfasında yazı tipi kaynaklı kayma; hizmet sayfası yerleşimi; başlık ve açıklama uzunlukları; yorum ekranı durum listesi.
+- `deploy/install.sql` yeni talep sütunları ve migrasyon kaydıyla elle güncellendi (yerel DB kullanıcısı geçici veritabanı açamıyor; sütunlar yerel tabloyla karşılaştırıldı).
+- Üç test dosyası geçti.
+
+### Yayın hazırlığı
+- `kristalgroups.com` DNS `SERVFAIL`; RDAP kaydı etkin, ad sunucusu sorguyu reddediyor. Hiçbir DNS kaydı değiştirilmedi.
+- Hosting oturumu verilmediği için staging ve canlı işlem yapılmadı.

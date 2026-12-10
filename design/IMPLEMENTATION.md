@@ -4,7 +4,7 @@
 - homepage-reference.png (841 × 1870): seçilen koyu endüstriyel ana sayfa. Orijinal dosya SHA-256: 3d15b1f4313a5e62bc068e4bb2f5282b91286355ea5cddb12281c1888093f6cf
 Dosyaları değiştirmeden sakla; bunlar referans, webde optimizasyon için türevleri ayrı dosyaya yaz. Dosyalar eksikse kullanıcıdan referans paketini eklemesini iste.
 ## Öncelik
-Kullanıcının son onayladığı logo, ana sayfa maketindeki kar tanesi logonun yerine geçer. Maketteki kurgusal bina logosu/iletişim bilgileri gerçek kabul edilmez. Kartvizitten bilinen telefonlar 0242 528 50 01 ve 0555 152 10 07; domain kristalgroups.com. Onaysız adres, e-posta, sertifika, deneyim ve proje sayısını yayınlama.
+Kullanıcının son onayladığı logo, ana sayfa maketindeki kar tanesi logonun yerine geçer. Maketteki kurgusal bina logosu/iletişim bilgileri gerçek kabul edilmez. Onaylı telefon ve WhatsApp 0541 225 10 07, e-posta info@kristalgroups.com; domain kristalgroups.com. İletişim bilgileri yalnız Site Ayarları üzerinden yönetilir. Onaysız adres, sertifika, deneyim ve proje sayısını yayınlama.
 ## Uygulama hedefi
 Referansa azami görsel sadakat: yakın ekran genişliğinde blok yükseklikleri, boşluklar, oranlar, çizgiler, degrade ve renkler ölçülerek uygulanır. Pixel-perfect hedefi görsel karşılaştırma ile doğrulanır; doğrulanmadan %100 denmez.
 - Üst bar ve yatay menü; logo orijinal oranıyla, kar tanesi yok. Header için onaylı PNG'den yalnız boş dış alan kırpılabilir; işaret ve kelime biçimi asla değişmez. Şeffaf türev gerekirse logo pikselleri korunur; dalga efektinin kaldırılması için onay alınır. Footer aynı logo. Favicon için yalnız mevcut K ambleminden kırpılmış türev.
@@ -53,3 +53,10 @@ Referansa azami görsel sadakat: yakın ekran genişliğinde blok yükseklikleri
 - Ana sayfa blog kartlarında özet yoktur; kategori, tarih, başlık, kapak ve devam bağlantısı korunur. Blog liste ve ilgili yazı kartlarında özet kalır.
 - Mobil alt menü kenarlardan boşluklu yuvarlatılmış dock, eşit ikon yuvaları, aktif sekme, teklif vurgusu ve güvenli alan kullanır. Form odaklanması ve çerez bildirimi önceki davranışı korur.
 - Blog detaylarında başlık/kapak vitrini, okunabilir makale paneli, içindekiler, tablo ve SSS tasarımı bulunur. İçerik ve SEO verileri korunur. Ürün detayları ayrı ürün vitrini, teklif ve ürün listesi bağlantıları, mevcut teknik bilgiler ve ilgili ürünleri kullanır. Eksik teknik değerler uydurulmaz. Dar ekranlar tek kolona döner. PHP ve statik ön izleme aynı varlıkları kullanır.
+
+## 10 Aralık 2026 – iletişim kanalları ve içerik sayfaları
+- Ana sayfa sırası: slider, avantajlar, hizmetler, kurumsal, ürünler, uygulamalar ve referanslar, blog, "Müşterilerimiz Ne Diyor?", teklif formu, iletişim ve harita, alt bilgi. Eski teklif bandı formla birleşti; kaydı panelde taslak olarak durur.
+- Yüzen WhatsApp düğmesi mobilde dock'un üstünde durur; çerez bildirimi açıkken ve form alanı odaktayken gizlenir.
+- Mikro hareketler 180–280 ms; kaydırmayla belirme ilk ekrana uygulanmaz, JavaScript yoksa içerik görünür ve azaltılmış hareket tercihinde kapanır.
+- Hizmet ve uygulama detayları ürün vitrini başlığını paylaşır; üçten fazla bölümde masaüstünde yan sütunda içindekiler bulunur.
+- İlk ekranda kullanılan dört Poppins dosyası ön yüklenir.

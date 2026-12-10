@@ -72,9 +72,15 @@ CREATE TABLE `inquiries` (
   `attachments` json DEFAULT NULL,
   `admin_notes` text DEFAULT NULL,
   `status_history` json DEFAULT NULL,
+  `source` varchar(20) DEFAULT NULL,
+  `notification_status` varchar(20) DEFAULT NULL,
+  `notification_error` varchar(190) DEFAULT NULL,
+  `notification_attempts` smallint(5) unsigned NOT NULL DEFAULT 0,
+  `notified_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `inquiries_reference_unique` (`reference`),
-  KEY `inquiries_kind_index` (`kind`)
+  KEY `inquiries_kind_index` (`kind`),
+  KEY `inquiries_notification_status_index` (`notification_status`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -106,7 +112,7 @@ CREATE TABLE `migrations` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 /*!40000 ALTER TABLE `migrations` DISABLE KEYS */;
-INSERT INTO `migrations` VALUES (1,'2026_12_07_000001_create_users_table',1),(2,'2026_12_07_000002_create_cms_tables',1),(3,'2026_12_07_000003_add_inquiry_kind',1),(4,'2026_12_07_000004_add_cms_roles_and_totp',1),(5,'2026_12_07_000005_add_site_management',1),(6,'2026_12_09_000006_add_project_quotes_and_blog_section',1);
+INSERT INTO `migrations` VALUES (1,'2026_12_07_000001_create_users_table',1),(2,'2026_12_07_000002_create_cms_tables',1),(3,'2026_12_07_000003_add_inquiry_kind',1),(4,'2026_12_07_000004_add_cms_roles_and_totp',1),(5,'2026_12_07_000005_add_site_management',1),(6,'2026_12_09_000006_add_project_quotes_and_blog_section',1),(7,'2026_12_10_000007_add_customer_channels',1);
 /*!40000 ALTER TABLE `migrations` ENABLE KEYS */;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8 */;
