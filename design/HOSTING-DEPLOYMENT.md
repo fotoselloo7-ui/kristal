@@ -6,10 +6,10 @@
 |---|---|
 | Alan adı | `kristalgroups.com` hosting paketine tanımlandı, DNS çözümleniyor |
 | Hosting / cPanel | TürkTicaret cPanel. Alan adı ve alt alan adı ekleme yalnız müşteri panelinden yapılabiliyor. Yalnız bu alan adına ait öğelere dokunulur. |
-| PHP sürümü (sunucu) | Doğrulanmadı. 8.3 veya üzeri gerekir. |
+| PHP sürümü (sunucu) | 8.4.25 (web isteğiyle doğrulandı) |
 | Uygulama yolu | `/home/HESAP/kristalgroups.com`, belge kökü `.../kristalgroups.com/public` (dosyalar yüklendi; `deploy/server-setup.sh` kullanıcı girişini bekliyor) |
 | Veritabanı | Oluşturulmadı |
-| SSL | `https://kristalgroups.com` geçerli sertifikayla yanıt veriyor; yanıt 404, çünkü site yüklenmedi. HTTP → HTTPS yönlendirmesi kapalı. |
+| SSL | `https://kristalgroups.com` geçerli sertifikayla yanıt veriyor. HTTP → HTTPS yönlendirmesi bu alan adı için açıldı ancak henüz etkisi görülmedi; kurulumdan sonra yeniden bakılacak. |
 | Cron | Kurulmadı. `*/15 * * * * /PHP/YOLU /home/HESAP/apps/kristal/artisan schedule:run` |
 | SMTP | Sınanmadı |
 | Lisans | `netvera-corporate-cms` ürün kodu merkezde doğrulanmadı; anahtar verilmedi |
