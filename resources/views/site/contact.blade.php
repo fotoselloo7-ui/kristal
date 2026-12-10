@@ -10,29 +10,18 @@
         <div class="contact-grid">
         <div class="form-contact page-panel">
             <h2>{{ $site->text('footer_contact') }}</h2>
-            @foreach(['phone', 'mobile'] as $field)
-                @if($number = $site->setting($field))
-                    <p><x-site-icon name="phone" /> <a href="tel:{{ $site->telephone($number) }}">{{ $number }}</a></p>
-                @endif
-            @endforeach
-            @if($email = $site->setting('email'))
-                <p><x-site-icon name="mail" /> <a href="mailto:{{ $email }}">{{ $email }}</a></p>
-            @endif
-            @if($address = $site->setting('address'))<p><x-site-icon name="map-pin" /> {{ $address }}</p>@endif
-            @if($whatsapp = $site->setting('whatsapp'))
-                <p><x-site-icon name="message-circle" /> <a href="https://wa.me/{{ ltrim($site->telephone($whatsapp), '+') }}">WhatsApp</a></p>
-            @endif
+            @include('site.contact-links')
         </div>
         <div class="page-panel contact-panel">
         @if($site->preview)
             <p class="notice">Bu ön izlemede form gönderimi kapalıdır. Telefon bağlantılarını kullanarak iletişime geçebilirsiniz.</p>
         @else
-            @if(session('inquiry_received'))<p class="notice" role="status">{{ $site->text('submitted') }}</p>@endif
+            @if($reference = session('inquiry_received'))<p class="notice notice-success" role="status">{{ $site->text('submitted') }}@if(is_string($reference)) {{ $site->text('quote_reference') }}: <strong>{{ $reference }}</strong>@endif</p>@endif
             @if($errors->any())
                 <div class="errors" role="alert"><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
             @endif
             <h2>{{ $site->text($quote ? 'brief' : 'send_message') }}</h2>
-            <form class="inquiry-form" method="post" action="{{ $site->link($site->path) }}">
+            <form class="inquiry-form" method="post" action="{{ $site->link($site->path) }}" data-quote-form>
                 @csrf
                 <label>{{ $site->text('name') }} <input name="name" autocomplete="name" value="{{ old('name') }}" maxlength="100" required></label>
                 <label>{{ $site->text('company') }} <input name="company" autocomplete="organization" value="{{ old('company') }}" maxlength="150"></label>
@@ -43,11 +32,17 @@
                 <label class="full">{{ $site->text('message') }} <textarea name="message" maxlength="3000" minlength="10" rows="5" required>{{ old('message') }}</textarea></label>
                 <div class="honeypot" aria-hidden="true"><label>{{ $site->text('website') }} <input name="website" tabindex="-1" autocomplete="off"></label></div>
                 <label class="full check"><input name="privacy" type="checkbox" value="1" @checked(old('privacy')) required> {{ $site->text('privacy') }}</label>
+                <span class="quote-help full" role="status" hidden data-quote-progress>{{ $site->text('quote_sending') }}</span>
                 <button class="button button-primary" type="submit">{{ $site->text($quote ? 'send_quote' : 'send') }} <x-site-icon name="arrow-right" /></button>
             </form>
         @endif
         </div>
         </div>
+        @if($site->map()['show_contact'])
+            <section class="contact-location" aria-label="{{ $site->map()['title'] }}">
+                @include('site.map')
+            </section>
+        @endif
     </div>
 </div>
 @endsection

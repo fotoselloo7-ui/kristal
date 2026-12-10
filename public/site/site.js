@@ -57,7 +57,11 @@ for (const slider of document.querySelectorAll('[data-slider]')) {
     if (!dots) continue;
     const buttons = Array.from(dots.querySelectorAll('button'));
     const show = (index) => {
-        slides.forEach((slide, position) => { slide.hidden = position !== index; });
+        // The first slide is never animated on load, so it stays the stable LCP element.
+        slides.forEach((slide, position) => {
+            slide.classList.toggle('is-entering', position === index && slide.hidden);
+            slide.hidden = position !== index;
+        });
         buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
     };
     dots.hidden = false;
@@ -182,22 +186,58 @@ if (consent) {
         settings?.focus();
     });
 }
-const quoteForm = document.querySelector('[data-quote-form]');
-if (quoteForm) {
-    const submit = quoteForm.querySelector('button[type=submit]');
-    const progress = quoteForm.querySelector('[data-quote-progress]');
-    quoteForm.addEventListener('submit', () => {
+for (const form of document.querySelectorAll('[data-quote-form]')) {
+    const submit = form.querySelector('button[type=submit]');
+    const progress = form.querySelector('[data-quote-progress]');
+    form.addEventListener('submit', () => {
         submit.disabled = true;
-        progress.hidden = false;
-        quoteForm.setAttribute('aria-busy', 'true');
+        if (progress) progress.hidden = false;
+        form.setAttribute('aria-busy', 'true');
     });
     window.addEventListener('pageshow', () => {
         submit.disabled = false;
-        progress.hidden = true;
-        quoteForm.removeAttribute('aria-busy');
+        if (progress) progress.hidden = true;
+        form.removeAttribute('aria-busy');
     });
 }
 document.querySelector('[data-quote-result]')?.focus();
+
+/* Google reviews are requested only when the section approaches the viewport. */
+for (const box of document.querySelectorAll('[data-reviews]')) {
+    const load = () => {
+        box.textContent = box.dataset.loading;
+        fetch(box.dataset.reviews, {credentials: 'same-origin', headers: {Accept: 'text/html'}})
+            .then(response => response.status === 200 ? response.text() : '')
+            .then(html => { box.innerHTML = html; })
+            .catch(() => { box.textContent = ''; });
+    };
+    if (!('IntersectionObserver' in window)) { load(); continue; }
+    const watcher = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        watcher.disconnect();
+        load();
+    }, {rootMargin: '400px'});
+    watcher.observe(box);
+}
+
+/* Scroll-in effect for content below the first screen. Without JavaScript everything stays visible. */
+(() => {
+    const limited = navigator.connection?.saveData || (navigator.hardwareConcurrency || 8) <= 2 || (navigator.deviceMemory || 8) <= 2;
+    if (limited || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const targets = Array.from(document.querySelectorAll('main :is(.section-heading,.card-grid>.content-card,.blog-grid>.blog-card,.about-content,.quote-home>*,.location-grid>*,.product-body>.page-panel,.service-body>section)'))
+        .filter(element => element.getBoundingClientRect().top > window.innerHeight);
+    if (!targets.length) return;
+    const watcher = new IntersectionObserver(entries => {
+        entries.filter(entry => entry.isIntersecting).forEach((entry, position) => {
+            const element = entry.target;
+            watcher.unobserve(element);
+            element.style.setProperty('--reveal-delay', Math.min(position, 3) * 70 + 'ms');
+            element.classList.add('is-in');
+            setTimeout(() => element.classList.remove('reveal', 'is-in'), 800);
+        });
+    }, {rootMargin: '0px 0px -6% 0px'});
+    targets.forEach(element => { element.classList.add('reveal'); watcher.observe(element); });
+})();
 
 /* Shared by Laravel and every static preview page; no new routes or API calls. */
 (() => {

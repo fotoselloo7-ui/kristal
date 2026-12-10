@@ -7,6 +7,10 @@
     $quotePath = $site->link('/teklif');
     $policy = $site->records('legal')->first(fn ($page) => in_array($page->slug, ['kvkk', 'aydinlatma-metni', 'kvkk-aydinlatma-metni'], true));
     $serviceOptions = $site->records('service')->mapWithKeys(fn ($record) => [$record->slug => $record->label()]);
+    // Detail pages link here with ?hizmet= or ?urun=; only published records are accepted.
+    $requestedService = ! $site->preview && is_string(request()->query('hizmet')) ? $site->record('service', request()->query('hizmet'))?->slug : null;
+    $productSlug = ! $site->preview ? old('product', request()->query('urun')) : null;
+    $product = is_string($productSlug) ? $site->record('product', $productSlug) : null;
     $types = array_combine(\App\Support\ProjectQuote::TYPES, array_map(fn ($key) => $tr('type_'.$key), \App\Support\ProjectQuote::TYPES));
 @endphp
 <div class="page-content quote-page">
@@ -29,7 +33,14 @@
                     @if($site->preview)<p class="notice">{{ $tr('preview') }}</p>@endif
                     @if($feedback->any())<p class="errors" role="alert">{{ $tr('correct_fields') }}</p>@endif
                     <form class="quote-form" @unless($site->preview) method="post" action="{{ $quotePath }}" enctype="multipart/form-data" data-quote-form @endunless>
-                        @unless($site->preview) @csrf @endunless
+                        @unless($site->preview)
+                            @csrf
+                            <input type="hidden" name="source" value="{{ old('source', $product ? 'product' : ($requestedService ? 'service' : 'quote')) }}">
+                            @if($product)
+                                <input type="hidden" name="product" value="{{ $product->slug }}">
+                                <p class="notice">{{ $tr('product') }}: <strong>{{ $product->label() }}</strong></p>
+                            @endif
+                        @endunless
                         <fieldset @disabled($site->preview)>
                             <legend><x-site-icon name="users" /> {{ $tr('identity') }}</legend>
                             <div class="inquiry-form">
@@ -46,7 +57,7 @@
                         <fieldset @disabled($site->preview)>
                             <legend><x-site-icon name="drafting-compass" /> {{ $tr('project') }}</legend>
                             <div class="inquiry-form">
-                                <x-project-quote-field name="service" :label="$tr('service')" :options="$serviceOptions" :empty-label="$tr('unknown')" />
+                                <x-project-quote-field name="service" :label="$tr('service')" :options="$serviceOptions" :empty-label="$tr('unknown')" :selected="$requestedService" />
                                 <x-project-quote-field name="sector" :label="$tr('sector')" maxlength="120" />
                                 <x-project-quote-field name="project_type" :label="$tr('project_type')" :options="$types" :empty-label="$tr('unknown')" />
                                 <x-project-quote-field name="location" :label="$tr('location')" maxlength="255" />
@@ -91,12 +102,7 @@
                 </ol>
                 <div class="form-contact quote-contact">
                     <h2>{{ $site->text('footer_contact') }}</h2>
-                    @foreach(['phone', 'mobile'] as $field)
-                        @if($number = $site->setting($field))
-                            <p><x-site-icon name="phone" /> <a href="tel:{{ $site->telephone($number) }}">{{ $number }}</a></p>
-                        @endif
-                    @endforeach
-                    @if($email = $site->setting('email'))<p><x-site-icon name="mail" /> <a href="mailto:{{ $email }}">{{ $email }}</a></p>@endif
+                    @include('site.contact-links')
                 </div>
                 <details id="teklif-aydinlatma" open>
                     <summary>{{ $tr('privacy_notice') }}</summary>

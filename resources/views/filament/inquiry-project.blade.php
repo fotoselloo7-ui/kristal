@@ -13,6 +13,16 @@
         </dl>
     </section>
     <section class="kristal-inquiry-card">
+        <h3>Kaynak ve bildirim</h3>
+        <dl>
+            <div><dt>Talep numarası</dt><dd>{{ $inquiry->reference ?? 'KG-'.$inquiry->id }}</dd></div>
+            <div><dt>Geldiği sayfa</dt><dd>{{ \App\Models\Inquiry::SOURCES[$inquiry->source] ?? '—' }}</dd></div>
+            @if($project['product_title'] ?? null)<div><dt>Ürün</dt><dd>{{ $project['product_title'] }}</dd></div>@endif
+            <div><dt>E-posta bildirimi</dt><dd>{{ \App\Models\Inquiry::NOTIFICATIONS[$inquiry->notification_status] ?? '—' }}@if($inquiry->notification_error) · {{ $inquiry->notification_error }}@endif</dd></div>
+            <div><dt>Deneme sayısı</dt><dd>{{ $inquiry->notification_attempts }}</dd></div>
+        </dl>
+    </section>
+    <section class="kristal-inquiry-card">
         <h3>{{ $inquiry->subject ?: 'Mesaj' }}</h3>
         <p class="kristal-inquiry-message">{{ $inquiry->message ?: 'Mesaj eklenmemiş.' }}</p>
     </section>

@@ -2,7 +2,7 @@
 <html lang="{{ $site->locale }}">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     @php
         $search = \App\Support\SiteSeo::forPage($site, $seoRecord ?? null);
         $metaDescription = $search['seo_description'] ?? \App\Support\SiteSeo::description($site, $seoRecord ?? null, $description ?? null, $title ?? null);
@@ -13,7 +13,7 @@
     @endphp
     <title>{{ $standaloneTitle ? $pageTitle : implode(' | ', array_filter([$pageTitle, $brandTitle])) }}</title>
     <meta name="description" content="{{ $metaDescription }}">
-    @if($site->preview || ($noindex ?? false) || $excludeFromIndex)
+    @if($site->preview || ($noindex ?? false) || $excludeFromIndex || (! config('kristal.indexing') && app()->isProduction()))
         <meta name="robots" content="noindex,nofollow">
     @endif
     @unless($site->preview || ($noindex ?? false))
@@ -37,6 +37,7 @@
         @if($ogAlt = $search['og_alt'] ?? $site->libraryAlt($search['og_media_id'] ?? null))
             <meta property="og:image:alt" content="{{ $ogAlt }}">
         @endif
+        <meta name="twitter:card" content="summary_large_image">
     @endunless
     <link rel="icon" href="{{ $site->appearance->customImage('favicon') ?? $site->asset(\App\Support\BrandAppearance::DEFAULT_IMAGES['favicon']) }}">
     <link rel="stylesheet" href="{{ $site->asset('site/site.css') }}">
@@ -57,6 +58,7 @@
 @include('site.header')
 <main id="ana-icerik">@yield('content')</main>
 @include('site.footer')
+@include('site.whatsapp-float')
 @php($tracking = $site->trackingIds())
 @if($tracking || $site->measuresInteractions())
     <section class="cookie-consent" aria-label="{{ $site->text('cookies') }}" data-analytics="{{ $tracking['analytics'] ?? '' }}" data-ads="{{ $tracking['ads'] ?? '' }}"

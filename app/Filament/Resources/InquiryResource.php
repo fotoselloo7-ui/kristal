@@ -4,6 +4,10 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\InquiryResource\Pages\ManageInquiries;
 use App\Models\Inquiry;
+use App\Support\InquiryNotifier;
+use Filament\Actions\Action;
+use Filament\Notifications\Notification;
+use Illuminate\Support\Facades\RateLimiter;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Select;
@@ -31,6 +35,23 @@ class InquiryResource extends Resource
         return parent::getEloquentQuery()->when(static::KIND, fn (Builder $query, string $kind) => $query->where('kind', $kind));
     }
 
+    public static function getNavigationBadge(): ?string
+    {
+        $failed = static::getEloquentQuery()->where('notification_status', 'failed')->count();
+
+        return $failed ? (string) $failed : null;
+    }
+
+    public static function getNavigationBadgeColor(): string
+    {
+        return 'danger';
+    }
+
+    public static function getNavigationBadgeTooltip(): string
+    {
+        return 'E-posta bildirimi başarısız olan kayıtlar';
+    }
+
     public static function form(Schema $schema): Schema
     {
         return $schema->columns(2)->components([
@@ -52,6 +73,10 @@ class InquiryResource extends Resource
             TextColumn::make('status')->label('Durum')->badge()->color(fn ($state) => match ($state) {
                 'new' => 'primary', 'approved', 'closed' => 'success', 'rejected' => 'danger', default => 'warning',
             })->formatStateUsing(fn ($state, Inquiry $record) => $record->statuses()[$state] ?? $state),
+            TextColumn::make('source')->label('Kaynak')->formatStateUsing(fn ($state) => Inquiry::SOURCES[$state] ?? $state)->placeholder('—')->toggleable(),
+            TextColumn::make('notification_status')->label('E-posta')->badge()->placeholder('—')
+                ->color(fn ($state) => match ($state) { 'sent' => 'success', 'failed' => 'danger', default => 'warning' })
+                ->formatStateUsing(fn ($state) => Inquiry::NOTIFICATIONS[$state] ?? $state),
             TextColumn::make('created_at')->label('Tarih')->dateTime('d.m.Y H:i')->timezone('Europe/Istanbul')->sortable(),
         ])->defaultSort('created_at', 'desc')->filters([
             SelectFilter::make('kind')->label('Tür')->visible(static::KIND === null)->options(['quote' => 'Teklif', 'message' => 'Mesaj']),
@@ -76,6 +101,22 @@ class InquiryResource extends Resource
                     return $current;
                 });
             }),
+            Action::make('resend')->label('Yeniden gönder')->icon('heroicon-o-arrow-path')->color('warning')
+                ->requiresConfirmation()->modalDescription('Bildirim e-postası aynı kayıt için yeniden gönderilir. Yeni talep oluşturulmaz.')
+                ->visible(fn (Inquiry $record) => $record->notification_status !== 'sent' && auth()->user()?->can('update', $record))
+                ->action(function (Inquiry $record): void {
+                    abort_unless(auth()->user()?->can('update', $record), 403);
+                    $status = null;
+                    RateLimiter::attempt('kristal-resend:'.$record->id, 3, function () use ($record, &$status): void {
+                        $status = InquiryNotifier::send($record->fresh(), receipt: false);
+                    }, 60);
+                    match ($status) {
+                        'sent' => Notification::make()->title('Bildirim SMTP sunucusuna teslim edildi.')->success()->send(),
+                        'not_configured' => Notification::make()->title('SMTP ayarları henüz etkin değil.')->warning()->send(),
+                        null => Notification::make()->title('Bir dakika sonra tekrar deneyin.')->warning()->send(),
+                        default => Notification::make()->title('Gönderim yine başarısız. SMTP ayarlarını kontrol edin.')->danger()->send(),
+                    };
+                }),
             DeleteAction::make(),
         ]);
     }

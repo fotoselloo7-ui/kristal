@@ -23,15 +23,15 @@ class SiteController
     {
         $schema = [
             '@context' => 'https://schema.org',
-            '@type' => 'Organization',
-            'name' => $site->setting('title', 'Kristal Group'),
-            'legalName' => $site->setting('company'),
-            'url' => $site->seoLink('/'),
-            'logo' => $site->appearance->customImage('header_logo') ?? $site->asset(BrandAppearance::DEFAULT_IMAGES['header_logo']),
+            '@graph' => [
+                self::organization($site),
+                [
+                    '@type' => 'WebSite', '@id' => $site->seoLink('/').'#website', 'url' => $site->seoLink('/'),
+                    'name' => $site->setting('title', 'Kristal Group'), 'inLanguage' => $site->locale,
+                    'publisher' => ['@id' => $site->seoLink('/').'#organization'],
+                ],
+            ],
         ];
-        if ($number = $site->setting('phone')) {
-            $schema['telephone'] = $site->telephone($number);
-        }
 
         return view('home', compact('site', 'schema'));
     }
@@ -170,6 +170,31 @@ class SiteController
         ]);
     }
 
+    /** Becomes a LocalBusiness only once a verified postal address is published in Site Settings. */
+    private static function organization(Site $site): array
+    {
+        $phone = $site->setting('phone') ? $site->telephone($site->setting('phone')) : null;
+        $address = $site->setting('address');
+
+        return array_filter([
+            '@type' => $address ? 'LocalBusiness' : 'Organization',
+            '@id' => $site->seoLink('/').'#organization',
+            'name' => $site->setting('title', 'Kristal Group'),
+            'legalName' => $site->setting('company'),
+            'url' => $site->seoLink('/'),
+            'logo' => $site->appearance->customImage('header_logo') ?? $site->asset(BrandAppearance::DEFAULT_IMAGES['header_logo']),
+            'image' => $site->asset('site/images/og.webp'),
+            'email' => $site->setting('email'),
+            'telephone' => $phone,
+            'address' => $address ? ['@type' => 'PostalAddress', 'streetAddress' => $address, 'addressCountry' => 'TR'] : null,
+            'hasMap' => $address ? $site->map()['business_url'] : null,
+            'contactPoint' => $phone ? array_filter([
+                '@type' => 'ContactPoint', 'contactType' => 'customer service', 'telephone' => $phone,
+                'email' => $site->setting('email'), 'availableLanguage' => 'tr',
+            ]) : null,
+        ]);
+    }
+
     private static function publisher(Site $site): array
     {
         return [
@@ -193,6 +218,9 @@ class SiteController
             'name' => $title,
             'url' => $site->seoLink($site->path),
         ];
+        if (! $quote) {
+            $schema['mainEntity'] = self::organization($site);
+        }
 
         return view($quote ? 'site.quote' : 'site.contact', [
             'site' => $site, 'title' => $title, 'quote' => $quote, 'schema' => $schema,

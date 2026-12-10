@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\BackupDownloadController;
+use App\Http\Controllers\GoogleReviewsController;
 use App\Http\Controllers\InstallController;
 use App\Http\Controllers\LocalizedSiteController;
 use App\Http\Controllers\SiteController;
@@ -19,6 +20,7 @@ Route::middleware(RequireSiteLicense::class)->group(function (): void {
     Route::get('/', [SiteController::class, 'home'])->name('home');
     Route::get('/site-haritasi', [SiteController::class, 'directory']);
     Route::get('/sitemap.xml', [SiteController::class, 'sitemap']);
+    Route::get('/google-yorumlari', GoogleReviewsController::class)->name('site.reviews')->middleware('throttle:20,1,kristal-reviews:');
     Route::post('/site-metrics', SiteMetricsController::class)->name('site.metrics')->middleware('throttle:60,1,kristal-metrics:')->block(10, 10);
 
     foreach (['/iletisim' => 'message', '/teklif' => 'quote'] as $path => $kind) {

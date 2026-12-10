@@ -12,6 +12,12 @@ use Illuminate\Support\Facades\Storage;
 
 final class Site
 {
+    public const WHATSAPP_MESSAGES = [
+        'whatsapp_message' => 'Merhaba, Kristal Group hizmetleri hakkında bilgi almak istiyorum.',
+        'whatsapp_product_message' => 'Merhaba, :name hakkında bilgi ve teklif almak istiyorum.',
+        'whatsapp_service_message' => 'Merhaba, :name hakkında bilgi almak istiyorum.',
+    ];
+
     public readonly Collection $content;
     public readonly array $settings;
     public readonly BrandAppearance $appearance;
@@ -294,6 +300,25 @@ final class Site
         $digits = preg_replace('/[^0-9]/', '', $number ?? '');
 
         return str_starts_with($digits, '0') ? '+90'.substr($digits, 1) : '+'.$digits;
+    }
+
+    /** Prefilled chat link for the current page, or null when WhatsApp is switched off. */
+    public function whatsappUrl(?Content $record = null): ?string
+    {
+        $number = $this->setting('whatsapp');
+        if (blank($number) || ! ($this->setting('whatsapp_enabled') ?? true)) {
+            return null;
+        }
+        $key = match ($record?->type) { 'product' => 'whatsapp_product_message', 'service' => 'whatsapp_service_message', default => 'whatsapp_message' };
+        $message = $this->locale === 'tr' ? ($this->setting($key) ?: self::WHATSAPP_MESSAGES[$key]) : '';
+        $message = str_replace([':name', '[ürün adı]', '[hizmet adı]'], $record?->label() ?? '', $message);
+
+        return 'https://wa.me/'.ltrim($this->telephone($number), '+').($message === '' ? '' : '?text='.rawurlencode($message));
+    }
+
+    public function map(): array
+    {
+        return MapSettings::current($this->preview);
     }
 
     public function trackingIds(): array

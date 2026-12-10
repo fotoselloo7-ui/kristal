@@ -42,7 +42,8 @@ class SystemMail extends Page
         $enabled = fn (Get $get): bool => (bool) $get('enabled');
 
         return $schema->statePath('data')->components([
-            Section::make('Gönderim ayarları')->columns(2)->schema([
+            Section::make('Gönderim ayarları')->columns(2)
+                ->description('Sunucu, port ve şifreleme değerlerini cPanel → Email Accounts → Connect Devices ekranından aynen alın. 465 portu TLS, 587 portu STARTTLS kullanır.')->schema([
                 Toggle::make('enabled')->label('Bu SMTP ayarlarını kullan')->live()->columnSpanFull(),
                 TextInput::make('host')->label('Sunucu')->regex('/^[a-zA-Z0-9.-]+$/D')->maxLength(253)->required($enabled),
                 TextInput::make('port')->label('Port')->integer()->minValue(1)->maxValue(65535)->required($enabled),
@@ -54,6 +55,7 @@ class SystemMail extends Page
                     ->helperText('Boş bıraktığınızda kayıtlı parola korunur.'),
                 Toggle::make('clear_password')->label('Kayıtlı parolayı sil'),
                 TextInput::make('recipient')->label('Teklif ve mesaj bildirim adresi')->email()->maxLength(254),
+                Toggle::make('send_receipt')->label('Talep sahibine "talebiniz alındı" e-postası gönder')->columnSpanFull(),
             ]),
         ]);
     }
@@ -77,7 +79,7 @@ class SystemMail extends Page
     {
         return [
             Action::make('testMail')->label('SMTP test iletisi gönder')
-                ->schema([TextInput::make('to')->label('Test alıcısı')->email()->required()->maxLength(254)])
+                ->schema([TextInput::make('to')->label('Test alıcısı')->email()->required()->maxLength(254)->default('info@kristalgroups.com')])
                 ->action(function (array $data): void {
                     abort_unless(static::canAccess(), 403);
                     $settings = SmtpSettings::current();
@@ -105,6 +107,9 @@ class SystemMail extends Page
     private function fillForm(): void
     {
         $saved = Arr::except(SmtpSettings::current(), ['encrypted_password']);
-        $this->form->fill($saved + ['enabled' => false, 'port' => 587, 'scheme' => 'smtp', 'clear_password' => false]);
+        $this->form->fill($saved + [
+            'enabled' => false, 'from' => 'info@kristalgroups.com', 'username' => 'info@kristalgroups.com',
+            'recipient' => 'info@kristalgroups.com', 'send_receipt' => false, 'clear_password' => false,
+        ]);
     }
 }

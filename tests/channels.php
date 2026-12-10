@@ -1,0 +1,164 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Mail\InquiryNotification;
+use App\Models\Content;
+use App\Models\Inquiry;
+use App\Models\SiteSetting;
+use App\Support\GoogleReviews;
+use App\Support\InquiryNotifier;
+use App\Support\MapSettings;
+use App\Support\SeoAudit;
+use App\Support\Site;
+use Illuminate\Contracts\Console\Kernel as ConsoleKernel;
+use Illuminate\Contracts\Http\Kernel as HttpKernel;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
+
+foreach ([
+    'APP_ENV' => 'testing', 'APP_KEY' => 'base64:'.base64_encode(random_bytes(32)), 'APP_URL' => 'https://kristalgroups.com',
+    'APP_CONFIG_CACHE' => sys_get_temp_dir().'/kristal-test-'.bin2hex(random_bytes(12)).'.php',
+    'DB_CONNECTION' => 'sqlite', 'DB_DATABASE' => ':memory:', 'SESSION_DRIVER' => 'array', 'CACHE_STORE' => 'array',
+    'MAIL_MAILER' => 'array', 'GOOGLE_PLACES_API_KEY' => '',
+] as $name => $value) {
+    $_SERVER[$name] = $_ENV[$name] = $value;
+}
+
+require dirname(__DIR__).'/vendor/autoload.php';
+$app = require dirname(__DIR__).'/bootstrap/app.php';
+$app->make(ConsoleKernel::class)->bootstrap();
+set_exception_handler(function (Throwable $failure): void {
+    fwrite(STDERR, $failure->getMessage().PHP_EOL.$failure->getFile().':'.$failure->getLine().PHP_EOL);
+    exit(1);
+});
+
+function check(bool $test, string $label): void
+{
+    if (! $test) {
+        throw new RuntimeException($label);
+    }
+    echo 'OK '.$label.PHP_EOL;
+}
+
+check(DB::connection()->getDatabaseName() === ':memory:', 'Isolated in-memory test database');
+check(Artisan::call('migrate', ['--seed' => true]) === 0, 'Migrations and sample content seed');
+
+$http = $app->make(HttpKernel::class);
+$call = function (string $path, string $method = 'GET', array $data = []) use ($app, $http) {
+    $app['cache']->flush();
+    $session = $app['session']->driver();
+    $session->start();
+    if ($method === 'POST') {
+        $data += ['_token' => $session->token()];
+    }
+    $request = Request::create($path, $method, $data);
+    $response = $http->handle($request);
+    $http->terminate($request, $response);
+
+    return $response;
+};
+$sent = fn () => app('mail.manager')->mailer()->getSymfonyTransport()->messages();
+
+// Contact details and homepage channels.
+$home = $call('/')->getContent();
+check(str_contains($home, 'tel:+905412251007') && str_contains($home, 'mailto:info@kristalgroups.com')
+    && str_contains($home, 'https://wa.me/905412251007?text=Merhaba%2C%20Kristal%20Group'), 'Confirmed phone, email and WhatsApp links');
+foreach (['/', '/iletisim', '/teklif', '/hizmetler/endustriyel-sogutma', '/urunler/evaporatorler'] as $path) {
+    $page = $call($path)->getContent();
+    check(! str_contains($page, '528 50 01') && ! str_contains($page, '152 10 07') && str_contains($page, 'class="whatsapp-float"'), 'No retired number and WhatsApp button on '.$path);
+}
+check(str_contains($call('/urunler/evaporatorler')->getContent(), rawurlencode('Evaporatörler (Hava Soğutucular) hakkında bilgi ve teklif')), 'Product WhatsApp message names the product');
+$positions = array_map(fn (string $id) => strpos($home, 'id="'.$id.'"'), ['bilgi-merkezi', 'yorumlar', 'teklif-formu', 'konum']);
+check(! in_array(false, $positions, true) && $positions === array_values(Illuminate\Support\Arr::sort($positions)), 'Blog, reviews, quote form and location appear in order');
+check(str_contains($home, 'name="source" value="home"') && str_contains($home, 'value="endustriyel-sogutma"') && ! str_contains($home, 'data-reviews='), 'Homepage form lists published services and hides unavailable reviews');
+check(substr_count($home, 'google.com/maps/embed?pb=') === 1 && str_contains($home, 'loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"'), 'Homepage map uses the verified embed');
+check(substr_count($call('/iletisim')->getContent(), 'google.com/maps/embed?pb=') === 1, 'Contact page map');
+$identity = SiteSetting::where('key', 'identity')->firstOrFail();
+$identity->update(['value' => array_replace($identity->value, ['phone' => '0555 000 11 22', 'whatsapp_enabled' => false])]);
+$changed = $call('/')->getContent();
+check(str_contains($changed, 'tel:+905550001122') && ! str_contains($changed, 'tel:+905412251007') && ! str_contains($changed, 'class="whatsapp-float"'), 'Site Settings drive every contact link and the WhatsApp switch');
+$identity->update(['value' => array_replace($identity->value, ['phone' => '0541 225 10 07', 'whatsapp_enabled' => true])]);
+
+// Inquiry storage, validation, source tracking and notification.
+$valid = ['name' => 'Deneme Kişi', 'email' => 'ziyaretci@example.com', 'message' => 'Elma deposu için teklif istiyorum.', 'privacy' => '1'];
+$response = $call('/teklif', 'POST', $valid + ['source' => 'home', 'service' => 'endustriyel-sogutma']);
+$inquiry = Inquiry::latest('id')->firstOrFail();
+check($response->getStatusCode() === 302 && str_ends_with($response->headers->get('Location'), '#teklif-formu')
+    && $inquiry->source === 'home' && preg_match('/^KG-[A-Z0-9]{8}$/', $inquiry->reference) === 1, 'Homepage quote is stored with source and reference');
+check($inquiry->notification_status === 'sent' && count($sent()) === 1, 'Quote notification is sent once');
+$message = $sent()[0]->getOriginalMessage();
+check($message->getTo()[0]->getAddress() === 'info@kristalgroups.com' && $message->getReplyTo()[0]->getAddress() === 'ziyaretci@example.com'
+    && $message->getFrom()[0]->getAddress() !== 'ziyaretci@example.com' && str_contains($message->getSubject(), 'Yeni Teklif Talebi – '.$inquiry->reference),
+    'Recipient, Reply-To, From and subject follow the mail rules');
+check(str_contains($message->getHtmlBody(), $inquiry->reference) && str_contains($message->getHtmlBody(), 'https://kristalgroups.com/admin/teklif-talepleri')
+    && str_contains((string) $message->getTextBody(), 'Elma deposu'), 'HTML and text bodies carry the panel link and request');
+$count = Inquiry::count();
+$call('/teklif', 'POST', ['name' => 'X', 'message' => 'Kısa değil bir mesaj', 'privacy' => '1', 'source' => 'home']);
+$call('/teklif', 'POST', $valid + ['product' => 'olmayan-urun']);
+$call('/teklif', 'POST', $valid + ['service' => 'olmayan-hizmet']);
+$call('/teklif', 'POST', $valid + ['website' => 'https://spam.example']);
+check(Inquiry::count() === $count, 'Missing contact, unknown reference and honeypot submissions are rejected');
+$call('/teklif', 'POST', $valid + ['product' => 'evaporatorler']);
+$inquiry = Inquiry::latest('id')->firstOrFail();
+check($inquiry->source === 'product' && $inquiry->project['product_title'] === 'Evaporatörler (Hava Soğutucular)', 'Product reference is verified and recorded');
+$call('/iletisim', 'POST', $valid);
+$inquiry = Inquiry::latest('id')->firstOrFail();
+check($inquiry->kind === 'message' && $inquiry->source === 'contact' && filled($inquiry->reference) && $inquiry->notification_status === 'sent', 'Contact message gets its own reference and notification');
+
+// SMTP failure keeps the record and allows a retry without duplicates.
+SiteSetting::updateOrCreate(['key' => 'smtp'], ['value' => [
+    'enabled' => true, 'scheme' => 'smtp', 'host' => '127.0.0.1', 'port' => 9, 'from' => 'info@kristalgroups.com', 'recipient' => 'info@kristalgroups.com',
+]]);
+$count = Inquiry::count();
+$response = $call('/teklif', 'POST', $valid);
+$failed = Inquiry::latest('id')->firstOrFail();
+check($response->getStatusCode() === 302 && Inquiry::count() === $count + 1 && $failed->notification_status === 'failed' && filled($failed->notification_error), 'Unreachable SMTP keeps the quote and records the failure');
+SiteSetting::where('key', 'smtp')->delete();
+check(InquiryNotifier::send($failed->fresh(), false) === 'sent' && Inquiry::count() === $count + 1 && $failed->fresh()->notification_attempts === 2, 'Retry reuses the same record');
+config(['mail.default' => 'log']);
+check(InquiryNotifier::send($failed->fresh(), false) === 'not_configured', 'The log mailer is never reported as sent');
+config(['mail.default' => 'array']);
+
+// Map validation.
+SiteSetting::updateOrCreate(['key' => MapSettings::KEY], ['value' => ['embed_url' => 'https://evil.example/embed', 'business_url' => 'javascript:alert(1)']]);
+$map = MapSettings::current();
+check($map['embed_url'] === null && str_starts_with($map['business_url'], 'https://www.google.com/maps?cid=')
+    && preg_match(MapSettings::EMBED_PATTERN, MapSettings::defaults()['embed_url']) === 1
+    && preg_match(MapSettings::EMBED_PATTERN, 'https://www.google.com/maps/embed?pb="><script>') === 0, 'Only Google Maps embed addresses are accepted');
+SiteSetting::where('key', MapSettings::KEY)->delete();
+
+// Google reviews: no data without credentials, filtering disclosure, and no stored content.
+check(! GoogleReviews::ready() && $call('/google-yorumlari')->getStatusCode() === 204, 'Reviews stay empty without credentials');
+config(['kristal.google_places_key' => 'test-key']);
+SiteSetting::create(['key' => MapSettings::KEY, 'value' => ['place_id' => 'ChIJtest_place_identifier_123']]);
+SiteSetting::create(['key' => GoogleReviews::KEY, 'value' => ['enabled' => true, 'ratings' => [4, 5], 'count' => 3, 'daily_limit' => 2]]);
+Http::fake(['places.googleapis.com/*' => Http::response(['displayName' => ['text' => 'Kristal'], 'rating' => 4.2, 'userRatingCount' => 37, 'reviews' => [
+    ['rating' => 5, 'text' => ['text' => 'Fixture five star'], 'originalText' => ['text' => 'Original fixture'], 'authorAttribution' => ['displayName' => 'Fixture Author', 'uri' => 'https://www.google.com/maps/contrib/1'], 'googleMapsUri' => 'https://www.google.com/maps/reviews/1'],
+    ['rating' => 2, 'text' => ['text' => 'Fixture two star'], 'authorAttribution' => ['displayName' => 'Other']],
+]])]);
+$fragment = $call('/google-yorumlari');
+$html = $fragment->getContent();
+check($fragment->getStatusCode() === 200 && str_contains($html, 'Fixture five star') && ! str_contains($html, 'Fixture two star')
+    && str_contains($html, '4,2') && str_contains($html, '37') && str_contains($html, '4, 5 yıldızlı seçilmiş') && str_contains($html, 'Google Maps')
+    && str_contains($html, 'Google tarafından çevrildi') && str_contains($fragment->headers->get('Cache-Control'), 'no-store'), 'Review fragment shows attribution, filter notice and the Google total');
+check(Http::recorded(fn ($request) => $request->hasHeader('X-Goog-Api-Key', 'test-key') && str_contains($request->url(), 'ChIJtest_place_identifier_123'))->count() === 1, 'Server-side request carries the key and the configured Place ID');
+check(! str_contains((string) json_encode(SiteSetting::pluck('value')->all()), 'Fixture five star'), 'Review content is never written to the database');
+$call('/google-yorumlari');
+check($call('/google-yorumlari')->getStatusCode() === 204 && GoogleReviews::status()['calls'] === 2, 'Daily request limit stops further API calls');
+$home = $call('/')->getContent();
+check(str_contains($home, 'data-reviews=') && ! str_contains($home, 'test-key') && ! str_contains($home, 'AggregateRating'), 'Homepage never exposes the key or review schema');
+
+// Structured data, headers and audit.
+check(str_contains($home, '"@type":"Organization"') && str_contains($home, '"@type":"WebSite"') && str_contains($home, '"telephone":"+905412251007"')
+    && ! str_contains($home, 'LocalBusiness'), 'Organization and WebSite data without an unverified address');
+$response = $call('/');
+check(str_contains($response->headers->get('Content-Security-Policy'), "frame-src https://www.google.com")
+    && $response->headers->get('X-Content-Type-Options') === 'nosniff' && $response->headers->get('X-Frame-Options') === 'SAMEORIGIN', 'Security headers on public pages');
+check(! str_contains((string) $call('/admin/login')->headers->get('Content-Security-Policy'), 'script-src'), 'Panel keeps its scripts');
+$audit = SeoAudit::run();
+check($audit['pages'] > 20 && $audit['score'] >= 0 && $audit['score'] <= 100, 'SEO audit runs over published pages');
+echo 'AUDIT errors='.$audit['issues']->where('level', 'error')->count().' warnings='.$audit['issues']->where('level', 'warning')->count().PHP_EOL;

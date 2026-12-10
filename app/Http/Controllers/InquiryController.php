@@ -5,14 +5,14 @@ namespace App\Http\Controllers;
 use App\Models\Inquiry;
 use App\Support\ProjectDocuments;
 use App\Support\ProjectQuote;
-use App\Support\SmtpSettings;
+use App\Support\InquiryNotifier;
 use App\Support\Site;
 use App\Support\SiteMetrics;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Throwable;
 
@@ -33,6 +33,7 @@ class InquiryController
             'message' => ['required', 'string', 'min:10', 'max:3000'],
             'privacy' => ['accepted'],
             'website' => ['prohibited'],
+            'source' => ['nullable', Rule::in(['home', 'quote', 'product', 'service', 'other'])],
         ];
         $labels = [
             'name' => 'ad soyad', 'company' => 'firma', 'email' => 'e-posta', 'phone' => 'telefon',
@@ -41,10 +42,17 @@ class InquiryController
         if ($quoteSite) {
             $rules += ProjectQuote::rules($quoteSite);
             $rules['subject'] = ['prohibited'];
+            $rules['product'] = ['nullable', 'string', Rule::in($quoteSite->records('product')->pluck('slug')->all())];
+            $labels['product'] = $quoteSite->text('quote_product');
             foreach ([...ProjectQuote::FIELDS, 'message', 'attachments', 'attachments.*'] as $field) {
                 $labels[$field] = $quoteSite->text('quote_'.strtok($field, '.'));
             }
         }
+        // The homepage form returns to its own anchor; no visitor-supplied URL is followed.
+        $fromHome = $quote && $request->input('source') === 'home';
+        $return = fn (): string => $fromHome ? $quoteSite->link('/').'#teklif-formu'
+            : ($site instanceof Site ? $site->link($site->path) : ($quote ? $quoteSite->link('/teklif') : '/iletisim'));
+
         try {
             $data = $quoteSite
                 ? $request->validateWithBag('quote', $rules, [], $labels)
@@ -52,40 +60,43 @@ class InquiryController
         } catch (ValidationException $error) {
             if ($site instanceof Site) {
                 $messages = array_fill_keys(array_keys($error->errors()), $site->text('form_error'));
-                throw ValidationException::withMessages($messages)->errorBag($quote ? 'quote' : 'default')->redirectTo($site->link($site->path));
+                throw ValidationException::withMessages($messages)->errorBag($quote ? 'quote' : 'default')->redirectTo($return());
             }
             if ($quoteSite) {
-                throw $error->redirectTo($quoteSite->link($quoteSite->path));
+                throw $error->redirectTo($return());
             }
 
             throw $error;
         }
 
-        $base = Arr::only($data, ['name', 'company', 'email', 'phone', 'subject', 'message']) + ['kind' => $kind];
-        $inquiry = $quoteSite ? $this->storeQuote($quoteSite, $base, $data) : Inquiry::create($base);
+        $source = match (true) {
+            ! $quote => 'contact',
+            $fromHome => 'home',
+            filled($data['product'] ?? null) => 'product',
+            default => $data['source'] ?? 'quote',
+        };
+        $base = Arr::only($data, ['name', 'company', 'email', 'phone', 'subject', 'message']) + ['kind' => $kind, 'source' => $source];
+        $inquiry = $quoteSite
+            ? $this->storeQuote($quoteSite, $base, $data)
+            : Inquiry::create($base + ['reference' => Inquiry::newReference()]);
         rescue(fn () => SiteMetrics::record($request, 'inquiry'), report: false);
+        InquiryNotifier::send($inquiry);
 
-        try {
-            $settings = SmtpSettings::current();
-            if ($recipient = $settings['recipient'] ?? config('kristal.inquiry_recipient')) {
-                SmtpSettings::mailer($settings)->raw("Yönetim panelinde yeni bir kayıt var.\n".url('/admin/inquiries')."\nKayıt numarası: ".($inquiry->reference ?? $inquiry->id), function ($message) use ($recipient, $kind): void {
-                    $message->to($recipient)->subject($kind === 'quote' ? 'Yeni teklif talebi' : 'Yeni iletişim mesajı');
-                });
-            }
-        } catch (Throwable $error) {
-            report(new \RuntimeException('Talep bildirimi gönderilemedi ('.$error::class.').'));
-        }
-
-        return redirect()->to($site instanceof Site ? $site->link($site->path) : ($kind === 'quote' ? '/teklif' : '/iletisim'))
-            ->with($quote ? ['quote_received' => $inquiry->reference] : ['inquiry_received' => true]);
+        return redirect()->to($return())
+            ->with($quote ? ['quote_received' => $inquiry->reference] : ['inquiry_received' => $inquiry->reference]);
     }
 
     private function storeQuote(Site $site, array $base, array $data): Inquiry
     {
-        $reference = 'KG-'.Str::ulid();
+        $reference = Inquiry::newReference();
         $project = Arr::only($data, ProjectQuote::FIELDS);
         if (filled($project['service'] ?? null)) {
             $project['service_title'] = $site->record('service', $project['service'])->label();
+        }
+
+        if (filled($data['product'] ?? null)) {
+            $project['product'] = $data['product'];
+            $project['product_title'] = $site->record('product', $data['product'])->label();
         }
 
         $documents = new ProjectDocuments;

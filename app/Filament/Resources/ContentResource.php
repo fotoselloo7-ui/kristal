@@ -26,6 +26,7 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\View;
 use Filament\Schemas\Schema;
 use Filament\Support\Enums\Width;
 use Filament\Tables\Columns\IconColumn;
@@ -87,6 +88,7 @@ abstract class ContentResource extends Resource
         $hasPublicPage = array_key_exists($type, config('kristal.collections'));
         $hasVisual = ! in_array($type, ['benefit', 'menu'], true);
         $hasButton = in_array($type, ['section', 'slide', 'menu'], true);
+        $rich = in_array($type, ['post', 'service', 'product', 'application'], true);
         $linkRule = fn (): Closure => function (string $attribute, mixed $value, Closure $fail): void {
             if (! Site::internalPath($value)) {
                 $fail('Site içi bir yol girin. Örnek /hizmetler');
@@ -183,9 +185,9 @@ abstract class ContentResource extends Resource
                     TextInput::make('heading')->label('Başlık')->required()->maxLength(125),
                     Textarea::make('text')->label('Metin')->required()->maxLength(6000),
                     Select::make('media_id')->label('Metin içi görsel')->searchable()
-                        ->options(fn (): array => static::blogCoverOptions())->visible($type === 'post'),
-                    TextInput::make('image_alt')->label('Metin içi görsel ALT metni')->maxLength(180)->visible($type === 'post'),
-                    Repeater::make('subsections')->label('Alt başlıklar')->defaultItems(0)->maxItems(8)->visible($type === 'post')->schema([
+                        ->options(fn (): array => static::blogCoverOptions())->visible($rich),
+                    TextInput::make('image_alt')->label('Metin içi görsel ALT metni')->maxLength(180)->visible($rich),
+                    Repeater::make('subsections')->label('Alt başlıklar')->defaultItems(0)->maxItems(8)->visible($rich)->schema([
                         TextInput::make('heading')->label('Alt başlık')->required()->maxLength(125),
                         Textarea::make('text')->label('Metin')->required()->maxLength(6000),
                     ]),
@@ -206,7 +208,7 @@ abstract class ContentResource extends Resource
                     Textarea::make('answer')->label('Yanıt')->required()->maxLength(2000),
                 ]),
             ]),
-            Section::make('Blog kaynakları ve tablo')->visible($type === 'post')->schema([
+            Section::make('Kaynaklar ve karşılaştırma tablosu')->visible($rich)->schema([
                 Repeater::make('meta.sources')->label('Teknik kaynaklar')->columns(2)->defaultItems(0)->maxItems(12)->schema([
                     TextInput::make('label')->label('Kaynak adı')->required()->maxLength(180),
                     TextInput::make('url')->label('HTTPS adresi')->url()->regex('~^https://~i')->maxLength(750)->required(),
@@ -225,14 +227,18 @@ abstract class ContentResource extends Resource
             Section::make('SEO')->columns(2)->visible($hasPublicPage || str_ends_with($type, '-category'))
                 ->schema([
                     ...SeoFields::make('meta'),
-                    TextInput::make('meta.focus_keyword')->label('Odak anahtar kelime')->maxLength(100)->visible($type === 'post'),
+                    TextInput::make('meta.focus_keyword')->label('Odak anahtar kelime')->maxLength(100),
+                    Select::make('meta.search_intent')->label('Arama niyeti')->options([
+                        'informational' => 'Bilgi edinme', 'commercial' => 'Ticari araştırma', 'transactional' => 'Teklif alma', 'navigational' => 'Marka veya sayfa arama',
+                    ]),
                     TagsInput::make('meta.secondary_keywords')->label('İkincil anahtar kelimeler')->rules(['array', 'max:12'])
-                        ->nestedRecursiveRules(['string', 'max:100'])->visible($type === 'post'),
+                        ->nestedRecursiveRules(['string', 'max:100']),
                     TagsInput::make('meta.long_tail_keywords')->label('Uzun kuyruklu anahtar kelimeler')->rules(['array', 'max:12'])
                         ->nestedRecursiveRules(['string', 'max:150'])->visible($type === 'post'),
-                    TextInput::make('meta.og_title')->label('Open Graph başlığı')->maxLength(100)->visible($type === 'post'),
-                    Textarea::make('meta.og_description')->label('Open Graph açıklaması')->maxLength(190)->visible($type === 'post'),
-                    TextInput::make('meta.og_alt')->label('Open Graph görseli ALT metni')->maxLength(180)->visible($type === 'post'),
+                    TextInput::make('meta.og_title')->label('Open Graph başlığı')->maxLength(100),
+                    Textarea::make('meta.og_description')->label('Open Graph açıklaması')->maxLength(190),
+                    TextInput::make('meta.og_alt')->label('Open Graph görseli ALT metni')->maxLength(180),
+                    View::make('filament.seo-preview')->columnSpanFull(),
                 ]),
         ];
 
@@ -242,7 +248,7 @@ abstract class ContentResource extends Resource
                 Tab::make('Yerleşim')->icon('heroicon-o-link')->visible(static::usesFixedStructure())->schema([$links]),
                 Tab::make('Görseller')->icon('heroicon-o-photo')->visible($hasVisual || $type === 'benefit')->schema([$images]),
                 Tab::make('Ayrıntılar')->icon('heroicon-o-list-bullet')->visible($hasPublicPage)->schema([$details]),
-                Tab::make('Kaynaklar')->icon('heroicon-o-book-open')->visible($type === 'post')->schema([$editorial]),
+                Tab::make('Kaynaklar')->icon('heroicon-o-book-open')->visible($rich)->schema([$editorial]),
                 Tab::make('SEO')->icon('heroicon-o-magnifying-glass')->visible($hasPublicPage || str_ends_with($type, '-category'))->schema([$seo]),
             ]),
         ]);
@@ -292,6 +298,9 @@ abstract class ContentResource extends Resource
                         'applications' => 'squares-plus',
                         'blog' => 'newspaper',
                         'cta' => 'megaphone',
+                        'reviews' => 'chat-bubble-left-right',
+                        'quote' => 'document-currency-dollar',
+                        'location' => 'map-pin',
                         default => 'rectangle-stack',
                     }),
                     TextColumn::make('sort_order')->state(fn (Content $record) => 'Bölüm '.($record->sort_order + 1))->badge()->color('gray'),

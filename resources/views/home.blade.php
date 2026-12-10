@@ -1,5 +1,9 @@
 @extends('layouts.site')
 
+@push('styles')
+    <link rel="stylesheet" href="{{ $site->asset('site/subpages.css') }}">
+@endpush
+
 @section('content')
 @php
     $sections = $site->records('section')->whereIn('slug', config('kristal.sections'));

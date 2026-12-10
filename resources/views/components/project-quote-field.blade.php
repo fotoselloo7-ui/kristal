@@ -1,4 +1,4 @@
-@props(['name', 'label', 'type' => 'text', 'options' => null, 'emptyLabel' => '', 'required' => false, 'wide' => false])
+@props(['name', 'label', 'type' => 'text', 'options' => null, 'emptyLabel' => '', 'required' => false, 'wide' => false, 'selected' => null])
 @php
     $feedback = ($errors ?? new \Illuminate\Support\ViewErrorBag)->getBag('quote');
     $invalid = $feedback->has($name);
@@ -12,7 +12,7 @@
         <select {{ $inputAttributes }}>
             <option value="">{{ $emptyLabel }}</option>
             @foreach($options as $value => $option)
-                <option value="{{ $value }}" @selected((string) old($name) === (string) $value)>{{ $option }}</option>
+                <option value="{{ $value }}" @selected((string) old($name, $selected) === (string) $value)>{{ $option }}</option>
             @endforeach
         </select>
     @elseif($type === 'textarea')

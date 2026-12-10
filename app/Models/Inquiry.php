@@ -10,7 +10,16 @@ class Inquiry extends Model
 {
     protected $fillable = [
         'name', 'company', 'email', 'phone', 'subject', 'message', 'status', 'kind',
-        'reference', 'project', 'attachments', 'admin_notes', 'status_history',
+        'reference', 'project', 'attachments', 'admin_notes', 'status_history', 'source',
+    ];
+
+    public const SOURCES = [
+        'home' => 'Ana sayfa', 'quote' => 'Teklif sayfası', 'product' => 'Ürün sayfası',
+        'service' => 'Hizmet sayfası', 'contact' => 'İletişim sayfası', 'other' => 'Diğer',
+    ];
+
+    public const NOTIFICATIONS = [
+        'sent' => 'E-posta gönderildi', 'failed' => 'Gönderim başarısız', 'not_configured' => 'SMTP bekleniyor',
     ];
 
     public const STATUSES = ['new' => 'Yeni', 'in_progress' => 'İşlemde', 'closed' => 'Kapandı'];
@@ -23,7 +32,7 @@ class Inquiry extends Model
 
     protected function casts(): array
     {
-        return ['project' => 'array', 'attachments' => 'array', 'status_history' => 'array'];
+        return ['project' => 'array', 'attachments' => 'array', 'status_history' => 'array', 'notified_at' => 'datetime'];
     }
 
     protected static function booted(): void
@@ -33,6 +42,15 @@ class Inquiry extends Model
                 DB::afterCommit(fn () => (new ProjectDocuments)->discard($record->attachments));
             }
         });
+    }
+
+    public static function newReference(): string
+    {
+        do {
+            $reference = 'KG-'.strtoupper(\Illuminate\Support\Str::random(8));
+        } while (self::where('reference', $reference)->exists());
+
+        return $reference;
     }
 
     public function statuses(): array

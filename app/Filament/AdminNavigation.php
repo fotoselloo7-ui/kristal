@@ -6,6 +6,9 @@ use App\Filament\Pages\Backups;
 use App\Filament\Pages\BrandSettings;
 use App\Filament\Pages\Languages;
 use App\Filament\Pages\LicenseManagement;
+use App\Filament\Pages\LocationSettings;
+use App\Filament\Pages\ReviewSettings;
+use App\Filament\Pages\SeoAudit;
 use App\Filament\Pages\ManagementDashboard;
 use App\Filament\Pages\StaticSeo;
 use App\Filament\Pages\SystemMail;
@@ -83,9 +86,12 @@ final class AdminNavigation
                 MenuResource::class => ['Menü Yönetimi', 'bars-3-bottom-left'],
                 Languages::class => ['Dil Yönetimi', 'language'],
                 SeoResource::class => ['SEO Merkezi', 'magnifying-glass'],
+                SeoAudit::class => ['SEO Denetimi', 'clipboard-document-check'],
                 SiteRedirectResource::class => ['URL Yönlendirmeleri', 'arrows-right-left'],
                 BrandSettings::class => ['Marka ve Görünüm', 'swatch'],
                 SiteSettingResource::class => ['Site Ayarları', 'adjustments-horizontal'],
+                LocationSettings::class => ['Konum ve Harita', 'map-pin'],
+                ReviewSettings::class => ['Müşteri Yorumları', 'chat-bubble-left-right'],
                 StaticSeo::class => ['Sabit Sayfa SEO', 'document-magnifying-glass'],
             ])),
             self::group('Sistem ve Güvenlik', $system),

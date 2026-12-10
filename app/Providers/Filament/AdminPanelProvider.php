@@ -8,6 +8,9 @@ use App\Filament\Pages\BrandSettings;
 use App\Filament\Pages\EditProfile;
 use App\Filament\Pages\Languages;
 use App\Filament\Pages\LicenseManagement;
+use App\Filament\Pages\LocationSettings;
+use App\Filament\Pages\ReviewSettings;
+use App\Filament\Pages\SeoAudit;
 use App\Filament\Pages\ManagementDashboard;
 use App\Filament\Pages\StaticSeo;
 use App\Filament\Pages\SystemMail;
@@ -61,7 +64,7 @@ class AdminPanelProvider extends PanelProvider
             ->multiFactorAuthentication([AppAuthentication::make()->recoverable()], isRequired: config('kristal.require_totp'))
             ->colors(['primary' => Color::hex('#00cdeb')])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
-            ->pages([ManagementDashboard::class, Backups::class, BrandSettings::class, StaticSeo::class, Languages::class, SystemMail::class, LicenseManagement::class])
+            ->pages([ManagementDashboard::class, Backups::class, BrandSettings::class, StaticSeo::class, Languages::class, SystemMail::class, LicenseManagement::class, LocationSettings::class, ReviewSettings::class, SeoAudit::class])
             ->middleware([EncryptCookies::class, AddQueuedCookiesToResponse::class, StartSession::class,
                 AuthenticateSession::class, ShareErrorsFromSession::class, VerifyCsrfToken::class,
                 SubstituteBindings::class, DisableBladeIconComponents::class, DispatchServingFilamentEvent::class])

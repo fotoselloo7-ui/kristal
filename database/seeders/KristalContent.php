@@ -9,13 +9,13 @@ final class KristalContent
         return [
             'title' => 'Kristal Group',
             'company' => 'Soğutma Proje Taahhüt LTD. ŞTİ.',
-            'phone' => '0242 528 50 01',
-            'mobile' => '0555 152 10 07',
+            'phone' => '0541 225 10 07',
+            'mobile' => null,
             'domain' => 'kristalgroups.com',
             'description' => 'Endüstriyel soğutma ve iklimlendirme için projelendirme, ekipman ve uygulama çözümleri.',
-            'email' => null,
+            'email' => 'info@kristalgroups.com',
             'address' => null,
-            'whatsapp' => null,
+            'whatsapp' => '0541 225 10 07',
         ];
     }
 
@@ -28,7 +28,6 @@ final class KristalContent
             ['about', 'KRİSTAL GROUP', 'HAKKIMIZDA', 'Endüstriyel soğutma alanında gıda, lojistik, tarım ve sanayinin farklı ihtiyaçlarına yönelik projelendirme ve uygulama çözümleri.', 'building.webp', '/kurumsal/hakkimizda', 'Kurumsal Bilgi'],
             ['products', 'Ürünlerimiz', 'ÜRÜNLERİMİZ', 'Endüstriyel soğutma sistemlerinde farklı kapasite ve kullanım ihtiyaçlarına yönelik ekipmanları inceleyin.', null, '/urunler', 'Tüm Ürünleri İncele'],
             ['applications', 'Uygulama ve Referanslarımız', 'UYGULAMALAR', 'Endüstriyel soğutma çözümlerinin farklı sektörlerdeki uygulama alanlarını inceleyin.', null, '/referanslar', 'Tüm Referansları Gör'],
-            ['cta', 'Doğru Soğutma Çözümünü Birlikte Planlayalım.', 'Projeniz İçin', 'Projenizin ihtiyaçlarını paylaşın, uygun soğutma seçeneklerini birlikte değerlendirelim.', 'cta.webp', '/teklif', 'Hemen Teklif Al'],
         ];
 
         $slides = [
@@ -75,14 +74,13 @@ final class KristalContent
         $records = [];
         foreach ($sections as $order => $row) {
             [$slug, $title, $kicker, $excerpt, $cover, $link, $button] = array_pad($row, 7, null);
-            if ($slug === 'cta') {
-                $records[] = self::blogSection($order++);
-            }
             if ($slug === 'services') {
                 $button = 'Tüm Hizmetleri İncele';
             }
             $records[] = self::record('section', $slug, $title, $order, $excerpt, null, $cover, compact('kicker', 'link', 'button'));
         }
+        $records[] = self::blogSection(count($sections));
+        array_push($records, ...self::channelSections(count($sections) + 1));
         foreach ($slides as $order => [$slug, $title, $accent, $excerpt, $cover, $link, $button, $secondary_link, $secondary_button]) {
             $records[] = self::record('slide', $slug, $title, $order, $excerpt, null, $cover, compact('accent', 'link', 'button', 'secondary_link', 'secondary_button') + ['kicker' => 'ENDÜSTRİYEL SOĞUTMA ÇÖZÜMLERİ']);
         }
@@ -130,6 +128,20 @@ final class KristalContent
         return self::record('section', 'blog', 'Blog ve Sektörel Bilgiler', $order,
             'Endüstriyel soğutma teknolojileri, enerji verimliliği ve sektörel gelişmeler hakkında güncel bilgiler.',
             meta: ['kicker' => 'BİLGİ MERKEZİ', 'button' => 'Tüm Blog Yazılarını İncele', 'link' => '/blog', 'post_limit' => 3]);
+    }
+
+    /** Review, quote and location sections that close the homepage. */
+    public static function channelSections(int $order): array
+    {
+        return [
+            self::record('section', 'reviews', 'Müşterilerimiz Ne Diyor?', $order,
+                'Google Haritalar üzerinden paylaşılan müşteri değerlendirmelerini inceleyin.', meta: ['kicker' => 'GOOGLE DEĞERLENDİRMELERİ']),
+            self::record('section', 'quote', 'Projenize Özel Teklif Alın', $order + 1,
+                'Endüstriyel soğutma ihtiyaçlarınızı bize iletin. Projenize uygun çözüm için teknik değerlendirme talep edin.',
+                cover: 'cta.webp', meta: ['kicker' => 'PROJENİZ İÇİN']),
+            self::record('section', 'location', 'İletişim ve Konum', $order + 2,
+                'Telefon, WhatsApp veya e-posta ile bize ulaşın; konumumuzu haritada görün.', meta: ['kicker' => 'BİZE ULAŞIN']),
+        ];
     }
 
     private static function record(string $type, string $slug, string $title, int $sort_order, ?string $excerpt = null, ?string $body = null, ?string $cover = null, array $meta = []): array
