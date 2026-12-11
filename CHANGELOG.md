@@ -2,6 +2,7 @@
 
 ## 1.0.0 · 10 Aralık 2026
 
+- Fotoğraflı kartların açık gri çerçevesi kaldırıldı; fareyle üzerine gelince turkuaz çerçeve çıkar (11 Aralık 2026).
 - Detay butonları tek sırada; müşteri yorumuna profil fotoğrafı; e-posta imzasının yeniden kaydedilme hatası giderildi (11 Aralık 2026).
 - Metinler sola hizalandı; tüm ziyaretçi formlarında yeni alan tasarımı (11 Aralık 2026).
 - Onaylı telefon, WhatsApp ve e-posta; yüzen WhatsApp düğmesi.
