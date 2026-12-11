@@ -376,3 +376,10 @@ document.querySelectorAll('.footer-grid>nav').forEach((list, position) => {
     document.body.append(nav);
     document.body.classList.add('has-app-nav');
 })();
+
+/* The floating WhatsApp button must not cover the business name on the map. */
+(() => {
+    const map = document.querySelector('.map-frame');
+    if (!map || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(([entry]) => document.body.classList.toggle('map-in-view', entry.intersectionRatio >= 0.35), {threshold: [0, 0.35]}).observe(map);
+})();

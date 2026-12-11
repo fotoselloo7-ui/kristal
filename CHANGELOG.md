@@ -33,3 +33,4 @@
 - Laravel ve Filament yönetim paneli, çoklu dil, marka ayarları, NetVera istemcisi, izinli ölçüm ve statik GitHub Pages ön izlemesi hazırlandı.
 - Kutu kutu görünüm kaldırıldı: sayfalar tek akış halinde, formlar, sorular, tablolar ve blog kartları çerçevesiz.
 - İletişim sayfasındaki teknik destek cümlesinin sütunlara bölünmesi giderildi.
+- Telefonda İletişim ve Konum bölümü ortalandı, satır araları sıkılaştırıldı, harita kenardan kenara yapıldı; harita görünürken yüzen WhatsApp düğmesi gizlenir.

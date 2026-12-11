@@ -656,3 +656,14 @@ main .quote-home-panel,main .location-info{padding:0;border:0;border-radius:0;ba
     .blog-section .blog-card-cover{border-radius:12px;overflow:hidden}
     .blog-section .blog-card-content{padding:0 0 0 14px}
 }
+
+/* Konum bölümü: dar ekranda ortalı bilgiler ve kenardan kenara harita. */
+@media(max-width:1023px){
+    .location-info{text-align:center}
+    .location-info .contact-links{justify-items:center;gap:0;margin:8px 0 2px}
+    .location-info .button{margin-top:8px}
+}
+@media(max-width:799px){
+    .map-frame,.map-to-footer .map-frame{margin-inline:calc(-1 * var(--edge));border:0;border-radius:0}
+    body.map-in-view .whatsapp-float{visibility:hidden}
+}
