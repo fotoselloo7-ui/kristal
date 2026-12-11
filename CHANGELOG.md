@@ -34,3 +34,4 @@
 - Kutu kutu görünüm kaldırıldı: sayfalar tek akış halinde, formlar, sorular, tablolar ve blog kartları çerçevesiz.
 - İletişim sayfasındaki teknik destek cümlesinin sütunlara bölünmesi giderildi.
 - Telefonda İletişim ve Konum bölümü ortalandı, satır araları sıkılaştırıldı, harita kenardan kenara yapıldı; harita görünürken yüzen WhatsApp düğmesi gizlenir.
+- Telefonda İletişim ve Konum bölümündeki telefon, WhatsApp, e-posta ve İletişim bağlantıları yan yana dört ikonlu düğme oldu.

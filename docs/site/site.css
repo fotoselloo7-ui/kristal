@@ -667,3 +667,16 @@ main .quote-home-panel,main .location-info{padding:0;border:0;border-radius:0;ba
     .map-frame,.map-to-footer .map-frame{margin-inline:calc(-1 * var(--edge));border:0;border-radius:0}
     body.map-in-view .whatsapp-float{visibility:hidden}
 }
+
+/* Konum bölümü, dar ekran: iletişim kanalları yan yana ikonlu düğmeler. */
+.location-actions{display:none}
+@media(max-width:1023px){
+    .location-info .contact-links{margin:0}
+    .location-info .contact-links li:has(>a),.location-info>.button{display:none}
+    .location-actions{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;max-width:430px;margin:16px auto 4px}
+    .location-actions a{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;font-size:12px;font-weight:600;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+    .location-actions a>span{display:grid;place-items:center;width:54px;height:54px;border:1px solid color-mix(in srgb,var(--cyan) 42%,transparent);border-radius:50%;background:color-mix(in srgb,var(--cyan) 10%,transparent);color:var(--cyan);transition:scale .16s ease,background-color .2s ease}
+    .location-actions .icon{width:24px;height:24px;stroke-width:1.7}
+    .location-actions a:active>span{scale:.92;background:color-mix(in srgb,var(--cyan) 22%,transparent)}
+}
+@media(prefers-reduced-motion:reduce){.location-actions a>span{transition:none}.location-actions a:active>span{scale:1}}
