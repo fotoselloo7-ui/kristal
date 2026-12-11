@@ -92,8 +92,9 @@ final class CpanelPackage
         }
         foreach (self::WRITABLE as $directory) {
             $zip->addEmptyDir($directory);
-            $zip->setExternalAttributesName($directory.'/', ZipArchive::OPSYS_UNIX,
-                (0040000 | ($directory === 'storage/app/private' ? 0700 : 0750)) << 16);
+            // The web server serves uploads through public/storage, so only that folder is world-readable.
+            $mode = match ($directory) { 'storage/app/private' => 0700, 'storage/app/public' => 0755, default => 0750 };
+            $zip->setExternalAttributesName($directory.'/', ZipArchive::OPSYS_UNIX, (0040000 | $mode) << 16);
         }
         foreach (File::allFiles($workspace, true) as $file) {
             $relative = str_replace('\\', '/', $file->getRelativePathname());
