@@ -66,13 +66,10 @@
 .quote-form legend{padding-inline:6px;color:var(--brand-site-text,var(--ink));font-weight:700}
 .quote-form legend .icon,.quote-process .icon,.quote-result>.icon{color:var(--cyan)}
 .quote-form .inquiry-form{margin-top:0;max-width:none}
-.quote-form .inquiry-form select{min-width:0;width:100%;padding:8px 10px;border:1px solid #6b8291;background:#0d2130;color:#fff;border-radius:4px;font-family:inherit;font-size:inherit}
 .quote-form [aria-invalid=true]{border-color:#ff8d8d!important}
 .quote-required,.quote-error{color:#ffadae}
 .quote-help{color:var(--brand-site-text,var(--muted));font-size:.9em}
 .quote-upload{display:grid;gap:6px;margin-bottom:6px}
-.quote-upload input{width:100%;min-width:0;color:inherit}
-.quote-upload input::file-selector-button{font:inherit;color:inherit;background:var(--panel);border:1px solid #6b8291;border-radius:4px;padding:4px;margin-inline-end:6px}
 .quote-check{display:flex;gap:8px;align-items:start;margin-top:8px}
 .quote-submit{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 .quote-submit button:disabled{opacity:.7}
@@ -276,10 +273,9 @@
 .contact-grid .form-contact .support-hint{display:block}
 
 /* Closing call to action. */
-.page-content .page-panel.detail-cta,.page-content .page-panel.blog-quote{flex-direction:column;justify-content:center;text-align:center;margin-top:clamp(20px,3vw,40px);padding:clamp(36px,6vw,76px) 0;border-top:1px solid var(--rule);background:radial-gradient(closest-side,color-mix(in srgb,var(--cyan) 14%,transparent),transparent)}
+.page-content .page-panel.detail-cta,.page-content .page-panel.blog-quote{flex-direction:column;justify-content:center;margin-top:clamp(20px,3vw,40px);padding:clamp(36px,6vw,76px) 0;border-top:1px solid var(--rule);background:radial-gradient(closest-side,color-mix(in srgb,var(--cyan) 14%,transparent),transparent)}
 .page-content .product-body>.page-panel.detail-cta{margin-top:0}
 .detail-cta .product-actions{justify-content:center}
-.blog-quote p{margin-inline:auto}
 
 /* Forms. */
 .page-content .contact-grid>.form-contact{padding-inline-end:clamp(12px,2vw,28px);border-inline-end:1px solid var(--rule)}
@@ -326,3 +322,23 @@
     .quote-layout{grid-template-columns:minmax(0,1fr)}
     .page-content .page-panel.quote-sidebar{padding:20px 0 0;border:0;border-top:1px solid var(--rule)}
 }
+
+/* 11 Aralık 2026: tüm ziyaretçi formlarında ikincil renk çerçeveli alanlar. */
+:root{--field-line:color-mix(in srgb,var(--cyan) 45%,#ffffff1f);--field-fill:color-mix(in srgb,var(--cyan) 5%,#0b1d2b)}
+.inquiry-form label{gap:7px;font-weight:600;font-size:.94em}
+.inquiry-form label.check{gap:8px;font-weight:400}
+.inquiry-form :is(input:not([type=checkbox]),textarea,select){min-width:0;width:100%;min-height:50px;padding:12px 14px;border:1.5px solid var(--field-line);border-radius:12px;background-color:var(--field-fill);color:#fff;font:inherit;font-weight:400;font-size:max(16px,1em);transition:border-color .2s,box-shadow .2s,background-color .2s}
+.inquiry-form textarea{min-height:132px;resize:vertical}
+.inquiry-form.inquiry-form select{-webkit-appearance:none;appearance:none;padding-inline-end:44px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--cyan) 50%),linear-gradient(135deg,var(--cyan) 50%,transparent 50%);background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-size:6px 6px;background-repeat:no-repeat}
+.inquiry-form select option{background:#0d2130}
+.inquiry-form :is(input:not([type=checkbox]),textarea,select):enabled:hover{border-color:color-mix(in srgb,var(--cyan) 75%,#ffffff1f)}
+.inquiry-form :is(input:not([type=checkbox]),textarea,select):enabled:focus{outline:2px solid transparent;border-color:var(--cyan);background-color:color-mix(in srgb,var(--cyan) 11%,#0b1d2b);box-shadow:0 0 0 4px color-mix(in srgb,var(--cyan) 24%,transparent)}
+.inquiry-form [type=checkbox],.quote-check input{-webkit-appearance:none;appearance:none;flex:none;width:22px;height:22px;margin:0 4px 0 0;border:1.5px solid var(--field-line);border-radius:6px;background:var(--field-fill) center/16px no-repeat;cursor:pointer}
+.inquiry-form [type=checkbox]:checked,.quote-check input:checked{border-color:var(--cyan);background-color:var(--cyan);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%2306121e' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media(forced-colors:active){.inquiry-form [type=checkbox],.quote-check input{-webkit-appearance:auto;appearance:auto}}
+.quote-upload input{width:100%;min-width:0;padding:12px;border:1.5px dashed var(--field-line);border-radius:12px;background:var(--field-fill);color:inherit}
+.quote-upload input::file-selector-button{margin-inline-end:12px;padding:8px 14px;border:1px solid var(--cyan);border-radius:8px;background:color-mix(in srgb,var(--cyan) 14%,transparent);color:inherit;font:inherit;cursor:pointer}
+.quote-detailed{margin-top:14px}
+.quote-submit{justify-content:center;margin-top:14px}
+.inquiry-form button{grid-column:1/-1;justify-self:stretch}
+.quote-submit .button,.inquiry-form button.button{width:100%;min-height:50px;border-radius:12px}

@@ -99,10 +99,10 @@ button:not(:disabled){cursor:pointer}
 .benefit-grid span,.about-benefits span{font-weight:600}
 .benefit-grid .icon{color:var(--brand-accent,#65e9fa);font-size:clamp(28px,4vw,52px);margin-bottom:4px;stroke-width:1.45}
 .section{background:var(--ambient);border-bottom:1px solid #345366;padding-block:clamp(18px,2.25vw,36px) clamp(16px,2.3vw,42px)}
-.section-heading{text-align:center;margin-inline:auto;margin-bottom:clamp(12px,2vw,28px)}
+.section-heading{margin-bottom:clamp(12px,2vw,28px)}
 .kicker{color:var(--brand-accent,#00d8f1);font-weight:700;letter-spacing:.055em;font-size:clamp(10px,1.12vw,14px);--line-height-ratio:1.35}
 .section h2,.about h2{font-size:clamp(24px,3.02vw,44px);font-weight:700;letter-spacing:-.036em;--line-height-ratio:1.08;margin-top:2px}
-.section-intro{color:var(--brand-site-text,var(--muted));font-size:var(--small);--line-height-ratio:1.28;max-width:64ch;margin:6px auto 0}
+.section-intro{color:var(--brand-site-text,var(--muted));font-size:var(--small);--line-height-ratio:1.28;max-width:64ch;margin:6px 0 0}
 .card-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.15vw,17px)}
 .services{padding-bottom:clamp(24px,3.4vw,50px)}
 .services .section-heading{margin-bottom:clamp(12px,2.25vw,30px)}
@@ -146,7 +146,6 @@ button:not(:disabled){cursor:pointer}
 .section:has(> .container > .section-action > .button){--section-action-gap:clamp(16px,2vw,34px);padding-block-end:var(--section-action-gap)}
 .blog-section{padding-block:clamp(16px,2.2vw,32px);border-bottom:1px solid var(--line)}
 .blog-section .section-heading{margin-bottom:12px}
-.blog-section>.container>.section-intro{text-align:center}
 .blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:var(--space)}
 .blog-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:var(--panel);border:1px solid #426176;border-radius:7px;transition:border-color .2s ease,box-shadow .2s ease}
 .blog-card:focus-within{border-color:var(--cyan);box-shadow:0 0 12px color-mix(in srgb,var(--cyan) 40%,transparent)}
@@ -222,13 +221,11 @@ button:not(:disabled){cursor:pointer}
 .inquiry-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:680px;margin-top:18px}
 .inquiry-form label{display:grid;gap:5px;align-content:start}
 .inquiry-form .full{grid-column:1/-1}
-.inquiry-form input:not([type=checkbox]),.inquiry-form textarea{min-width:0;width:100%;padding:8px 10px;border:1px solid #6b8291;background:#0d2130;color:#fff;border-radius:4px}
 .inquiry-form [type=checkbox]{margin-inline-end:6px}
 .inquiry-form .check{display:flex;align-items:flex-start}
 .notice,.errors{border:1px solid #4498ae;padding:12px 16px;background:#123349;max-width:680px;margin-block:14px}
 .errors{border-color:#ff8d8d}
 .notice a,.errors a,.form-contact a,.text-link{text-decoration:underline;text-underline-offset:3px}
-.inquiry-form button{justify-self:start}
 @media(min-width:1250px){
     .button{min-height:40px;padding-inline:20px}
     .button-small{min-height:32px;padding-inline:17px}
@@ -471,12 +468,12 @@ html{scroll-padding-top:110px}
 .map-fallback{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px;font-size:13px}
 .map-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
 .map-actions .button{min-height:40px}
-.map-privacy{margin-top:8px;text-align:center;color:var(--muted);font-size:11px}
+.map-privacy{margin-top:8px;color:var(--muted);font-size:11px}
 .contact-location{margin-top:clamp(16px,2.5vw,32px)}
 
 /* Google reviews: own card surface with the required Google Maps attribution. */
 .reviews-live:empty{display:none}
-.reviews-summary{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;margin-bottom:14px;font-size:13px}
+.reviews-summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:14px;font-size:13px}
 .reviews-summary strong{font-size:26px}
 .review-stars{color:#fbbc04;letter-spacing:2px;font-size:17px}
 .review-stars span{color:#53697a}
@@ -495,7 +492,7 @@ details.review-text[open] summary{display:none}
 .review-original{font-size:12px;color:var(--muted)}
 .review-original summary{cursor:pointer}
 .review-source{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:8px;border-top:1px solid #35546a}
-.reviews-note{margin:10px auto 0;max-width:80ch;text-align:center;font-size:11px;color:var(--muted)}
+.reviews-note{margin:10px 0 0;max-width:80ch;font-size:11px;color:var(--muted)}
 
 /* Fixed WhatsApp shortcut. */
 .whatsapp-float{position:fixed;z-index:5;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:center;gap:0;min-width:54px;height:54px;padding:0 13px;border:2px solid #ffffffd9;border-radius:30px;background:#128c4a;color:#fff;box-shadow:0 6px 20px #0007;font-weight:600;font-size:13px;transition:background-color .2s,box-shadow .2s,translate .2s}
@@ -630,9 +627,6 @@ main .quote-home-panel,main .location-info{padding:0;border:0;border-radius:0;ba
 .blog-card,.blog-card:focus-within{border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
 .blog-card-cover{border-radius:14px}
 .blog-card-content{padding:14px 0 4px}
-.inquiry-form input:not([type=checkbox]),.inquiry-form textarea,.quote-form .inquiry-form select{border-color:#4b687b;border-radius:10px;background-color:#ffffff0a;padding:11px 13px}
-.inquiry-form select option{background:#0d2130}
-.inquiry-form :is(input,textarea,select):focus{border-color:var(--cyan)}
 @media(hover:hover) and (pointer:fine){.blog-card:hover{box-shadow:none}}
 @media(min-width:536px){
     .hero-slide::after{background:linear-gradient(90deg,#06121ee0 0%,#08152148 36%,transparent 63%),linear-gradient(0deg,var(--navy),transparent 26%)}
@@ -655,11 +649,7 @@ main .quote-home-panel,main .location-info{padding:0;border:0;border-radius:0;ba
     .blog-section .blog-card-content{padding:0 0 0 14px}
 }
 
-/* Konum bölümü: dar ekranda ortalı bilgiler ve kenardan kenara harita. */
-@media(max-width:1023px){
-    .location-info{text-align:center}
-    .location-info .contact-buttons{margin-inline:auto}
-}
+/* Konum bölümü: dar ekranda kenardan kenara harita. */
 @media(max-width:799px){
     .map-frame,.map-to-footer .map-frame{margin-inline:calc(-1 * var(--edge));border:0;border-radius:0}
     body.map-in-view .whatsapp-float{visibility:hidden}
@@ -674,51 +664,12 @@ main .quote-home-panel,main .location-info{padding:0;border:0;border-radius:0;ba
 .contact-address{margin-top:10px}
 @media(prefers-reduced-motion:reduce){.contact-buttons a{transition:none}.contact-buttons a:active{scale:1}}
 
-/* 11 Aralık 2026: yalnız ana sayfada simetrik, ortalı dizilim (kullanıcı denemesi). */
-.home-page :is(.about-copy,.quote-home-copy,.quote-home-panel,.location-info,.blog-card-content,.card-caption){text-align:center}
-.home-page :is(.about-intro,.quote-home-copy .section-intro){margin-inline:auto}
-.home-page :is(.quote-home-copy,.location-info) .contact-buttons{margin-inline:auto}
-.home-page .location-info{align-self:center}
-.home-page .quote-process li{display:flex;justify-content:center;align-items:center;gap:8px}
-.home-page .quote-home-panel .inquiry-form :is(input:not([type=checkbox]),textarea,select){text-align:center;text-align-last:center}
-.home-page .quote-home-panel .inquiry-form input[type=date]{text-align-last:auto}
-.home-page .quote-check{flex-direction:column;align-items:center;gap:9px;text-align:center}
-.home-page .quote-detailed{max-width:46ch;margin:14px auto 0}
-.home-page .quote-submit{justify-content:center;margin-top:14px}
-.home-page .quote-submit .button{width:min(100%,440px);min-height:48px}
+/* 11 Aralık 2026: ana sayfada metinler sola hizalı; buton satırları eşit ve simetrik. */
 .home-page .section-action .button{width:min(100%,280px);min-height:44px}
-.home-page .card-caption{padding-inline:8px}
-.home-page .card-arrow{display:none}
-.home-page .applications .card-caption{grid-template-columns:minmax(0,1fr);justify-items:center;gap:4px}
 .home-page .products-slider{grid-template-columns:28px minmax(0,1fr) 28px}
 .home-page .carousel-previous{justify-self:start;transform:none}
 .home-page .carousel-next{justify-self:end;transform:none}
-.home-page .blog-card-content{justify-items:center}
-.home-page .blog-meta{justify-content:center}
-.home-page .blog-card-more{justify-self:center}
 @media(max-width:799px){
-    .home-page .topbar-inner{justify-content:center}
-    .home-page .hero-inner{padding-inline-start:0}
-    .home-page .hero-copy{max-width:420px;margin-inline:auto;text-align:center}
-    .home-page .hero-kicker{justify-content:center}
-    .home-page .hero-kicker::before{content:none}
-    .home-page .hero-text{max-width:32ch;margin-inline:auto}
-    .home-page .hero-actions{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;max-width:360px;margin-inline:auto}
+    .home-page .hero-actions{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;max-width:360px}
     .home-page .hero-actions .button{width:100%;min-width:0;min-height:44px;padding-inline:4px}
-    .home-page .hero-image{object-position:62% center}
-    .home-page .hero-slide::after{background:linear-gradient(180deg,#06121ed9,#06121ea6 62%,var(--navy))}
-    .home-page .cta-copy{margin-inline:0;text-align:center}
-    .home-page :is(.cta-decoration,.cta-copy::before){display:none}
-    .home-page .blog-section .blog-card{display:flex;flex-direction:column;padding-block:16px}
-    .home-page .blog-section .blog-card-cover{flex:none;width:100%;height:auto;min-height:0;aspect-ratio:2/1}
-    .home-page .blog-section .blog-card-content{padding:10px 0 0}
-    .home-page .footer-grid{text-align:center}
-    .home-page .footer-grid .brand{margin-inline:auto}
-    .home-page .footer-grid .brand img{object-position:center}
-    .home-page .footer-grid div a:not(.brand),.home-page .footer-grid nav a,.home-page .footer-contact p{justify-content:center}
-    .home-page .footer-toggle{position:relative;justify-content:center;text-align:center}
-    .home-page .footer-toggle::after{position:absolute;right:4px;top:50%;margin-top:-6px}
-    .home-page .footer-bottom-inner{align-items:center;text-align:center}
-    .home-page .footer-bottom nav{justify-content:center}
 }
-

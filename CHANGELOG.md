@@ -2,6 +2,7 @@
 
 ## 1.0.0 · 10 Aralık 2026
 
+- Metinler sola hizalandı; tüm ziyaretçi formlarında yeni alan tasarımı (11 Aralık 2026).
 - Onaylı telefon, WhatsApp ve e-posta; yüzen WhatsApp düğmesi.
 - Ana sayfada teklif formu, müşteri yorumları alanı, iletişim ve Google Haritalar bölümü.
 - Teklif bildirimi e-postası, gönderim durumu ve panelden yeniden gönderim.

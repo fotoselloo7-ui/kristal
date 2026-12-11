@@ -71,7 +71,7 @@ Referansa azami görsel sadakat: yakın ekran genişliğinde blok yükseklikleri
 - Ürün ve hizmet detaylarında bölümler ince ayraçla ayrılır; geniş ekranda ürün bölüm başlığı solda, metin sağdadır. Yazı sayfasında metin kutusuz tek kolon, içindekiler dar ekranda yatay kaydırılan tek satırdır.
 - Blog kartları kutusuzdur (görsel + metin). Form kapsayıcıları, soru listeleri, tablolar ve teklif çağrısı çerçevesizdir. Ana sayfada bölüm arka planları ve çizgileri birbirine geçer.
 
-## 11 Aralık 2026 – ana sayfada simetrik dizilim (kullanıcı denemesi)
-- Kullanıcı yalnız ana sayfada, yazı ve butonların simetrik dizilmesini denemek istedi. Kurallar `.home-page` altındadır; geri almak için bu CSS bloğu kaldırılır.
-- Ortalı: slider (dar ekran), hakkımızda, kart başlıkları (köşe okları gizli), blog kartları, teklif formu etiket ve alanları, konum bilgileri, dar ekranda alt bilgi.
-- Bölüm butonları eşit genişliktedir; ürün kaydırıcı okları iki yanda eşit boşlukludur; ayrıntılı form açıklaması gönder butonunun üstündedir.
+## 11 Aralık 2026 – sola hizalı metinler ve modern form alanları
+- Ortalı ana sayfa denemesi kullanıcı tarafından geri çevrildi: başlık, alt başlık ve metinler mobil ve masaüstünde sola hizalıdır. İkonlu karolar, ikonlu iletişim butonları ve alt sekmeler kendi içinde ortalı kalır.
+- Bölüm sonu butonları ortalı ve eşit genişliktedir; form gönder butonu form genişliğindedir; ayrıntılı form açıklaması butonun üstündedir.
+- Tüm ziyaretçi formlarının alan stilleri subpages.css sonundaki tek bloktadır: ikincil renk çerçeve, odakta ışık halkası, özel açılır liste oku, onay kutusu ve dosya alanı. Alan yazısı en az 16 px (iOS yakınlaştırmaz).

@@ -42,3 +42,7 @@ Yönetim paneli revizyonlarında [design/ADMIN-DESIGN.md](design/ADMIN-DESIGN.md
 ## Kesintisiz sayfa akışı (11 Aralık 2026 kullanıcı isteği)
 - Ziyaretçi sitesinde metin bölümleri, formlar, soru listeleri, tablolar ve kapanış çağrıları kutu/çerçeve içine alınmaz; sayfa tek akış olarak ince ayraçlar ve boşlukla bölünür. Bu kural, yukarıdaki "okunabilir makale paneli" ve kart biçimli blog listesi tariflerinin yerine geçer.
 - Renkler, yazı tipleri, logo, bölüm sırası ve fotoğraflı hizmet/ürün/uygulama kartları korunur. PHP ve statik ön izleme stilleri eşleşir.
+
+## Metin hizası ve form alanları (11 Aralık 2026 kullanıcı isteği)
+- Ziyaretçi sitesinde başlık, alt başlık ve metinler mobil ve masaüstünde sola hizalıdır; ortalama yalnız buton satırlarında ve ikonlu karolarda kullanılır.
+- Form alanları ikincil (turkuaz) renk çerçeveli, yuvarlatılmış ve odakta belirgindir; tüm ziyaretçi formları aynı stili kullanır.

@@ -65,3 +65,4 @@
 - Blog görselleri canlıda 404 veriyordu: `storage/app/public` 750 idi. 755 yapıldı (`private` 700 kaldı), paketleyici düzeltildi. Ana sayfa ve blog listesindeki 20 görsel 200.
 - Kutusuz, kesintisiz sayfa akışı uygulandı (site.css, subpages.css); smoke/channels/blog testleri geçti, 19 sayfa 5 genişlikte taşma/sıkışma/kırık görsel taramasından sorunsuz geçti.
 - Canlıya alındı (8e81776): yedek .hosting-original/flow-*/ altında; canlıda aynı sayfa taraması sorunsuz. Gerçek telefonda denenmedi.
+- Ortalı ana sayfa denemesi geri alındı, metinler sola hizalandı, form alanları yenilendi; smoke/channels/blog geçti, 19 sayfa 5 genişlikte tarama sorunsuz.
