@@ -14,6 +14,8 @@
 - Migrasyon `2026_12_10_000007`; `kristal:content-import` komutu.
 - **Teknik Destek** sayfası (`/destek`) ve panelde **Destek Talepleri**; talep gelince şirkete bildirim, ziyaretçiye onay e-postası.
 - Teklif, mesaj ve destek taleplerine panelden **Yanıtla**: yanıt imzalı e-posta ile müşteriye gider ve kayıtta saklanır. Migrasyon `2026_12_11_000008`.
+- Slider otomatik değişir ve parmakla kaydırılır.
+- Mobilde daha sade görünüm (katlanır alt menü, kompakt blog kartları, kısalan teklif alanı) ve kaydırma/dokunma efektleri.
 - Lisans merkezinin ayrıntıları iç `license` nesnesinde gönderdiği yanıt okunuyor; okunamayan yanıtın alan adları günlüğe yazılıyor.
 - Panelden müşteri yorumu ekleme ve yorum kaynağı seçimi (panel veya Google).
 - Görsellerdeki "temsili" etiketleri kaldırıldı.

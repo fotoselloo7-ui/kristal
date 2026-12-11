@@ -574,3 +574,48 @@ form[aria-busy=true] button[type=submit]::before{content:"";width:13px;height:13
 .map-to-footer .map-frame iframe{position:absolute;inset:0}
 @media(max-width:1023px){.map-to-footer .location-info{margin-bottom:0}}
 @media(max-width:799px){.map-to-footer .map-frame{flex-basis:var(--map-height-mobile,270px)}}
+
+/* 11 Aralık 2026: otomatik slider, sade mobil yerleşim ve hafif hareketler */
+.footer-toggle{display:contents;font:inherit;color:inherit;letter-spacing:inherit}
+.hero-slide.is-entering .hero-copy>*{animation:rise-in .55s ease both}
+.hero-slide.is-entering .hero-copy>:nth-child(2){animation-delay:.07s}
+.hero-slide.is-entering .hero-copy>:nth-child(3){animation-delay:.14s}
+.hero-slide.is-entering .hero-copy>:nth-child(4){animation-delay:.21s}
+.hero-slide.is-entering .hero-image{animation:hero-settle 1.4s ease-out both}
+@keyframes rise-in{from{opacity:0;translate:0 14px}}
+@keyframes hero-settle{from{scale:1.07}}
+.hero,.hero-slide{overflow:hidden}
+@media(max-width:799px){
+    .has-app-nav .header-cta{display:none}
+    .has-app-nav .menu-toggle{margin-left:auto}
+    .slider-dots button[aria-pressed=true]{width:44px}
+    .slider-dots button[aria-pressed=true]::after{width:30px;height:5px;border-radius:5px;background:linear-gradient(var(--cyan),var(--cyan)) left/100% 100% no-repeat #3c586b}
+    .hero.is-playing .slider-dots button[aria-pressed=true]::after{animation:dot-progress 6s linear both}
+    .benefit-grid>li{padding-block:10px}
+    .quote-home .quote-process,.quote-home-copy .contact-links{display:none}
+    .blog-section .blog-grid{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:10px}
+    .blog-section .blog-card{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:stretch}
+    .blog-section .blog-card-cover{aspect-ratio:auto;height:100%;min-height:104px;position:relative}
+    .blog-section .blog-card-cover img{position:absolute;inset:0}
+    .blog-section .blog-card-content{gap:4px;padding:10px 12px}
+    .footer-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;min-height:44px;padding:0;border:0;background:none;text-align:left;cursor:pointer}
+    .footer-toggle::after{content:"";width:8px;height:8px;margin-right:4px;border:solid var(--cyan);border-width:0 2px 2px 0;rotate:45deg;transition:rotate .2s ease}
+    .footer-toggle[aria-expanded=true]::after{rotate:225deg}
+    .footer-grid>nav.is-foldable h2{margin-bottom:0}
+    .footer-grid>nav.is-foldable:has(.footer-toggle[aria-expanded=false])>a{display:none}
+    .footer-grid>nav.is-foldable:has(.footer-toggle[aria-expanded=true])>a{animation:rise-in .25s ease both}
+    .reveal{translate:0 26px;scale:.96;transition:opacity .55s ease var(--reveal-delay,0ms),translate .55s cubic-bezier(.2,.7,.2,1) var(--reveal-delay,0ms),scale .55s cubic-bezier(.2,.7,.2,1) var(--reveal-delay,0ms)!important}
+    .reveal.is-in{translate:0 0;scale:1}
+    .main-nav.is-open{animation:menu-in .22s ease}
+}
+@media(max-width:799px) and (hover:none){
+    .content-card,.blog-card,.button{transition:scale .16s ease,border-color .2s ease,box-shadow .2s ease}
+    .content-card:active,.blog-card:active,.button:active{scale:.97}
+}
+@keyframes dot-progress{from{background-size:0 100%}}
+@media(prefers-reduced-motion:reduce){
+    .hero-slide.is-entering .hero-copy>*,.hero-slide.is-entering .hero-image,.hero.is-playing .slider-dots button[aria-pressed=true]::after,.main-nav.is-open,.footer-grid>nav.is-foldable>a{animation:none!important}
+    .reveal{scale:1}
+    .content-card:active,.blog-card:active,.button:active{scale:1}
+}
+@media print{.reveal{scale:1}}

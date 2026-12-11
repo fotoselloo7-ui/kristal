@@ -60,3 +60,8 @@ Referansa azami görsel sadakat: yakın ekran genişliğinde blok yükseklikleri
 - Mikro hareketler 180–280 ms; kaydırmayla belirme ilk ekrana uygulanmaz, JavaScript yoksa içerik görünür ve azaltılmış hareket tercihinde kapanır.
 - Hizmet ve uygulama detayları ürün vitrini başlığını paylaşır; üçten fazla bölümde masaüstünde yan sütunda içindekiler bulunur.
 - İlk ekranda kullanılan dört Poppins dosyası ön yüklenir.
+
+## 11 Aralık 2026 – slider ve sade mobil görünüm (kullanıcı isteği)
+- Slider 6 saniyede bir kendiliğinden değişir; parmakla kaydırılabilir. Fare üzerindeyken, klavye odağında, slider ekran dışındayken veya sekme gizliyken bekler. Azaltılmış hareket tercihinde otomatik geçiş yoktur.
+- 799 px ve altında: dock varken üst bardaki Teklif Al düğmesi gizlenir; footer'da Hızlı Menü ve Hizmet Alanlarımız katlanır (JavaScript yoksa açık kalır); ana sayfa teklif alanında süreç adımları ve iletişim satırları gizlenir; ana sayfa blog kartları solda görselli kompakt satırdır; aktif slider noktası ilerleme çubuğudur.
+- Mobilde kaydırmayla belirme ve dokunma geri bildirimi belirgindir. Azaltılmış hareket tercihinde kapanır. Masaüstü yerleşimi değişmez.

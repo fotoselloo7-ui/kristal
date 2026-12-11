@@ -56,15 +56,64 @@ for (const slider of document.querySelectorAll('[data-slider]')) {
     const slides = Array.from(slider.querySelectorAll('[data-slide]'));
     if (!dots) continue;
     const buttons = Array.from(dots.querySelectorAll('button'));
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const holds = new Set();
+    let current = 0;
+    let timer;
+    // Autoplay waits while the visitor reads or steers the slider, and never runs with reduced motion.
+    const schedule = () => {
+        clearTimeout(timer);
+        slider.classList.remove('is-playing');
+        if (still.matches || holds.size || document.hidden) return;
+        const next = (current + 1) % slides.length;
+        const image = slides[next].querySelector('img[loading="lazy"]');
+        if (image) image.loading = 'eager';
+        void slider.offsetWidth; // restarts the progress animation of the active dot
+        slider.classList.add('is-playing');
+        timer = setTimeout(() => show(next), 6000);
+    };
+    const hold = (reason, active) => {
+        if (holds.has(reason) === active) return;
+        holds[active ? 'add' : 'delete'](reason);
+        schedule();
+    };
     const show = (index) => {
+        // A taller slide may grow the slider, but it never shrinks back and moves the page below.
+        if (slider.offsetHeight) slider.style.minHeight = slider.offsetHeight + 'px';
+        current = index;
         // The first slide is never animated on load, so it stays the stable LCP element.
         slides.forEach((slide, position) => {
             slide.classList.toggle('is-entering', position === index && slide.hidden);
             slide.hidden = position !== index;
         });
         buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
+        schedule();
     };
     dots.hidden = false;
+    slider.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') hold('hover', true); });
+    slider.addEventListener('pointerleave', () => hold('hover', false));
+    slider.addEventListener('focusin', (event) => { if (event.target.matches(':focus-visible')) hold('focus', true); });
+    slider.addEventListener('focusout', (event) => { if (!slider.contains(event.relatedTarget)) hold('focus', false); });
+    let start;
+    slider.addEventListener('touchstart', (event) => {
+        start = event.touches[0];
+        hold('touch', true);
+    }, {passive: true});
+    slider.addEventListener('touchend', (event) => {
+        const x = event.changedTouches[0].clientX - start.clientX;
+        const y = event.changedTouches[0].clientY - start.clientY;
+        holds.delete('touch');
+        if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y)) show((current + (x < 0 ? 1 : -1) + slides.length) % slides.length);
+        else schedule();
+    }, {passive: true});
+    slider.addEventListener('touchcancel', () => hold('touch', false), {passive: true});
+    document.addEventListener('visibilitychange', schedule);
+    still.addEventListener?.('change', schedule);
+    window.addEventListener('resize', () => { slider.style.minHeight = ''; }, {passive: true});
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => hold('offscreen', !entry.isIntersecting), {threshold: 0.4}).observe(slider);
+    }
+    schedule();
     buttons.forEach((button, index) => {
         button.addEventListener('click', () => show(index));
         button.addEventListener('keydown', (event) => {
@@ -224,7 +273,7 @@ for (const box of document.querySelectorAll('[data-reviews]')) {
 (() => {
     const limited = navigator.connection?.saveData || (navigator.hardwareConcurrency || 8) <= 2 || (navigator.deviceMemory || 8) <= 2;
     if (limited || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const targets = Array.from(document.querySelectorAll('main :is(.section-heading,.card-grid>.content-card,.blog-grid>.blog-card,.about-content,.quote-home>*,.location-grid>*,.product-body>.page-panel,.service-body>section)'))
+    const targets = Array.from(document.querySelectorAll('main :is(.benefit-grid>li,.about-photo,.product-track>.content-card,.section-heading,.card-grid>.content-card,.blog-grid>.blog-card,.about-content,.quote-home>*,.location-grid>*,.product-body>.page-panel,.service-body>section)'))
         .filter(element => element.getBoundingClientRect().top > window.innerHeight);
     if (!targets.length) return;
     const watcher = new IntersectionObserver(entries => {
@@ -238,6 +287,24 @@ for (const box of document.querySelectorAll('[data-reviews]')) {
     }, {rootMargin: '0px 0px -6% 0px'});
     targets.forEach(element => { element.classList.add('reveal'); watcher.observe(element); });
 })();
+
+/* Narrow screens fold the long footer lists. Without JavaScript they stay open. */
+document.querySelectorAll('.footer-grid>nav').forEach((list, position) => {
+    const heading = list.querySelector('h2');
+    if (!heading) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'footer-toggle';
+    button.textContent = heading.textContent;
+    button.setAttribute('aria-expanded', 'false');
+    list.id = list.id || 'alt-menu-' + position;
+    button.setAttribute('aria-controls', list.id);
+    button.addEventListener('click', () => {
+        button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'));
+    });
+    heading.replaceChildren(button);
+    list.classList.add('is-foldable');
+});
 
 /* Shared by Laravel and every static preview page; no new routes or API calls. */
 (() => {
