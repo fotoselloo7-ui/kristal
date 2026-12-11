@@ -38,3 +38,7 @@ Yönetim paneli revizyonlarında [design/ADMIN-DESIGN.md](design/ADMIN-DESIGN.md
 - Ana sayfa blog kartlarında makale özeti gösterilmez; kategori, tarih, başlık, kapak ve devam bağlantısı korunur. Blog liste ve ilgili yazı kartlarında özetler kalır.
 - Mobil alt menü kenarlardan boşluklu, yuvarlatılmış dock olarak görünür; eşit ikon yuvaları, aktif sekme ve teklif vurgusu, güvenli alan, form ve çerez davranışı korunur.
 - Blog detaylarında başlık/kapak vitrini, okunabilir makale paneli, içindekiler, tablo ve SSS tasarımı kullanılır. İçerik ve SEO verileri değiştirilmez. Ürün detayları ayrı ürün vitrini, teklif ve ürün listesi bağlantıları, mevcut teknik bilgiler ve ilgili ürünler içerir. Eksik teknik değerler uydurulmaz; boş bölümler gösterilmez. Dar ekranlar tek kolona döner. PHP ve statik ön izleme ortak varlıkları eşit tutulur. Diğer sayfalar ve admin paneli korunur.
+
+## Kesintisiz sayfa akışı (11 Aralık 2026 kullanıcı isteği)
+- Ziyaretçi sitesinde metin bölümleri, formlar, soru listeleri, tablolar ve kapanış çağrıları kutu/çerçeve içine alınmaz; sayfa tek akış olarak ince ayraçlar ve boşlukla bölünür. Bu kural, yukarıdaki "okunabilir makale paneli" ve kart biçimli blog listesi tariflerinin yerine geçer.
+- Renkler, yazı tipleri, logo, bölüm sırası ve fotoğraflı hizmet/ürün/uygulama kartları korunur. PHP ve statik ön izleme stilleri eşleşir.

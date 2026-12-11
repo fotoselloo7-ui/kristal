@@ -65,3 +65,8 @@ Referansa azami görsel sadakat: yakın ekran genişliğinde blok yükseklikleri
 - Slider 6 saniyede bir kendiliğinden değişir; parmakla kaydırılabilir. Fare üzerindeyken, klavye odağında, slider ekran dışındayken veya sekme gizliyken bekler. Azaltılmış hareket tercihinde otomatik geçiş yoktur.
 - 799 px ve altında: dock varken üst bardaki Teklif Al düğmesi gizlenir; footer'da Hızlı Menü ve Hizmet Alanlarımız katlanır (JavaScript yoksa açık kalır); ana sayfa teklif alanında süreç adımları ve iletişim satırları gizlenir; ana sayfa blog kartları solda görselli kompakt satırdır; aktif slider noktası ilerleme çubuğudur.
 - Mobilde kaydırmayla belirme ve dokunma geri bildirimi belirgindir. Azaltılmış hareket tercihinde kapanır. Masaüstü yerleşimi değişmez.
+
+## 11 Aralık 2026 – kesintisiz sayfa akışı (kullanıcı isteği)
+- Kullanıcı blok blok görünümün tüm sitede kaldırılmasını, tek akışlı premium bir sayfa istenmesini ve genel tasarım diline dokunulmamasını istedi.
+- Ürün ve hizmet detaylarında bölümler ince ayraçla ayrılır; geniş ekranda ürün bölüm başlığı solda, metin sağdadır. Yazı sayfasında metin kutusuz tek kolon, içindekiler dar ekranda yatay kaydırılan tek satırdır.
+- Blog kartları kutusuzdur (görsel + metin). Form kapsayıcıları, soru listeleri, tablolar ve teklif çağrısı çerçevesizdir. Ana sayfada bölüm arka planları ve çizgileri birbirine geçer.

@@ -619,3 +619,40 @@ form[aria-busy=true] button[type=submit]::before{content:"";width:13px;height:13
     .content-card:active,.blog-card:active,.button:active{scale:1}
 }
 @media print{.reveal{scale:1}}
+
+/* 11 Aralık 2026: kutusuz, kesintisiz sayfa akışı (kullanıcı isteği) */
+:root{--rule:color-mix(in srgb,var(--cyan) 18%,#ffffff14)}
+.hero,.benefits,.section,.about,.blog-section,.cta{border-block:0}
+.benefits,.section,.about,.blog-section{background:none}
+.services,.quote-section,.blog-section{background:radial-gradient(closest-side,color-mix(in srgb,var(--cyan) 7%,transparent),transparent)}
+.benefit-grid li+li,.about-benefits li+li{border-color:var(--rule)}
+.cta{background:none}
+.cta-image,.cta::after{-webkit-mask-image:linear-gradient(transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(transparent,#000 24%,#000 76%,transparent)}
+main .quote-home-panel,main .location-info{padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.blog-card,.blog-card:focus-within{border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
+.blog-card-cover{border-radius:14px}
+.blog-card-content{padding:14px 0 4px}
+.inquiry-form input:not([type=checkbox]),.inquiry-form textarea,.quote-form .inquiry-form select{border-color:#4b687b;border-radius:10px;background-color:#ffffff0a;padding:11px 13px}
+.inquiry-form select option{background:#0d2130}
+.inquiry-form :is(input,textarea,select):focus{border-color:var(--cyan)}
+@media(hover:hover) and (pointer:fine){.blog-card:hover{box-shadow:none}}
+@media(min-width:536px){
+    .hero-slide::after{background:linear-gradient(90deg,#06121ee0 0%,#08152148 36%,transparent 63%),linear-gradient(0deg,var(--navy),transparent 26%)}
+}
+@media(min-width:800px){
+    .section,.blog-section{padding-block:clamp(34px,4.2vw,68px)}
+    .section:has(> .container > .section-action > .button){--section-action-gap:clamp(26px,3vw,46px);padding-block-end:var(--section-action-gap)}
+    .location-section.map-to-footer{padding-bottom:0}
+}
+@media(max-width:799px){
+    .section,.blog-section{padding-block:26px}
+    .section:has(> .container > .section-action > .button){--section-action-gap:22px}
+    .location-section.map-to-footer{padding-bottom:0}
+    .about-photo{border:0;background:none}
+    .about-photo img{-webkit-mask-image:linear-gradient(#000 76%,transparent);mask-image:linear-gradient(#000 76%,transparent)}
+    .blog-section .blog-grid{gap:0}
+    .blog-section .blog-card{padding-block:12px}
+    .blog-section .blog-card+.blog-card{border-top:1px solid var(--rule)}
+    .blog-section .blog-card-cover{border-radius:12px;overflow:hidden}
+    .blog-section .blog-card-content{padding:0 0 0 14px}
+}

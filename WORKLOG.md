@@ -63,3 +63,4 @@
 - Canlıda `/destek` ve temel sayfalar 200; site haritası ve alt menü bağlantısı var. Canlıda destek talebi gönderilmedi, panel ekranı oturum kapalı olduğu için görülmedi.
 - Slider otomatik geçiş ve sade mobil görünüm (`e373bbb`) canlıya yazıldı (önceki dosyalar `.hosting-original/ui-*/backup/`). Veritabanı yedeğinden sonra 10 blog yazısı kullanıcının isteğiyle yayına açıldı.
 - Blog görselleri canlıda 404 veriyordu: `storage/app/public` 750 idi. 755 yapıldı (`private` 700 kaldı), paketleyici düzeltildi. Ana sayfa ve blog listesindeki 20 görsel 200.
+- Kutusuz, kesintisiz sayfa akışı uygulandı (site.css, subpages.css); smoke/channels/blog testleri geçti, 19 sayfa 5 genişlikte taşma/sıkışma/kırık görsel taramasından sorunsuz geçti.
