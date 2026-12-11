@@ -673,3 +673,52 @@ main .quote-home-panel,main .location-info{padding:0;border:0;border-radius:0;ba
 .contact-buttons a:active{scale:.95}
 .contact-address{margin-top:10px}
 @media(prefers-reduced-motion:reduce){.contact-buttons a{transition:none}.contact-buttons a:active{scale:1}}
+
+/* 11 Aralık 2026: yalnız ana sayfada simetrik, ortalı dizilim (kullanıcı denemesi). */
+.home-page :is(.about-copy,.quote-home-copy,.quote-home-panel,.location-info,.blog-card-content,.card-caption){text-align:center}
+.home-page :is(.about-intro,.quote-home-copy .section-intro){margin-inline:auto}
+.home-page :is(.quote-home-copy,.location-info) .contact-buttons{margin-inline:auto}
+.home-page .location-info{align-self:center}
+.home-page .quote-process li{display:flex;justify-content:center;align-items:center;gap:8px}
+.home-page .quote-home-panel .inquiry-form :is(input:not([type=checkbox]),textarea,select){text-align:center;text-align-last:center}
+.home-page .quote-home-panel .inquiry-form input[type=date]{text-align-last:auto}
+.home-page .quote-check{flex-direction:column;align-items:center;gap:9px;text-align:center}
+.home-page .quote-detailed{max-width:46ch;margin:14px auto 0}
+.home-page .quote-submit{justify-content:center;margin-top:14px}
+.home-page .quote-submit .button{width:min(100%,440px);min-height:48px}
+.home-page .section-action .button{width:min(100%,280px);min-height:44px}
+.home-page .card-caption{padding-inline:8px}
+.home-page .card-arrow{display:none}
+.home-page .applications .card-caption{grid-template-columns:minmax(0,1fr);justify-items:center;gap:4px}
+.home-page .products-slider{grid-template-columns:28px minmax(0,1fr) 28px}
+.home-page .carousel-previous{justify-self:start;transform:none}
+.home-page .carousel-next{justify-self:end;transform:none}
+.home-page .blog-card-content{justify-items:center}
+.home-page .blog-meta{justify-content:center}
+.home-page .blog-card-more{justify-self:center}
+@media(max-width:799px){
+    .home-page .topbar-inner{justify-content:center}
+    .home-page .hero-inner{padding-inline-start:0}
+    .home-page .hero-copy{max-width:420px;margin-inline:auto;text-align:center}
+    .home-page .hero-kicker{justify-content:center}
+    .home-page .hero-kicker::before{content:none}
+    .home-page .hero-text{max-width:32ch;margin-inline:auto}
+    .home-page .hero-actions{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;max-width:360px;margin-inline:auto}
+    .home-page .hero-actions .button{width:100%;min-width:0;min-height:44px;padding-inline:4px}
+    .home-page .hero-image{object-position:62% center}
+    .home-page .hero-slide::after{background:linear-gradient(180deg,#06121ed9,#06121ea6 62%,var(--navy))}
+    .home-page .cta-copy{margin-inline:0;text-align:center}
+    .home-page :is(.cta-decoration,.cta-copy::before){display:none}
+    .home-page .blog-section .blog-card{display:flex;flex-direction:column;padding-block:16px}
+    .home-page .blog-section .blog-card-cover{flex:none;width:100%;height:auto;min-height:0;aspect-ratio:2/1}
+    .home-page .blog-section .blog-card-content{padding:10px 0 0}
+    .home-page .footer-grid{text-align:center}
+    .home-page .footer-grid .brand{margin-inline:auto}
+    .home-page .footer-grid .brand img{object-position:center}
+    .home-page .footer-grid div a:not(.brand),.home-page .footer-grid nav a,.home-page .footer-contact p{justify-content:center}
+    .home-page .footer-toggle{position:relative;justify-content:center;text-align:center}
+    .home-page .footer-toggle::after{position:absolute;right:4px;top:50%;margin-top:-6px}
+    .home-page .footer-bottom-inner{align-items:center;text-align:center}
+    .home-page .footer-bottom nav{justify-content:center}
+}
+

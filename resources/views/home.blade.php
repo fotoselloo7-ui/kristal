@@ -1,5 +1,7 @@
 @extends('layouts.site')
 
+@section('body_class', 'home-page')
+
 @push('styles')
     <link rel="stylesheet" href="{{ $site->asset('site/subpages.css') }}">
 @endpush

@@ -70,3 +70,8 @@ Referansa azami görsel sadakat: yakın ekran genişliğinde blok yükseklikleri
 - Kullanıcı blok blok görünümün tüm sitede kaldırılmasını, tek akışlı premium bir sayfa istenmesini ve genel tasarım diline dokunulmamasını istedi.
 - Ürün ve hizmet detaylarında bölümler ince ayraçla ayrılır; geniş ekranda ürün bölüm başlığı solda, metin sağdadır. Yazı sayfasında metin kutusuz tek kolon, içindekiler dar ekranda yatay kaydırılan tek satırdır.
 - Blog kartları kutusuzdur (görsel + metin). Form kapsayıcıları, soru listeleri, tablolar ve teklif çağrısı çerçevesizdir. Ana sayfada bölüm arka planları ve çizgileri birbirine geçer.
+
+## 11 Aralık 2026 – ana sayfada simetrik dizilim (kullanıcı denemesi)
+- Kullanıcı yalnız ana sayfada, yazı ve butonların simetrik dizilmesini denemek istedi. Kurallar `.home-page` altındadır; geri almak için bu CSS bloğu kaldırılır.
+- Ortalı: slider (dar ekran), hakkımızda, kart başlıkları (köşe okları gizli), blog kartları, teklif formu etiket ve alanları, konum bilgileri, dar ekranda alt bilgi.
+- Bölüm butonları eşit genişliktedir; ürün kaydırıcı okları iki yanda eşit boşlukludur; ayrıntılı form açıklaması gönder butonunun üstündedir.

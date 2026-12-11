@@ -57,13 +57,13 @@
                         <label class="quote-check"><input name="privacy" type="checkbox" value="1" @checked(old('privacy')) required> <span>{{ $site->text('privacy') }} <span class="quote-required" aria-hidden="true">*</span></span></label>
                         @error('privacy', 'quote')<p class="quote-error">{{ $message }}</p>@enderror
                     </fieldset>
+                    <p class="quote-detailed">{{ $site->text('home_quote_detailed') }}: <a class="text-link" href="{{ $site->link('/teklif') }}">{{ $site->text('home_quote_detailed_link') }}</a></p>
                     <div class="quote-submit">
                         <span class="quote-help" role="status" hidden data-quote-progress>{{ $tr('sending') }}</span>
                         <button class="button button-primary" type="{{ $site->preview ? 'button' : 'submit' }}" @disabled($site->preview)>{{ $site->text('home_quote_submit') }} <x-site-icon name="arrow-right" /></button>
                     </div>
                 </form>
             @endif
-            <p class="quote-detailed">{{ $site->text('home_quote_detailed') }}: <a class="text-link" href="{{ $site->link('/teklif') }}">{{ $site->text('home_quote_detailed_link') }}</a></p>
         </div>
     </div>
 </section>

@@ -56,7 +56,7 @@
         @endforeach
     @endunless
 </head>
-<body>
+<body @hasSection('body_class') class="@yield('body_class')" @endif>
 {!! file_get_contents(public_path('site/icons.svg')) !!}
 <a class="skip-link" href="#ana-icerik">{{ $site->text('skip') }}</a>
 @include('site.header')
