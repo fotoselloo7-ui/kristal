@@ -70,4 +70,5 @@ return [
     'collection_catalog' => 'E-catalogue',
     'collection_legal' => 'Legal information',
     'content_list' => 'Contents',
+    'button_email' => 'Email', 'button_map' => 'Map',
 ];

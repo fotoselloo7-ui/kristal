@@ -446,10 +446,8 @@ html{scroll-padding-top:110px}
 @media(prefers-reduced-motion:reduce){.mobile-app-nav a,.mobile-app-nav .app-tab-icon{transition:none}.mobile-app-nav a:active .app-tab-icon{transform:none}}
 
 /* Contact channels, homepage quote and location sections. */
-.contact-links{list-style:none;margin:12px 0;padding:0;display:grid;gap:6px;font-size:clamp(12px,1.15vw,15px)}
-.contact-links li{display:flex;align-items:center;gap:9px;min-height:30px;overflow-wrap:anywhere}
+.contact-links{margin:12px 0;font-size:clamp(12px,1.15vw,15px)}
 .contact-links .icon{color:var(--cyan);font-size:18px}
-.contact-links a:hover{color:var(--cyan)}
 .quote-section{position:relative;isolation:isolate}
 .quote-section-image{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;opacity:.16}
 .quote-home{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(16px,3vw,48px);align-items:start}
@@ -553,7 +551,7 @@ form[aria-busy=true] button[type=submit]::before{content:"";width:13px;height:13
     .map-frame{height:var(--map-height-mobile,270px)}
     .whatsapp-float{right:max(12px,env(safe-area-inset-right,0px));bottom:calc(90px + env(safe-area-inset-bottom,0px));min-width:50px;height:50px;padding:0 11px}
     .whatsapp-float span{display:none}
-    .map-actions .button,.contact-links li{min-height:44px}
+    .map-actions .button{min-height:44px}
     body:has(.cookie-consent:not([hidden])) .whatsapp-float{display:none}
     body:has(main :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select):focus) .whatsapp-float{visibility:hidden}
     .quote-section input:not([type=checkbox]),.quote-section select,.quote-section textarea{font-size:16px}
@@ -660,23 +658,18 @@ main .quote-home-panel,main .location-info{padding:0;border:0;border-radius:0;ba
 /* Konum bölümü: dar ekranda ortalı bilgiler ve kenardan kenara harita. */
 @media(max-width:1023px){
     .location-info{text-align:center}
-    .location-info .contact-links{justify-items:center;gap:0;margin:8px 0 2px}
-    .location-info .button{margin-top:8px}
+    .location-info .contact-buttons{margin-inline:auto}
 }
 @media(max-width:799px){
     .map-frame,.map-to-footer .map-frame{margin-inline:calc(-1 * var(--edge));border:0;border-radius:0}
     body.map-in-view .whatsapp-float{visibility:hidden}
 }
 
-/* Konum bölümü, dar ekran: iletişim kanalları yan yana ikonlu düğmeler. */
-.location-actions{display:none}
-@media(max-width:1023px){
-    .location-info .contact-links{margin:0}
-    .location-info .contact-links li:has(>a),.location-info>.button{display:none}
-    .location-actions{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;max-width:430px;margin:16px auto 4px}
-    .location-actions a{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;font-size:12px;font-weight:600;white-space:nowrap;-webkit-tap-highlight-color:transparent}
-    .location-actions a>span{display:grid;place-items:center;width:54px;height:54px;border:1px solid color-mix(in srgb,var(--cyan) 42%,transparent);border-radius:50%;background:color-mix(in srgb,var(--cyan) 10%,transparent);color:var(--cyan);transition:scale .16s ease,background-color .2s ease}
-    .location-actions .icon{width:24px;height:24px;stroke-width:1.7}
-    .location-actions a:active>span{scale:.92;background:color-mix(in srgb,var(--cyan) 22%,transparent)}
-}
-@media(prefers-reduced-motion:reduce){.location-actions a>span{transition:none}.location-actions a:active>span{scale:1}}
+/* İletişim kanalları: site genelinde numarasız, eşit boyda, yan yana butonlar. */
+.contact-buttons{container-type:inline-size;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;max-width:440px}
+.contact-buttons a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;height:74px;padding:6px 1px;border:1px solid color-mix(in srgb,var(--cyan) 45%,transparent);border-radius:8px;background:color-mix(in srgb,var(--cyan) 8%,transparent);font-size:clamp(10px,3.5cqi,12px);font-weight:600;white-space:nowrap;text-decoration:none;transition:background-color .2s ease,border-color .2s ease,scale .16s ease;-webkit-tap-highlight-color:transparent}
+.contact-buttons .icon{width:24px;height:24px;stroke-width:1.7}
+.contact-buttons a:hover,.contact-buttons a:focus-visible{border-color:var(--cyan);background:color-mix(in srgb,var(--cyan) 17%,transparent)}
+.contact-buttons a:active{scale:.95}
+.contact-address{margin-top:10px}
+@media(prefers-reduced-motion:reduce){.contact-buttons a{transition:none}.contact-buttons a:active{scale:1}}

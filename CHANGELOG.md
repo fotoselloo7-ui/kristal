@@ -35,3 +35,4 @@
 - İletişim sayfasındaki teknik destek cümlesinin sütunlara bölünmesi giderildi.
 - Telefonda İletişim ve Konum bölümü ortalandı, satır araları sıkılaştırıldı, harita kenardan kenara yapıldı; harita görünürken yüzen WhatsApp düğmesi gizlenir.
 - Telefonda İletişim ve Konum bölümündeki telefon, WhatsApp, e-posta ve İletişim bağlantıları yan yana dört ikonlu düğme oldu.
+- İletişim kanalları site genelinde numarasız, eşit boyda yan yana dört butondur: Telefon, WhatsApp, E-posta ve İletişim (İletişim sayfasında Konum).

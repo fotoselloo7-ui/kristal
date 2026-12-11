@@ -26,4 +26,5 @@ return [
     'collection_application' => 'Uygulama Alanları', 'collection_project' => 'Projeler', 'collection_reference' => 'Referanslar',
     'collection_post' => 'Blog', 'collection_catalog' => 'E-Katalog', 'collection_legal' => 'Yasal Bilgiler',
     'content_list' => 'İçerikler',
+    'button_email' => 'E-posta', 'button_map' => 'Konum',
 ];

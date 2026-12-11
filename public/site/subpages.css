@@ -318,3 +318,11 @@
     .page-content .product-body>.page-panel{padding-block:26px}
     .page-content .page-panel.detail-cta,.page-content .page-panel.blog-quote{padding-block:34px}
 }
+
+/* Dört iletişim butonu dar yan sütunlara da sığsın. */
+@media(min-width:841px){.page-content .contact-grid{grid-template-columns:minmax(300px,1fr) minmax(0,2.2fr)}}
+@media(max-width:840px){.page-content .contact-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:899px){
+    .quote-layout{grid-template-columns:minmax(0,1fr)}
+    .page-content .page-panel.quote-sidebar{padding:20px 0 0;border:0;border-top:1px solid var(--rule)}
+}

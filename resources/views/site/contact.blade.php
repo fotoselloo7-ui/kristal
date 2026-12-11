@@ -10,7 +10,7 @@
         <div class="contact-grid">
         <div class="form-contact page-panel">
             <h2>{{ $site->text('footer_contact') }}</h2>
-            @include('site.contact-links')
+            @include('site.contact-links', ['directions' => true])
             @if($site->locale === 'tr')<p class="support-hint">Kurulu sisteminiz için <a class="text-link" href="{{ $site->link('/destek') }}">teknik destek talebi</a> oluşturabilirsiniz.</p>@endif
         </div>
         <div class="page-panel contact-panel">
