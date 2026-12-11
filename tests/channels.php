@@ -242,6 +242,18 @@ $panel = fn (array $item) => Livewire\Livewire::actingAs($reviewer)->test(App\Fi
 $rejected = $panel($entry)->errors()->has('data.items.one.confirmed') && CustomerReviews::published(6)[0]['author'] === 'Fixture Customer';
 $accepted = $panel(['confirmed' => true] + $entry)->errors()->isEmpty() && CustomerReviews::published(6)[0]['author'] === 'Panel Customer';
 check($rejected && $accepted && GoogleReviews::settings()['source'] === 'manual', 'Panel saves a published comment only with the permission confirmation');
+Illuminate\Support\Facades\Storage::fake('public');
+$disk = Illuminate\Support\Facades\Storage::disk('public');
+$uploaded = Livewire\Livewire::actingAs($reviewer)->test(App\Filament\Pages\ReviewSettings::class)
+    ->set('data.items', ['one' => ['confirmed' => true, 'photo' => []] + $entry])
+    ->set('data.items.one.photo', [Illuminate\Http\UploadedFile::fake()->image('profile.jpg', 600, 400)])->call('save');
+$photo = CustomerReviews::published(6)[0]['photo'];
+check($uploaded->errors()->isEmpty() && $photo && $disk->exists($photo) && array_slice(getimagesizefromstring($disk->get($photo)), 0, 2) === [160, 160]
+    && str_contains($call('/')->getContent(), $photo), 'A customer photo is saved as a small square and shown with the comment');
+$again = Livewire\Livewire::actingAs($reviewer)->test(App\Filament\Pages\ReviewSettings::class)->call('save');
+check($again->errors()->isEmpty() && CustomerReviews::published(6)[0]['photo'] === $photo && $disk->exists($photo), 'Saving again keeps the stored customer photo');
+Livewire\Livewire::actingAs($reviewer)->test(App\Filament\Pages\ReviewSettings::class)->set('data.items', ['one' => ['confirmed' => true] + $entry])->call('save');
+check(! $disk->exists($photo) && str_contains($call('/')->getContent(), 'class="review-initial"'), 'A removed photo is deleted and the initial is shown instead');
 auth()->logout();
 
 // E-mail signature and banner: company defaults, escaping, switch-off, and who may change it.
@@ -255,6 +267,11 @@ $mail = $render();
 check(! str_contains($mail, '<script>x') && ! str_contains($mail, 'javascript:') && App\Support\MailSignature::data()['banner_image'] === null, 'Signature text is escaped and unsafe links and paths are ignored');
 SiteSetting::updateOrCreate(['key' => App\Support\MailSignature::KEY], ['value' => ['enabled' => false]]);
 check(! str_contains($render(), 'wa.me') && str_contains((new App\Mail\SmtpTest)->render(), 'SMTP bağlantısı'), 'A switched-off signature disappears and the test mail still renders');
+SiteSetting::where('key', App\Support\MailSignature::KEY)->delete();
+$disk->put(App\Support\MailSignature::DIRECTORY.'/banner.png', 'x');
+SiteSetting::create(['key' => App\Support\MailSignature::KEY, 'value' => ['banner_image' => App\Support\MailSignature::DIRECTORY.'/banner.png'] + App\Support\MailSignature::defaults()]);
+$resaved = Livewire\Livewire::actingAs($reviewer)->test(App\Filament\Pages\EmailSignature::class)->call('save');
+check($resaved->errors()->isEmpty() && $disk->exists(App\Support\MailSignature::DIRECTORY.'/banner.png'), 'Saving the signature again keeps the uploaded banner: '.json_encode($resaved->errors()->all()));
 SiteSetting::where('key', App\Support\MailSignature::KEY)->delete();
 $signature = fn () => Livewire\Livewire::actingAs($reviewer)->test(App\Filament\Pages\EmailSignature::class);
 $bad = $signature()->set('data.banner_url', 'http://example.test')->call('save')->errors()->has('data.banner_url');

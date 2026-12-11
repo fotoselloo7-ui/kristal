@@ -27,7 +27,7 @@
                 @if($record->excerpt)<p class="prose">{{ $record->excerpt }}</p>@elseif($shortBody)<div class="prose">{!! nl2br(e($record->body)) !!}</div>@endif
                 <div class="product-actions">
                     @include('site.detail-actions')
-                    <a class="button button-outline" href="{{ $site->link($collectionPath) }}">{{ $collectionName }} <x-site-icon name="arrow-right" /></a>
+                    <a class="button button-outline" href="{{ $site->link($collectionPath) }}" aria-label="{{ $collectionName }}"><x-site-icon name="cpu" />{{ $site->text('button_products') }}</a>
                 </div>
             </div>
         </div>

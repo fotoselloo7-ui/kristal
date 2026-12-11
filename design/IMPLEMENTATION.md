@@ -75,3 +75,7 @@ Referansa azami görsel sadakat: yakın ekran genişliğinde blok yükseklikleri
 - Ortalı ana sayfa denemesi kullanıcı tarafından geri çevrildi: başlık, alt başlık ve metinler mobil ve masaüstünde sola hizalıdır. İkonlu karolar, ikonlu iletişim butonları ve alt sekmeler kendi içinde ortalı kalır.
 - Bölüm sonu butonları ortalı ve eşit genişliktedir; form gönder butonu form genişliğindedir; ayrıntılı form açıklaması butonun üstündedir.
 - Tüm ziyaretçi formlarının alan stilleri subpages.css sonundaki tek bloktadır: ikincil renk çerçeve, odakta ışık halkası, özel açılır liste oku, onay kutusu ve dosya alanı. Alan yazısı en az 16 px (iOS yakınlaştırmaz).
+
+## 11 Aralık 2026 – tek sıra butonlar ve yorum fotoğrafı
+- Dar ekranda detay sayfası butonları (Teklif Al, WhatsApp, Ürünler) ve kategori süzgeçleri tek sıradadır; kısa etiket kullanılır, uzun açıklama aria-label içindedir.
+- Elle girilen müşteri yorumlarına isteğe bağlı profil fotoğrafı eklenebilir (160×160 WebP). Fotoğraf yoksa adın baş harfi gösterilir. Yorum ve fotoğraf yalnız gerçek müşteriden ve izinle girilir; örnek veya uydurma yorum eklenmez.

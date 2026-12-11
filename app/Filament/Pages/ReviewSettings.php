@@ -6,9 +6,11 @@ use App\Models\SiteSetting;
 use App\Support\CustomerReviews;
 use App\Support\GoogleReviews;
 use App\Support\MapSettings;
+use App\Support\MediaOptimizer;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\CheckboxList;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -21,6 +23,7 @@ use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Storage;
 
 class ReviewSettings extends Page
 {
@@ -61,6 +64,11 @@ class ReviewSettings extends Page
                             Select::make('rating')->label('Müşterinin verdiği puan (isteğe bağlı)')
                                 ->options([5 => '5 yıldız', 4 => '4 yıldız', 3 => '3 yıldız', 2 => '2 yıldız', 1 => '1 yıldız']),
                             Textarea::make('text')->label('Yorum metni')->required()->maxLength(600)->rows(3)->columnSpanFull(),
+                            FileUpload::make('photo')->label('Profil fotoğrafı (isteğe bağlı, müşterinin izniyle)')
+                                ->image()->acceptedFileTypes(['image/webp', 'image/jpeg', 'image/png'])->maxSize(5120)
+                                ->disk('public')->directory('cms/reviews')->visibility('public')->saveUploadedFileUsing(MediaOptimizer::storeAvatar(...))
+                                ->preventFilePathTampering(allowFilePathUsing: fn (string $file): bool => in_array($file, CustomerReviews::photos(), true))
+                                ->imagePreviewHeight('110')->columnSpanFull(),
                             Toggle::make('published')->label('Sitede yayınla')->live(),
                             Checkbox::make('confirmed')->label('Gerçek müşteri yorumu, yayın izni alındı')
                                 ->accepted(fn (Get $get): bool => (bool) $get('published'))
@@ -92,7 +100,10 @@ class ReviewSettings extends Page
         abort_unless(static::canAccess(), 403);
         $values = $this->form->getState();
         SiteSetting::updateOrCreate(['key' => GoogleReviews::KEY], ['value' => Arr::only($values, array_keys(GoogleReviews::defaults()))]);
+        $previousPhotos = CustomerReviews::photos();
         SiteSetting::updateOrCreate(['key' => CustomerReviews::KEY], ['value' => ['items' => array_values($values['items'] ?? [])]]);
+        // A removed customer photo is deleted from the public disk as well.
+        Storage::disk('public')->delete(array_values(array_diff($previousPhotos, CustomerReviews::photos())));
         SiteSetting::updateOrCreate(['key' => MapSettings::KEY], ['value' => array_replace(
             Arr::except(MapSettings::current(), ['directions_url']),
             ['place_id' => $values['place_id'] ?? null, 'business_url' => $values['business_url']],

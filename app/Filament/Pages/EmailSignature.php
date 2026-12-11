@@ -60,7 +60,9 @@ class EmailSignature extends Page
                         ->image()->acceptedFileTypes(['image/png', 'image/jpeg'])->maxSize(1024)
                         ->rules(['dimensions:max_width=2400,max_height=1200'])
                         ->disk('public')->directory(MailSignature::DIRECTORY)->visibility('public')
-                        ->imagePreviewHeight('110')->preventFilePathTampering()->columnSpanFull(),
+                        ->imagePreviewHeight('110')->columnSpanFull()
+                        // A page without a model has no original value, so the stored banner is allowed explicitly.
+                        ->preventFilePathTampering(allowFilePathUsing: fn (string $file): bool => $file === MailSignature::current()['banner_image']),
                 ]),
         ]);
     }

@@ -19,6 +19,19 @@ final class CustomerReviews
         return array_values(array_filter((array) (SiteSetting::where('key', self::KEY)->value('value')['items'] ?? []), 'is_array'));
     }
 
+    /** Stored profile photos; only files written by the panel upload count. */
+    public static function photos(): array
+    {
+        return array_values(array_filter(array_map(self::photo(...), self::all())));
+    }
+
+    private static function photo(array $item): ?string
+    {
+        $path = $item['photo'] ?? null;
+
+        return is_string($path) && preg_match('~^cms/reviews/[0-9A-Za-z]+\.webp$~D', $path) ? $path : null;
+    }
+
     /** Only entries that are switched on and confirmed as a real, permitted customer comment. */
     public static function published(int $limit): array
     {
@@ -31,6 +44,7 @@ final class CustomerReviews
                 'role' => filled($item['role'] ?? null) ? (string) $item['role'] : null,
                 'rating' => filled($item['rating'] ?? null) ? min(5, max(1, (int) $item['rating'])) : null,
                 'text' => (string) $item['text'],
+                'photo' => self::photo($item),
             ])->values()->all();
     }
 }

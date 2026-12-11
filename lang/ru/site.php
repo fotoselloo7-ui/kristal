@@ -70,5 +70,5 @@ return [
     'collection_catalog' => 'Электронный каталог',
     'collection_legal' => 'Правовая информация',
     'content_list' => 'Материалы',
-    'button_email' => 'Почта', 'button_map' => 'Карта',
+    'button_email' => 'Почта', 'button_map' => 'Карта', 'button_products' => 'Продукция',
 ];

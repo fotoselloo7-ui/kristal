@@ -2,6 +2,11 @@
     @foreach($reviews as $review)
         <li class="review-card">
             <div class="review-author">
+                @if($photo = $site->media($review['photo']))
+                    <img src="{{ $photo }}" width="44" height="44" alt="" loading="lazy">
+                @else
+                    <i class="review-initial" aria-hidden="true">{{ mb_strtoupper(mb_substr($review['author'], 0, 1)) }}</i>
+                @endif
                 <div>
                     <span>{{ $review['author'] }}</span>
                     @if($review['role'])<small>{{ $review['role'] }}</small>@endif

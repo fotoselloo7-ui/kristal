@@ -176,8 +176,6 @@
     .blog-detail .blog-reading>.blog-article-body{padding:15px}
     .blog-detail .blog-toc{padding:15px}
     .blog-detail .blog-quote .button{margin-inline:auto}
-    .product-actions{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr)}
-    .product-actions .button{width:100%;white-space:normal}
     .product-related .card-link{aspect-ratio:4/3}
 }
 @media(max-width:350px){.product-related .card-grid{grid-template-columns:minmax(0,1fr)}}
@@ -342,3 +340,11 @@
 .quote-submit{justify-content:center;margin-top:14px}
 .inquiry-form button{grid-column:1/-1;justify-self:stretch}
 .quote-submit .button,.inquiry-form button.button{width:100%;min-height:50px;border-radius:12px}
+
+/* 11 Aralık 2026: dar ekranda buton grupları tek sırada ve sade. */
+@media(max-width:480px){
+    .product-actions{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin-top:16px}
+    .product-actions .button{width:100%;min-width:0;min-height:42px;gap:5px;padding-inline:3px;border-radius:10px;font-size:clamp(11px,3vw,13px)}
+    .page-content .category-list{flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:2px}
+    .page-content .category-list .button{flex:1 0 auto;min-height:40px;padding-inline:8px;border-radius:10px;font-size:clamp(10px,2.8vw,12px)}
+}

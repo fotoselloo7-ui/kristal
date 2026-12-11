@@ -30,6 +30,12 @@ final class MediaOptimizer
         return self::storeImage($file, 'cms/images/'.Str::ulid(), 'meta.cover_upload', [1280, 720]);
     }
 
+    /** Square thumbnail for a customer comment; re-encoding also drops camera metadata. */
+    public static function storeAvatar(TemporaryUploadedFile $file): string
+    {
+        return self::storeImage($file, 'cms/reviews/'.Str::ulid(), 'data.items', [160, 160]);
+    }
+
     public static function isBlogCover(string $file): bool
     {
         $info = is_file($file) ? @getimagesize($file) : false;

@@ -481,7 +481,8 @@ html{scroll-padding-top:110px}
 .review-grid{list-style:none;margin:0;padding:0 0 4px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:var(--space)}
 .review-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:clamp(14px,1.5vw,22px);border:1px solid #426176;border-radius:10px;background:linear-gradient(155deg,#132d40,#0a1824);font-size:13px}
 .review-author{display:flex;gap:10px;align-items:center}
-.review-author img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.review-author img,.review-initial{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover}
+.review-initial{display:grid;place-items:center;border:1.5px solid color-mix(in srgb,var(--cyan) 55%,transparent);background:color-mix(in srgb,var(--cyan) 14%,transparent);color:var(--cyan);font-style:normal;font-weight:700}
 .review-author a,.review-author span{display:block;font-weight:600;overflow-wrap:anywhere}
 .review-author small{color:var(--muted);font-size:11px}
 .review-text{overflow-wrap:anywhere}
