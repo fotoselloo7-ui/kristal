@@ -56,7 +56,7 @@ Yönetim paneli revizyonlarında [design/ADMIN-DESIGN.md](design/ADMIN-DESIGN.md
 
 ## Sade görünüm (14 Aralık 2026 kullanıcı isteği)
 - Yazı kalınlığı en fazla 600; menü, açıklama ve küçük etiketler 400.
-- Butonlar en az 44 px (mobil 46 px) yükseklikte, yanlarda en az 16 px iç boşluklu ve 14 px yazılıdır; dar ekranda sıkışmak yerine alt alta geçer.
+- Butonlar kompakttır: 36 px (mobil 38 px) yükseklik, yanlarda 13–18 px iç boşluk, 13 px yazı; yazısı kadar yer kaplar, satırı doldurmaz (form gönder butonu 42 px). Dar ekranda sığmazsa alt satıra geçer.
 - Telefonda bölüm boşluğu 44 px'ten az olmaz; metinler 14 px civarındadır. Ürün şeridinde kart içi ok yoktur; telefonda yan oklar yerine sonraki kartın ucu görünür.
 - Footer menüleri her zaman açıktır. Tablolar dar telefonda satır satır okunur.
 - Hareket: fotoğraflar açılarak belirir ve üzerine gelince çerçeve içinde yakınlaşır, başlık kelimeleri yükselir, hizmet kartları numaralıdır, hizmet adları kayan şerittir. Hareket azaltma tercihinde kapalıdır; uydurma sayaç eklenmez.

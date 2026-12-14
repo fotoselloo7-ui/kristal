@@ -338,8 +338,8 @@
 .quote-upload input::file-selector-button{margin-inline-end:12px;padding:8px 14px;border:1px solid var(--cyan);border-radius:8px;background:color-mix(in srgb,var(--cyan) 14%,transparent);color:inherit;font:inherit;cursor:pointer}
 .quote-detailed{margin-top:14px}
 .quote-submit{justify-content:center;margin-top:14px}
-.inquiry-form button{grid-column:1/-1;justify-self:stretch}
-.quote-submit .button,.inquiry-form button.button{width:100%;min-height:50px;border-radius:12px}
+.inquiry-form button{grid-column:1/-1;justify-self:center}
+.quote-submit .button,.inquiry-form button.button{width:auto;min-width:180px;min-height:40px;border-radius:8px}
 
 /* 11 Aralık 2026: dar ekranda buton grupları tek sırada ve sade. */
 @media(max-width:480px){
@@ -366,14 +366,13 @@
 .page-content .category-list{gap:10px}
 .page-content :is(.page-grid,.product-related .card-grid) .card-icon{display:none}
 .product-visual img{object-fit:cover}
-.product-actions{gap:12px}
-.product-actions .button{min-height:46px;gap:8px;padding-inline:24px;border-radius:10px;font-size:14px}
+.product-actions{gap:8px}
+.product-actions .button{min-height:36px;gap:7px;padding-inline:15px;border-radius:8px;font-size:13px}
 .button-whatsapp{border-color:#35c977;background:linear-gradient(180deg,#19994f,#0f7a40);box-shadow:none}
 .button-whatsapp:hover{background:linear-gradient(180deg,#1fae5c,#128a47)}
 @media(min-width:800px){
     .page-content .page-panel.detail-cta{display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:40px}
     .page-content .detail-cta .product-actions{flex-shrink:0;margin-top:0}
-    .page-content .detail-cta .product-actions .button{min-width:170px}
 }
 @media(max-width:799px){
     .page-content .page-panel.detail-cta{align-items:stretch;gap:0}
@@ -387,9 +386,8 @@
     .page-content :is(.page-grid,.product-related .card-grid) .card-caption h3{font-size:15px}
 }
 @media(max-width:480px){
-    .product-actions{display:grid;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-    .product-actions .button{width:100%;min-width:0;padding-inline:10px}
-    .product-actions .button:last-child:nth-child(odd){grid-column:1/-1}
+    .product-actions{display:flex;flex-wrap:wrap;gap:8px}
+    .product-actions .button{width:auto;min-width:0;min-height:38px;padding-inline:13px}
 }
 
 /* 14 Aralık 2026: ürün alt sekmeleri ve alt alta maddeler */
@@ -403,7 +401,7 @@
 .page-content .section-switch .button{min-width:130px}
 @media(max-width:560px){
     .sub-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;border:0;padding:0}
-    .sub-tabs a{justify-content:center;min-height:46px;padding:0 6px;border:1px solid var(--rule);border-radius:12px;font-size:13px}
+    .sub-tabs a{justify-content:center;min-height:38px;padding:0 6px;border:1px solid var(--rule);border-radius:8px;font-size:13px}
     .sub-tabs a[aria-current]{border-color:var(--cyan);background:color-mix(in srgb,var(--cyan) 14%,transparent)}
 }
 
@@ -492,7 +490,7 @@
 }
 
 /* Alt sayfa boşlukları ve seçim butonları. */
-.page-content .category-list .button{min-height:42px;padding-inline:20px;font-size:13.5px}
+.page-content .category-list .button{min-height:36px;padding-inline:14px;font-size:13px}
 .page-content .page-heading{padding-block:clamp(10px,2vw,22px) clamp(18px,2.4vw,30px)}
 .page-content .category-list{margin-bottom:clamp(20px,2.4vw,32px)}
 

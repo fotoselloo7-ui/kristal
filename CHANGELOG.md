@@ -2,6 +2,7 @@
 
 ## 1.0.0 · 10 Aralık 2026
 
+- Butonlar küçültüldü: daha alçak, dar iç boşluklu ve yazısı kadar geniş (14 Aralık 2026).
 - Buton, boşluk ve metin ölçüleri tasarım kaynaklarına göre yeniden kuruldu; footer menüleri açık; tablolar telefonda satır satır; kaydırma animasyonları eklendi (14 Aralık 2026).
 - Sade görünüm: ince başlıklar, küçük butonlar, ana sayfa kartlarında başlık fotoğrafın altında (14 Aralık 2026).
 - Ana menüde "Cihazlar" bölümü ve kapı sayfasında Çarpma, Sürgülü, Flap alt sekmeleri; panel metnindeki "•" maddeleri alt alta. Kurulu sitede `php artisan kristal:sections-import` ile aktarılır (14 Aralık 2026).
