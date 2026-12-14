@@ -3,7 +3,7 @@
         <caption>{{ $site->text('selection_table') }}</caption>
         <thead><tr>@foreach($table['header'] as $heading)<th scope="col">{{ $heading }}</th>@endforeach</tr></thead>
         <tbody>@foreach($table['rows'] as $row)
-            <tr><th scope="row">{{ $row['item'] }}</th><td>{{ $row['method'] }}</td><td>{{ $row['check'] }}</td></tr>
+            <tr><th scope="row">{{ $row['item'] }}</th><td data-label="{{ array_values($table['header'])[1] ?? '' }}">{{ $row['method'] }}</td><td data-label="{{ array_values($table['header'])[2] ?? '' }}">{{ $row['check'] }}</td></tr>
         @endforeach</tbody>
     </table>
 </div>

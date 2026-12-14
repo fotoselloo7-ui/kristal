@@ -89,6 +89,8 @@ check(KristalPages::addSections() === [], 'Repeated section import changes nothi
 $bullets = view('site.blog-text', ['copy' => "Özellikler: • Birinci • <b>İkinci</b>\n\nDüz satır\nalt satır"])->render();
 check(substr_count($bullets, '<li>') === 2 && str_contains($bullets, '<p>Özellikler:</p>') && ! str_contains($bullets, '<b>')
     && str_contains($bullets, "Düz satır<br />"), 'Panel bullets and line breaks are shown one under another, escaped');
+$tableHtml = view('site.section-table', ['site' => new Site(path: '/'), 'table' => ['header' => ['item' => 'Ölçüt', 'method' => 'Neden', 'check' => 'Bilgi'], 'rows' => [['item' => 'a', 'method' => 'b', 'check' => 'c']]]])->render();
+check(str_contains($tableHtml, 'data-label="Neden"') && str_contains($tableHtml, 'data-label="Bilgi"'), 'Phone table rows carry their column names');
 
 $published = Content::where('slug', 'endustriyel-sogutma')->firstOrFail();
 $published->update(['title' => 'Test Soğutma']);

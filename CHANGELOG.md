@@ -2,6 +2,7 @@
 
 ## 1.0.0 · 10 Aralık 2026
 
+- Buton, boşluk ve metin ölçüleri tasarım kaynaklarına göre yeniden kuruldu; footer menüleri açık; tablolar telefonda satır satır; kaydırma animasyonları eklendi (14 Aralık 2026).
 - Sade görünüm: ince başlıklar, küçük butonlar, ana sayfa kartlarında başlık fotoğrafın altında (14 Aralık 2026).
 - Ana menüde "Cihazlar" bölümü ve kapı sayfasında Çarpma, Sürgülü, Flap alt sekmeleri; panel metnindeki "•" maddeleri alt alta. Kurulu sitede `php artisan kristal:sections-import` ile aktarılır (14 Aralık 2026).
 - Ürünler tek tek listelenir: nemlendirme üniteleri, kontrolörler ve yedek parçalar, soğuk oda kapıları, raf sistemleri ve LED aydınlatma eklendi; kapılar panellerden ayrıldı. Kurulu sitede `php artisan kristal:products-import` ile aktarılır (14 Aralık 2026).

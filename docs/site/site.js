@@ -276,35 +276,27 @@ for (const box of document.querySelectorAll('[data-reviews]')) {
     const targets = Array.from(document.querySelectorAll('main :is(.benefit-grid>li,.about-photo,.product-track>.content-card,.section-heading,.card-grid>.content-card,.blog-grid>.blog-card,.about-content,.quote-home>*,.location-grid>*,.product-body>.page-panel,.service-body>section)'))
         .filter(element => element.getBoundingClientRect().top > window.innerHeight);
     if (!targets.length) return;
+    // Section titles rise word by word; the words stay ordinary text for screen readers.
+    targets.flatMap(element => Array.from(element.querySelectorAll(element.matches('.section-heading,.about-content') ? 'h2' : ':not(*)')))
+        .filter(title => !title.firstElementChild)
+        .forEach(title => title.replaceChildren(...title.textContent.trim().split(/\s+/).flatMap((word, position) => {
+            const span = document.createElement('span');
+            span.className = 'word';
+            span.style.setProperty('--word', position);
+            span.textContent = word;
+            return position ? [' ', span] : [span];
+        })));
     const watcher = new IntersectionObserver(entries => {
         entries.filter(entry => entry.isIntersecting).forEach((entry, position) => {
             const element = entry.target;
             watcher.unobserve(element);
             element.style.setProperty('--reveal-delay', Math.min(position, 3) * 70 + 'ms');
             element.classList.add('is-in');
-            setTimeout(() => element.classList.remove('reveal', 'is-in'), 800);
+            setTimeout(() => element.classList.remove('reveal', 'is-in'), 1200);
         });
     }, {rootMargin: '0px 0px -6% 0px'});
     targets.forEach(element => { element.classList.add('reveal'); watcher.observe(element); });
 })();
-
-/* Narrow screens fold the long footer lists. Without JavaScript they stay open. */
-document.querySelectorAll('.footer-grid>nav').forEach((list, position) => {
-    const heading = list.querySelector('h2');
-    if (!heading) return;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'footer-toggle';
-    button.textContent = heading.textContent;
-    button.setAttribute('aria-expanded', 'false');
-    list.id = list.id || 'alt-menu-' + position;
-    button.setAttribute('aria-controls', list.id);
-    button.addEventListener('click', () => {
-        button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'));
-    });
-    heading.replaceChildren(button);
-    list.classList.add('is-foldable');
-});
 
 /* Shared by Laravel and every static preview page; no new routes or API calls. */
 (() => {
@@ -382,4 +374,16 @@ document.querySelectorAll('.footer-grid>nav').forEach((list, position) => {
     const map = document.querySelector('.map-frame');
     if (!map || !('IntersectionObserver' in window)) return;
     new IntersectionObserver(([entry]) => document.body.classList.toggle('map-in-view', entry.intersectionRatio >= 0.35), {threshold: [0, 0.35]}).observe(map);
+})();
+
+/* Nor may it sit on top of the page's own action and send buttons. */
+(() => {
+    const actions = document.querySelectorAll('main :is(.product-actions, .map-actions, form button[type=submit])');
+    if (!actions.length || !('IntersectionObserver' in window)) return;
+    const visible = new Set();
+    const watcher = new IntersectionObserver(entries => {
+        entries.forEach(entry => entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target));
+        document.body.classList.toggle('actions-in-view', visible.size > 0);
+    });
+    actions.forEach(element => watcher.observe(element));
 })();

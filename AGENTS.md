@@ -55,6 +55,10 @@ Yönetim paneli revizyonlarında [design/ADMIN-DESIGN.md](design/ADMIN-DESIGN.md
 - Panel metinlerindeki "•" maddeleri sayfada alt alta liste olarak, tek satır sonları olduğu gibi gösterilir.
 
 ## Sade görünüm (14 Aralık 2026 kullanıcı isteği)
-- Yazı kalınlığı en fazla 600; menü, açıklama ve küçük etiketler 400. Butonlar küçük ve içeriğe göre genişliktedir (masaüstü 38–40 px, mobil 40 px).
+- Yazı kalınlığı en fazla 600; menü, açıklama ve küçük etiketler 400.
+- Butonlar en az 44 px (mobil 46 px) yükseklikte, yanlarda en az 16 px iç boşluklu ve 14 px yazılıdır; dar ekranda sıkışmak yerine alt alta geçer.
+- Telefonda bölüm boşluğu 44 px'ten az olmaz; metinler 14 px civarındadır. Ürün şeridinde kart içi ok yoktur; telefonda yan oklar yerine sonraki kartın ucu görünür.
+- Footer menüleri her zaman açıktır. Tablolar dar telefonda satır satır okunur.
+- Hareket: fotoğraflar açılarak belirir ve üzerine gelince çerçeve içinde yakınlaşır, başlık kelimeleri yükselir, hizmet kartları numaralıdır, hizmet adları kayan şerittir. Hareket azaltma tercihinde kapalıdır; uydurma sayaç eklenmez.
 - Ana sayfa dahil fotoğraflı kartlarda başlık fotoğrafın altındadır. Hizmet kartlarında ikon dairesi görselin üstünde kalır; hover ve odak çerçevesi görsele uygulanır. Bu madde, önceki kart içi başlık tarifinin yerine geçer.
 
