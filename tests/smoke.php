@@ -12,6 +12,7 @@ use App\Models\SiteSetting;
 use App\Models\User;
 use App\Support\Site;
 use App\Support\BrandAppearance;
+use Database\Seeders\KristalPages;
 use App\Support\SiteSeo;
 use Illuminate\Contracts\Console\Kernel as ConsoleKernel;
 use Illuminate\Contracts\Http\Kernel as HttpKernel;
@@ -61,6 +62,17 @@ function check(bool $test, string $label): void
 
 check(DB::connection()->getDriverName() === 'sqlite' && DB::connection()->getDatabaseName() === ':memory:', 'Isolated in-memory test database');
 check(Artisan::call('migrate', ['--seed' => true]) === 0, 'Migrations and sample content seed');
+
+// Catalogue split: an older installation gets the new products and keeps its panel edits.
+Content::where('type', 'product')->where('slug', 'soguk-oda-kapilari')->delete();
+$panel = Content::where(['type' => 'product', 'slug' => 'soguk-oda-panelleri', 'locale' => 'tr'])->firstOrFail();
+$panel->update(['body' => 'Panelde yazılan metin', 'sort_order' => 3, 'cover_path' => 'site/images/panels.webp',
+    'meta' => array_replace($panel->meta, ['subtitle' => 've Kapıları'])]);
+check(Artisan::call('kristal:products-import') === 0
+    && Content::where(['type' => 'product', 'slug' => 'soguk-oda-kapilari', 'status' => 'published'])->exists()
+    && $panel->fresh()->body === 'Panelde yazılan metin' && ($panel->fresh()->meta['subtitle'] ?? null) === null
+    && $panel->fresh()->cover_path === 'site/images/product-panel.webp', 'Product import separates doors and keeps edited panel text');
+check(KristalPages::addProducts() === [], 'Repeated product import changes nothing');
 
 $published = Content::where('slug', 'endustriyel-sogutma')->firstOrFail();
 $published->update(['title' => 'Test Soğutma']);

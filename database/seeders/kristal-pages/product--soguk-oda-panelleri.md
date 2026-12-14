@@ -1,10 +1,10 @@
-seo_title: Soğuk Oda Paneli ve Soğuk Oda Kapısı Seçimi
-seo_description: Soğuk oda paneli kalınlığı, yüzey kaplaması, birleşim detayı ve kapı tipi oda sıcaklığı ve kullanım düzenine göre seçilir. Karar tablosu ve bakım.
+seo_title: Soğuk Oda Paneli Kalınlığı ve Seçimi
+seo_description: Soğuk oda paneli kalınlığı, yüzey kaplaması ve birleşim detayı oda sıcaklığı ile kullanım düzenine göre seçilir. Karar tablosu, montaj ve bakım.
 focus: soğuk oda paneli
-secondary: soğuk oda kapısı; poliüretan panel; soğuk depo paneli
+secondary: poliüretan panel; soğuk depo paneli; panel kalınlığı
 intent: commercial
-excerpt: Soğuk odanın yalıtım kabuğunu oluşturan paneller ve kullanım yoğunluğuna uygun menteşeli, sürgülü veya hızlı soğuk oda kapıları.
-related: /hizmetler/endustriyel-sogutma /hizmetler/depolama-muhafaza /hizmetler/atmosfer-kontrollu-depolama /urunler/evaporatorler /blog/soguk-hava-deposu-kurulum-rehberi
+excerpt: Soğuk odanın yalıtım kabuğunu oluşturan paneller; yüzey, kalınlık ve birleşim seçimi.
+related: /urunler/soguk-oda-kapilari /hizmetler/endustriyel-sogutma /hizmetler/depolama-muhafaza /hizmetler/atmosfer-kontrollu-depolama /urunler/evaporatorler /blog/soguk-hava-deposu-kurulum-rehberi
 image: soguk-depo-panel-ve-esik
 og: soguk-hava-deposu-kurulum-rehberi
 sources: iskid tobb fao
@@ -31,20 +31,15 @@ Isı kaybının önemli bölümü panel yüzeyinden değil kötü birleşimlerde
 
 Soğuk tarafa doğru ilerleyen su buharı yalıtım içinde yoğuşup donarsa panel ağırlaşır ve yalıtım özelliği düşer. Birleşimlerin sıcak yüzden sürekli sızdırmaz olması bu yüzden önemlidir. Negatif odalarda zemin ve duvar birleşimindeki buhar kesici kesintisiz devam etmelidir.
 
-## Kapı tipleri
-
-Menteşeli kapılar küçük ve yaya geçişli odalarda, sürgülü kapılar geniş açıklık ve forklift geçişinde, hızlı perde kapılar çok sık açılan geçişlerde ek bariyer olarak kullanılır. Negatif odalarda çerçeve ısıtıcısı ve içeriden açma donanımı istenmelidir.
-
 ## Seçim ölçütleri
 
 |Seçim ölçütü|Neden belirleyici|Teklif için gereken bilgi|
 |Oda sıcaklığı|Kalınlık ve çekirdek|Pozitif veya negatif rejim|
 |Ortam ve yerleşim|Güneş, nem, dış mekân|Bina içi veya açık alan|
 |Hijyen ve yıkama|Yüzey malzemesi|Temizlik kimyasalı ve sıklığı|
-|Geçiş yoğunluğu|Kapı tipi ve koruma|Forklift, palet ölçüsü|
 |Ölçüler|Panel planı ve fire|Plan, yükseklik, kolon konumu|
 
-Panel ve kapı ölçüleri projeye göre üretilir. Kalınlık, yoğunluk ve dayanım değerleri seçilen ürüne bağlıdır.
+Panel ölçüleri projeye göre üretilir. Kalınlık, yoğunluk ve dayanım değerleri seçilen ürüne bağlıdır.
 
 ## Montaj
 
@@ -75,8 +70,5 @@ Oda ve ortam sıcaklığına, çekirdek malzemeye ve enerji hedefine göre hesap
 ? Kullanılmış panel tekrar kullanılabilir mi?
 Yüzey, çekirdek ve kilitler sağlam ve kuru ise değerlendirilebilir. Hasarlı veya nem almış panel beklenen yalıtımı vermez.
 
-? Kapı neden buz tutar?
-Conta kaçağı, çalışmayan çerçeve ısıtıcısı, açık kalan kapı veya basınç dengeleme sorunu olabilir.
-
 ? Teklif için ölçü nasıl verilmeli?
-İç net ölçü mü dış ölçü mü olduğu belirtilerek en, boy, yükseklik ve kapı açıklığı yazılmalı, varsa plan eklenmelidir.
+İç net ölçü mü dış ölçü mü olduğu belirtilerek en, boy ve yükseklik yazılmalı, varsa plan eklenmelidir.

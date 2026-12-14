@@ -46,3 +46,9 @@ Yönetim paneli revizyonlarında [design/ADMIN-DESIGN.md](design/ADMIN-DESIGN.md
 ## Metin hizası ve form alanları (11 Aralık 2026 kullanıcı isteği)
 - Ziyaretçi sitesinde başlık, alt başlık ve metinler mobil ve masaüstünde sola hizalıdır; ortalama yalnız buton satırlarında ve ikonlu karolarda kullanılır.
 - Form alanları ikincil (turkuaz) renk çerçeveli, yuvarlatılmış ve odakta belirgindir; tüm ziyaretçi formları aynı stili kullanır.
+
+## Ürün listesi ve teklif butonları (14 Aralık 2026 kullanıcı ve müşteri isteği)
+- Ürünler ayrı ayrı listelenir: cihazlar "Soğutma Ekipmanları", panel, kapı, raf ve aydınlatma "Soğuk Oda Bileşenleri" kategorisindedir. Soğuk oda panelleri ile kapıları ayrı sayfadır.
+- Liste ve ilgili içerik kartlarında başlık fotoğrafın üzerine binmez, altında durur; masaüstünde 3, tablette 2, telefonda 1 sütun. Ana sayfa kompozisyonu değişmez.
+- Sayfa sonundaki teklif çağrısında 800 px ve üstünde metin solda, butonlar sağdadır; dar ekranda butonlar tek sırada tam genişliktir. Bu, bölüm sonu buton ortalama kuralının bu çağrıya özel istisnasıdır.
+

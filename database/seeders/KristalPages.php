@@ -163,6 +163,65 @@ final class KristalPages
         ];
     }
 
+    private const ADDED_PRODUCTS = ['nemlendirme-uniteleri', 'soguk-oda-kontrolorleri', 'soguk-oda-kapilari', 'soguk-oda-raf-sistemleri', 'soguk-oda-led-aydinlatma'];
+
+    /**
+     * One-off catalogue split (14 December 2026): adds the products that did not exist yet and gives
+     * doors their own page. Existing records keep everything that was changed in the panel.
+     *
+     * @return list<string> changed paths
+     */
+    public static function addProducts(): array
+    {
+        return DB::transaction(function (): array {
+            $changed = [];
+            $created = [];
+            $starters = collect(KristalContent::records())->where('type', 'product')->keyBy('slug');
+            foreach (self::ADDED_PRODUCTS as $slug) {
+                $key = ['type' => 'product', 'locale' => 'tr', 'slug' => $slug];
+                $record = Content::firstOrCreate($key, $starters[$slug]);
+                if ($record->wasRecentlyCreated) {
+                    $created[] = $record;
+                    $changed[] = Site::pathFor($record);
+                }
+            }
+
+            $panel = Content::where(['type' => 'product', 'locale' => 'tr', 'slug' => 'soguk-oda-panelleri'])->first();
+            if ($panel) {
+                $starter = $starters['soguk-oda-panelleri'];
+                $meta = $panel->meta ?? [];
+                if (($meta['subtitle'] ?? null) === 've Kapıları') {
+                    $meta['subtitle'] = null;
+                }
+                if (($meta['seo_title'] ?? null) === 'Soğuk Oda Paneli ve Soğuk Oda Kapısı Seçimi') {
+                    $meta['seo_title'] = $starter['meta']['seo_title'];
+                    $meta['seo_description'] = $starter['meta']['seo_description'];
+                }
+                if ($panel->cover_path === 'site/images/panels.webp') {
+                    $panel->cover_path = $starter['cover_path'];
+                    $meta['alt'] = $starter['meta']['alt'];
+                }
+                if ((int) $panel->sort_order === 3) {
+                    $panel->sort_order = $starter['sort_order'];
+                }
+                $panel->meta = $meta;
+                if ($panel->isDirty()) {
+                    $panel->save();
+                    $changed[] = Site::pathFor($panel);
+                }
+            }
+
+            $byPath = Content::where('locale', 'tr')->whereIn('type', ['service', 'product', 'application', 'post'])->get()
+                ->keyBy(fn (Content $record) => Site::pathFor($record));
+            foreach ($created as $record) {
+                $ids = collect($record->meta['editorial_links'] ?? [])->map(fn (string $path) => $byPath->get($path)?->id)->filter()->values()->all();
+                $record->update(['meta' => array_replace($record->meta, ['related' => $ids])]);
+            }
+
+            return $changed;
+        });
+    }
+
     /**
      * Writes the bundled copy onto existing records that still carry the untouched starter text.
      * Anything edited in the panel is left alone.

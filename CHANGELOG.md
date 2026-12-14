@@ -2,6 +2,8 @@
 
 ## 1.0.0 · 10 Aralık 2026
 
+- Ürünler tek tek listelenir: nemlendirme üniteleri, kontrolörler ve yedek parçalar, soğuk oda kapıları, raf sistemleri ve LED aydınlatma eklendi; kapılar panellerden ayrıldı. Kurulu sitede `php artisan kristal:products-import` ile aktarılır (14 Aralık 2026).
+- Liste kartları büyütüldü, başlık fotoğrafın altına alındı; teklif, WhatsApp, iletişim ve harita butonları yenilendi (14 Aralık 2026).
 - Fotoğraflı kartların açık gri çerçevesi kaldırıldı; fareyle üzerine gelince turkuaz çerçeve çıkar (11 Aralık 2026).
 - Detay butonları tek sırada; müşteri yorumuna profil fotoğrafı; e-posta imzasının yeniden kaydedilme hatası giderildi (11 Aralık 2026).
 - Metinler sola hizalandı; tüm ziyaretçi formlarında yeni alan tasarımı (11 Aralık 2026).

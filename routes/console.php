@@ -67,6 +67,14 @@ Artisan::command('kristal:blog-import {--publish-demo : Yalnız yerel/test ortam
     $this->info($count.' yeni blog yazısı aktarıldı.');
 })->purpose('Kristal Group blog yazılarını ve özgün görsellerini var olan kayıtları koruyarak aktar');
 
+Artisan::command('kristal:products-import', function () {
+    $changed = KristalPages::addProducts();
+    foreach ($changed as $path) {
+        $this->line('Güncellendi: '.$path);
+    }
+    $this->info(count($changed).' ürün kaydı eklendi veya güncellendi.');
+})->purpose('Yeni ürünleri ekler ve soğuk oda kapılarını panellerden ayırır; panelde yapılan düzenlemeleri korur');
+
 Artisan::command('kristal:content-import', function () {
     $result = KristalPages::import();
     foreach ($result['updated'] as $path) {

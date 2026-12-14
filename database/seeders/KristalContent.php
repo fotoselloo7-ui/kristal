@@ -41,8 +41,8 @@ final class KristalContent
             'page/belgeler' => ['Kurumsal Belgeler', 'Kristal Group kurumsal belge sayfası. Yayımlanan belgeler burada listelenir; güncel belge talebi için iletişim kanallarını kullanabilirsiniz.'],
             'service-category/soguk-depolama' => ['Soğuk Depolama Hizmetleri', 'Soğuk oda, soğuk hava deposu, atmosfer kontrollü depolama ve şoklama hizmetlerini kullanım amacına göre inceleyin.'],
             'service-category/makine-sistemleri' => ['Soğutma Makine Sistemleri Hizmetleri', 'Soğutma makine sistemleri, hava soğutmalı kondenser, endüstriyel iklimlendirme ve anahtar teslim proje hizmetlerini inceleyin.'],
-            'product-category/sogutma-ekipmanlari' => ['Soğutma Ekipmanları', 'Soğutma grupları, soğutma kompresörleri ve evaporatörler için seçim ölçütleri, kullanım alanları ve teklif talebi bilgileri.'],
-            'product-category/oda-bilesenleri' => ['Soğuk Oda Bileşenleri', 'Soğuk oda panelleri ve soğuk oda kapıları: yalıtım, yüzey kaplaması, geçiş düzeni, montaj ve teklif için gereken ölçüler.'],
+            'product-category/sogutma-ekipmanlari' => ['Soğutma Ekipmanları', 'Soğutma grupları, evaporatörler, nemlendirme üniteleri ve kontrolörler için seçim ölçütleri, kullanım alanları ve teklif talebi bilgileri.'],
+            'product-category/oda-bilesenleri' => ['Soğuk Oda Bileşenleri', 'Soğuk oda panelleri, kapıları, raf sistemleri ve LED aydınlatma: yalıtım, yerleşim, montaj ve teklif için gereken ölçüler.'],
         ];
     }
 
@@ -107,7 +107,12 @@ final class KristalContent
             ['sogutma-gruplari', 'Soğutma Grupları', '(Kondenser & Evaporatör)', 'unit.webp', 'sogutma-ekipmanlari', 'Soğutma grubu seçiminde kapasite, çalışma sıcaklıkları ve montaj alanı dikkate alınır.'],
             ['sogutma-kompresorleri', 'Soğutma Kompresörleri', null, 'compressor.webp', 'sogutma-ekipmanlari', 'Kompresör seçimi ortam şartlarına, soğutucu akışkana, yük aralığına ve çalışma koşullarına bağlıdır.'],
             ['evaporatorler', 'Evaporatörler', '(Hava Soğutucular)', 'evaporator.webp', 'sogutma-ekipmanlari', 'Evaporatör seçiminde hava debisi, nem, defrost gereksinimi ve ürünün soğutma sıcaklığı değerlendirilir.'],
-            ['soguk-oda-panelleri', 'Soğuk Oda Panelleri', 've Kapıları', 'panels.webp', 'oda-bilesenleri', 'Panel kalınlığı, kapı tipi ve sızdırmazlık, oda sıcaklığına ve erişim düzenine göre seçilir.'],
+            ['nemlendirme-uniteleri', 'Nemlendirme Üniteleri', null, 'product-humidity.webp', 'sogutma-ekipmanlari', 'Taze ürün depolarında bağıl nem, ürünün ihtiyacına ve oda koşullarına göre dengelenir.'],
+            ['soguk-oda-kontrolorleri', 'Kontrolörler ve Yedek Parçalar', null, 'product-controller.webp', 'sogutma-ekipmanlari', 'Kontrolör ve yedek parça seçimi mevcut cihazın modeline, soğutucu akışkanına ve elektrik beslemesine göre yapılır.'],
+            ['soguk-oda-panelleri', 'Soğuk Oda Panelleri', null, 'product-panel.webp', 'oda-bilesenleri', 'Panel kalınlığı, yüzey kaplaması ve sızdırmazlık, oda sıcaklığına ve kullanım koşullarına göre seçilir.'],
+            ['soguk-oda-kapilari', 'Soğuk Oda Kapıları', null, 'product-door.webp', 'oda-bilesenleri', 'Kapı tipi ve net açıklık, oda sıcaklığına ve geçiş düzenine göre seçilir.'],
+            ['soguk-oda-raf-sistemleri', 'Soğuk Oda Raf Sistemleri', null, 'product-shelving.webp', 'oda-bilesenleri', 'Raf düzeni, depolanan ürünün ağırlığına, ambalajına ve hava dolaşımına göre planlanır.'],
+            ['soguk-oda-led-aydinlatma', 'LED Aydınlatma Armatürleri', null, 'product-lighting.webp', 'oda-bilesenleri', 'Armatür seçimi oda sıcaklığına, nem koşullarına ve raf yerleşimine göre yapılır.'],
         ];
 
         $applications = [
