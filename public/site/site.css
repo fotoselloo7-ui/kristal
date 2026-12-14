@@ -803,3 +803,39 @@ main .quote-home-panel,main .location-info{padding:0;border:0;border-radius:0;ba
 .social-links .social-linkedin{background:#0a66c2}
 .social-links .social-x,.social-links .social-tiktok{background:#000}
 
+/* Telefonda menü düğmesi sosyal ikonla aynı boyda ve aynı köşelerdedir; çizgiler açılınca çarpıya döner. */
+@media(max-width:799px){
+    .site-header .header-inner .menu-toggle:not([hidden]){position:relative;width:30px;height:30px;min-width:30px;min-height:30px;padding:0;border-radius:8px}
+    .site-header .header-inner .menu-toggle .icon{display:none}
+    .menu-toggle::before,.menu-toggle::after{content:"";position:absolute;left:7px;right:7px;height:2px;border-radius:2px;background:currentColor;transition:top .25s ease,transform .25s ease,box-shadow .2s ease}
+    .menu-toggle::before{top:8px;box-shadow:0 5px 0 currentColor}
+    .menu-toggle::after{top:18px}
+    .menu-toggle[aria-expanded=true]::before{top:13px;box-shadow:0 5px 0 transparent;transform:rotate(45deg)}
+    .menu-toggle[aria-expanded=true]::after{top:13px;transform:rotate(-45deg)}
+}
+@media(max-width:799px) and (prefers-reduced-motion:no-preference){
+    .main-nav.is-open{animation:menu-drop .34s cubic-bezier(.2,.8,.2,1)}
+    .main-nav.is-open>*{animation:menu-item .34s cubic-bezier(.2,.8,.2,1) backwards}
+    .main-nav.is-open>:nth-child(2){animation-delay:35ms}
+    .main-nav.is-open>:nth-child(3){animation-delay:70ms}
+    .main-nav.is-open>:nth-child(4){animation-delay:105ms}
+    .main-nav.is-open>:nth-child(5){animation-delay:140ms}
+    .main-nav.is-open>:nth-child(6){animation-delay:175ms}
+    .main-nav.is-open>:nth-child(7){animation-delay:210ms}
+    .main-nav.is-open>:nth-child(n+8){animation-delay:245ms}
+}
+@media(prefers-reduced-motion:reduce){.menu-toggle::before,.menu-toggle::after{transition:none}}
+@keyframes menu-drop{from{opacity:0;translate:0 -10px;clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes menu-item{from{opacity:0;translate:-18px 0}}
+
+/* Telefonda hizmet kartları tek sütundur; her başlık tek satıra sığar. */
+@media(max-width:799px){
+    .home-page .services .card-grid{grid-template-columns:minmax(0,1fr)}
+    .home-page .services .card-grid>.content-card .card-link>img{aspect-ratio:2/1}
+    /* Üzerine gelme çerçevesi de fotoğrafın yeni oranını izler. */
+    .home-page .services .card-grid>.content-card.content-card--service .card-link:has(img)::before{aspect-ratio:2/1}
+    .home-page .services .card-grid>.content-card .card-arrow{top:calc(50cqw - 40px)}
+    .home-page .services .card-grid>.content-card .card-caption h3{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:clamp(11px,4cqw,15px)}
+    .home-page .services .card-grid>.content-card .card-caption h3 span{display:inline;margin-inline-start:.28em}
+}
+
