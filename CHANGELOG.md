@@ -3,6 +3,7 @@
 ## 1.0.0 · 10 Aralık 2026
 
 - Telefonda küçük menü düğmesi ve açılış animasyonu; hizmet kartları yan yana iki, her başlık iki satır (14 Aralık 2026).
+- Telefonda üst şeride sağa hizalı e-posta adresi (14 Aralık 2026).
 - En alttaki site haritası bağlantısı yerine NetVera imzası; panelde "Footer (Alt Bölüm)" sayfası (14 Aralık 2026).
 - Sosyal medya ikonları küçültüldü (14 Aralık 2026).
 - Sosyal medya hesapları eklendi (Instagram): footer ve telefonda üst menü yanında ikonlar; panelde "Sosyal Medya" sayfası (14 Aralık 2026).

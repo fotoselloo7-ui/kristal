@@ -62,6 +62,7 @@ Yönetim paneli revizyonlarında [design/ADMIN-DESIGN.md](design/ADMIN-DESIGN.md
 - Telefonda (799 px ve altı) harita Google çerçevesi yerine OpenStreetMap sokak görüntüsüdür; dokununca Google Haritalar açılır, atıf yazısı kaldırılmaz. Geniş ekranda Google haritası kalır.
 - En alt satırda site haritası bağlantısı yoktur; yerinde panelden ("Footer (Alt Bölüm)") değiştirilen imza metni ve bağlantısı durur.
 - Telefonda menü düğmesi sosyal ikonla aynı boyda (30 px) ve oval köşelidir, açılışı animasyonludur. Ana sayfa hizmet kartları telefonda yan yana ikidir (tek sütuna alınmaz); her başlık aynı satır sayısında (iki satır) olur, yazı yalnız üçüncü satıra taşmayacak kadar küçülür.
+- Telefonda üst şeritte telefon numarası solda, e-posta adresi sağa hizalı görünür.
 - Sosyal medya hesapları panelde "Sosyal Medya" sayfasından girilir; yalnız doldurulanlar footerda yan yana ikon, telefonda menü düğmesinin yanında küçük (30 px) ikon olarak görünür.
 - Hareket: fotoğraflar açılarak belirir ve üzerine gelince çerçeve içinde yakınlaşır, başlık kelimeleri yükselir, hizmet kartlarında sıra numarası gösterilmez, hizmet adları kayan şerittir. Hareket azaltma tercihinde kapalıdır; uydurma sayaç eklenmez.
 - Ana sayfa dahil fotoğraflı kartlarda başlık fotoğrafın altındadır. Hizmet kartlarında ikon dairesi görselin üstünde kalır; hover ve odak çerçevesi görsele uygulanır. Bu madde, önceki kart içi başlık tarifinin yerine geçer.

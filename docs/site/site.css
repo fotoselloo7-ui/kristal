@@ -835,3 +835,10 @@ main .quote-home-panel,main .location-info{padding:0;border:0;border-radius:0;ba
     .home-page .services .card-grid>.content-card .card-caption h3{min-height:calc(2lh);font-size:min(14px,calc(100cqw / (25 * .57)))}
     .home-page .services .card-grid>.content-card .card-caption h3 span{display:block;font-size:inherit}
 }
+
+/* Telefonda üst şeritte numara solda, e-posta adresi sağdadır. */
+@media(max-width:535px){
+    .topbar-inner{flex-wrap:wrap;row-gap:0}
+    .topbar-inner a.topbar-end{display:inline-flex;margin-inline-start:auto}
+}
+
