@@ -828,14 +828,10 @@ main .quote-home-panel,main .location-info{padding:0;border:0;border-radius:0;ba
 @keyframes menu-drop{from{opacity:0;translate:0 -10px;clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes menu-item{from{opacity:0;translate:-18px 0}}
 
-/* Telefonda hizmet kartları tek sütundur; her başlık tek satıra sığar. */
+/* Telefonda hizmet kartları yan yana ikidir; her başlık kart genişliğine göre küçülüp tek satırda kalır. */
 @media(max-width:799px){
-    .home-page .services .card-grid{grid-template-columns:minmax(0,1fr)}
-    .home-page .services .card-grid>.content-card .card-link>img{aspect-ratio:2/1}
-    /* Üzerine gelme çerçevesi de fotoğrafın yeni oranını izler. */
-    .home-page .services .card-grid>.content-card.content-card--service .card-link:has(img)::before{aspect-ratio:2/1}
-    .home-page .services .card-grid>.content-card .card-arrow{top:calc(50cqw - 40px)}
-    .home-page .services .card-grid>.content-card .card-caption h3{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:clamp(11px,4cqw,15px)}
-    .home-page .services .card-grid>.content-card .card-caption h3 span{display:inline;margin-inline-start:.28em}
+    .home-page .services .card-grid{column-gap:10px}
+    .home-page .services .card-grid>.content-card .card-caption{padding-inline:0}
+    .home-page .services .card-grid>.content-card .card-caption h3{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;letter-spacing:-.01em;font-size:min(12px,calc(100cqw / (max(var(--chars,32),32) * .57)))}
+    .home-page .services .card-grid>.content-card .card-caption h3 span{display:inline;margin-inline-start:.28em;font-size:inherit}
 }
-
