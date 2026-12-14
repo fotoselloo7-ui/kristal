@@ -299,13 +299,14 @@
     .blog-detail .blog-toc{padding:0;border:0}
     .page-content .contact-grid>.form-contact{padding:0 0 20px;border:0;border-bottom:1px solid var(--rule)}
     .page-content .page-panel.quote-sidebar{padding:20px 0 0;border:0;border-top:1px solid var(--rule)}
-    /* The table of contents becomes one swipeable line. */
+    /* Telefonda içindekiler alt alta, eşit satırlardır; aralarında ince çizgi vardır. */
     .page-content :is(.blog-toc,.detail-toc){min-width:0;overflow:hidden}
     .page-content :is(.blog-toc,.detail-toc)>p{margin-bottom:2px}
-    .page-content :is(.blog-toc,.detail-toc) ol{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0 0 14px;list-style:none;border-bottom:1px solid var(--rule)}
-    .page-content :is(.blog-toc,.detail-toc) li{flex:0 1 auto;min-width:0;margin:0;padding:0}
+    .page-content :is(.blog-toc,.detail-toc) ol{display:block;margin:8px 0 0;padding:0;list-style:none;border-bottom:1px solid var(--rule)}
+    .page-content :is(.blog-toc,.detail-toc) li{margin:0;padding:0;border-top:1px solid var(--rule)}
     .page-content :is(.blog-toc,.detail-toc) li ul{display:none}
-    .page-content :is(.blog-toc,.detail-toc) a{display:flex;align-items:center;min-height:40px;padding:4px 13px;border:1px solid var(--rule);border-radius:20px;font-size:13px}
+    .page-content :is(.blog-toc,.detail-toc) a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;padding:6px 2px;font-size:13px}
+    .page-content :is(.blog-toc,.detail-toc) a::after{content:"";flex:none;width:6px;height:6px;margin-inline-end:4px;border:solid var(--cyan);border-width:1.5px 1.5px 0 0;rotate:45deg}
 }
 @media(max-width:480px){
     .blog-detail .blog-reading>.blog-article-body,.blog-detail .blog-toc{padding:0}
