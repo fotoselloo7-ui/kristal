@@ -64,6 +64,7 @@ button:not(:disabled){cursor:pointer}
 .submenu{position:absolute;top:100%;left:0;min-width:160px;padding:7px;background:var(--brand-header-background,#0e2535);border:1px solid #315165;border-radius:5px;box-shadow:0 10px 25px #0006}
 .submenu a{display:block;padding:7px 8px;font-size:12px}
 .submenu a:hover,.submenu a[aria-current]{color:var(--cyan)}
+.submenu a.submenu-sub{padding-inline-start:20px;font-size:11px;opacity:.85}
 .button{display:inline-flex;justify-content:center;align-items:center;gap:.65em;min-height:31px;padding:5px 13px;border:1px solid transparent;border-radius:4px;white-space:nowrap;font-size:var(--small);font-weight:700;--line-height-ratio:1.2}
 .button .icon{font-size:1.22em}
 .button-primary{background:var(--brand-button-background,var(--brand-accent,linear-gradient(180deg,#29def1 0%,#00cde9 65%,#00b6d8 100%)));color:var(--brand-button-text,#031923);border-color:var(--brand-button-background,var(--brand-accent,#26d9ee));box-shadow:0 2px 10px #0005}
@@ -685,4 +686,13 @@ main .quote-home-panel,main .location-info{padding:0;border:0;border-radius:0;ba
 @media(max-width:480px){
     .contact-buttons{gap:8px}
     .contact-buttons a{height:88px}
+}
+
+/* Eight menu entries: tighten the header between the mobile menu and wide screens. */
+@media(min-width:800px) and (max-width:1365px){
+    .header-inner{gap:clamp(6px,.9vw,14px)}
+    .main-nav{gap:clamp(3px,.6vw,9px)}
+    .main-nav .nav-link{gap:2px;font-size:clamp(8px,.98vw,13.5px)}
+    .header-inner .brand{width:clamp(128px,16.5vw,230px)}
+    .header-cta{padding-inline:9px}
 }

@@ -51,4 +51,6 @@ Yönetim paneli revizyonlarında [design/ADMIN-DESIGN.md](design/ADMIN-DESIGN.md
 - Ürünler ayrı ayrı listelenir: cihazlar "Soğutma Ekipmanları", panel, kapı, raf ve aydınlatma "Soğuk Oda Bileşenleri" kategorisindedir. Soğuk oda panelleri ile kapıları ayrı sayfadır.
 - Liste ve ilgili içerik kartlarında başlık fotoğrafın üzerine binmez, altında durur; masaüstünde 3, tablette 2, telefonda 1 sütun. Ana sayfa kompozisyonu değişmez.
 - Sayfa sonundaki teklif çağrısında 800 px ve üstünde metin solda, butonlar sağdadır; dar ekranda butonlar tek sırada tam genişliktir. Bu, bölüm sonu buton ortalama kuralının bu çağrıya özel istisnasıdır.
+- Müşteri isteği: ana menüde "Cihazlar" ve "Ürünler" ayrı bölümlerdir ("Ayrı menü bölümü" işaretli ürün kategorisi). Kapı tipleri (Çarpma, Sürgülü, Flap) kapı sayfasının alt sekmeleridir; panelde "Üst ürün" alanıyla yeni alt sekme eklenebilir.
+- Panel metinlerindeki "•" maddeleri sayfada alt alta liste olarak, tek satır sonları olduğu gibi gösterilir.
 

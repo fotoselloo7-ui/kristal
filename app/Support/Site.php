@@ -298,6 +298,45 @@ final class Site
         return '/'.config("kristal.collections.{$record->type}.0").'/'.$slug;
     }
 
+    /** Product categories that form their own menu section (for example "Cihazlar"). */
+    public function ownSections(): Collection
+    {
+        return $this->records('product-category')->filter(fn (Content $category) => $category->meta['own_menu'] ?? false)->values();
+    }
+
+    /** The menu section a product belongs to; null when it is listed under Ürünler. */
+    public function sectionOf(Content $product): ?Content
+    {
+        return $this->ownSections()->firstWhere('slug', $product->meta['category'] ?? null);
+    }
+
+    /** Parent of a sub tab, when that parent is published. */
+    public function parentProduct(Content $product): ?Content
+    {
+        $parent = $product->meta['parent'] ?? null;
+
+        return $parent && $parent !== $product->slug ? $this->record('product', $parent) : null;
+    }
+
+    /** Sub tabs of a product, for example the door types. */
+    public function subProducts(Content $product): Collection
+    {
+        return $this->records('product')->filter(fn (Content $item) => ($item->meta['parent'] ?? null) === $product->slug && $item->slug !== $product->slug)->values();
+    }
+
+    /** Top level products of one section; without a section, the ones listed under Ürünler. */
+    public function catalogue(?string $section = null): Collection
+    {
+        $own = $this->ownSections()->pluck('slug')->all();
+
+        return $this->records('product')
+            ->filter(fn (Content $item) => ! $this->parentProduct($item))
+            ->filter(fn (Content $item) => $section === null
+                ? ! in_array($item->meta['category'] ?? null, $own, true)
+                : ($item->meta['category'] ?? null) === $section)
+            ->values();
+    }
+
     public function featured(string $type): Collection
     {
         return $this->records($type)->filter(fn (Content $record) => $record->meta['featured'] ?? false);

@@ -41,7 +41,10 @@ final class KristalContent
             'page/belgeler' => ['Kurumsal Belgeler', 'Kristal Group kurumsal belge sayfası. Yayımlanan belgeler burada listelenir; güncel belge talebi için iletişim kanallarını kullanabilirsiniz.'],
             'service-category/soguk-depolama' => ['Soğuk Depolama Hizmetleri', 'Soğuk oda, soğuk hava deposu, atmosfer kontrollü depolama ve şoklama hizmetlerini kullanım amacına göre inceleyin.'],
             'service-category/makine-sistemleri' => ['Soğutma Makine Sistemleri Hizmetleri', 'Soğutma makine sistemleri, hava soğutmalı kondenser, endüstriyel iklimlendirme ve anahtar teslim proje hizmetlerini inceleyin.'],
-            'product-category/sogutma-ekipmanlari' => ['Soğutma Ekipmanları', 'Soğutma grupları, evaporatörler, nemlendirme üniteleri ve kontrolörler için seçim ölçütleri, kullanım alanları ve teklif talebi bilgileri.'],
+            'product/carpma-kapi' => ['Çarpma Soğuk Oda Kapısı', 'Çarpma (menteşeli) soğuk oda kapısı: kanat kalınlığı, yüzey kaplaması, conta, rezistans ve içeriden açma donanımı seçimi için bilgi ve teklif.'],
+            'product/surgulu-kapi' => ['Sürgülü Soğuk Oda Kapısı', 'Sürgülü soğuk oda kapısı: geniş açıklık, palet ve forklift geçişi, ray düzeni ve sızdırmazlık seçimi için bilgi ve teklif talebi.'],
+            'product/flap-kapi' => ['Flap Kapı', 'Flap kapı: iki yöne açılan, kendiliğinden kapanan hafif geçiş kapısı. Kullanım alanları ve teklif için gereken ölçü bilgileri.'],
+            'product-category/sogutma-ekipmanlari' => ['Soğutma Cihazları', 'Soğutma cihazları, evaporatörler, nemlendirme üniteleri ve kontrolörler için seçim ölçütleri, kullanım alanları ve teklif talebi bilgileri.'],
             'product-category/oda-bilesenleri' => ['Soğuk Oda Bileşenleri', 'Soğuk oda panelleri, kapıları, raf sistemleri ve LED aydınlatma: yalıtım, yerleşim, montaj ve teklif için gereken ölçüler.'],
         ];
     }
@@ -53,7 +56,7 @@ final class KristalContent
             '/' => ['Endüstriyel Soğutma Sistemleri ve Soğuk Oda', 'Kristal Group; soğuk oda, soğuk hava deposu, soğutma makine sistemleri ve iklimlendirme için projelendirme, ekipman ve uygulama çözümleri sunar.'],
             '/kurumsal' => ['Kurumsal Bilgiler ve Yaklaşımımız', 'Kristal Group hakkında kurumsal bilgiler: hakkımızda, vizyon ve misyon, soğutma projelerinde kalite yaklaşımı ve belgeler.'],
             '/hizmetler' => ['Endüstriyel Soğutma Hizmetleri', 'Soğuk oda kurulumu, depolama, makine sistemleri, kondenser, iklimlendirme, şoklama ve anahtar teslim proje hizmetleri.'],
-            '/urunler' => ['Soğutma Ürünleri ve Ekipmanları', 'Soğutma grupları, soğutma kompresörleri, evaporatörler ve soğuk oda panelleri için seçim bilgileri ve teklif talebi.'],
+            '/urunler' => ['Soğuk Oda Ürünleri', 'Soğuk oda panelleri, soğuk oda kapıları, raf sistemleri ve LED aydınlatma için seçim bilgileri ve teklif talebi.'],
             '/uygulamalar' => ['Soğutma Uygulama Alanları', 'Gıda ve tarım depolama, soğuk zincir, et ve süt tesislerinde soğutma ihtiyaçlarını ve çözüm yaklaşımını inceleyin.'],
             '/blog' => ['Endüstriyel Soğutma Blogu', 'Soğuk oda, depolama, enerji verimliliği, bakım ve soğuk zincir konularında kaynakları belirtilen Türkçe rehber yazılar.'],
             '/iletisim' => ['İletişim ve Konum', 'Kristal Group telefon, WhatsApp, e-posta ve harita konum bilgileri. Sorunuzu iletişim formuyla doğrudan gönderebilirsiniz.'],
@@ -144,6 +147,15 @@ final class KristalContent
         foreach ($products as $order => [$slug, $title, $subtitle, $cover, $category, $body]) {
             $records[] = self::record('product', $slug, $title, $order, null, $body, $cover, compact('subtitle', 'category') + ['featured' => true]);
         }
+        // Door types are sub tabs of the door page, not separate cards in the listing.
+        foreach ([
+            ['carpma-kapi', 'Çarpma Kapı', 'panels.webp', 'Çarpma (menteşeli) soğuk oda kapısı küçük ve yaya geçişli odalarda pratiktir. Kanat menteşe üzerinde açılır; conta ve kilit düzeni sızdırmazlığı sağlar.'],
+            ['surgulu-kapi', 'Sürgülü Kapı', 'product-door.webp', 'Sürgülü soğuk oda kapısı kanadı ray üzerinde yana kayar. Geniş açıklıklarda, palet ve forklift geçişinde ve dar koridorlarda yer kazandırır.'],
+            ['flap-kapi', 'Flap Kapı', null, 'Flap kapı, iki yöne açılıp kendiliğinden kapanan hafif kanatlı geçiş kapısıdır. Sık girilen hazırlık ve işleme alanlarında geçişi hızlandırır.'],
+        ] as $order => [$slug, $title, $cover, $body]) {
+            $records[] = self::record('product', $slug, $title, count($products) + $order, null, $body, $cover,
+                ['subtitle' => null, 'category' => 'oda-bilesenleri', 'parent' => 'soguk-oda-kapilari', 'featured' => false]);
+        }
         foreach ($applications as $order => [$slug, $title, $subtitle, $cover, $icon, $body]) {
             $records[] = self::record('application', $slug, $title, $order, null, $body, $cover, compact('subtitle', 'icon') + ['featured' => true]);
         }
@@ -154,15 +166,16 @@ final class KristalContent
             ['page', 'belgeler', 'Belgeler', 'Yayımlanmış kurumsal belge bulunmuyor.'],
             ['service-category', 'soguk-depolama', 'Soğuk Depolama', null],
             ['service-category', 'makine-sistemleri', 'Makine Sistemleri', null],
-            ['product-category', 'sogutma-ekipmanlari', 'Soğutma Ekipmanları', null],
+            ['product-category', 'sogutma-ekipmanlari', 'Cihazlar', null],
             ['product-category', 'oda-bilesenleri', 'Soğuk Oda Bileşenleri', null],
         ] as $order => [$type, $slug, $title, $body]) {
-            $records[] = self::record($type, $slug, $title, $order, body: $body);
+            $records[] = self::record($type, $slug, $title, $order, body: $body, meta: $slug === 'sogutma-ekipmanlari' ? ['own_menu' => true] : []);
         }
         foreach ([
             ['anasayfa', 'Anasayfa', '/'],
             ['kurumsal', 'Kurumsal', '/kurumsal'],
             ['hizmetler', 'Hizmet Alanlarımız', '/hizmetler'],
+            ['cihazlar', 'Cihazlar', '/urunler/kategori/sogutma-ekipmanlari'],
             ['urunler', 'Ürünler', '/urunler'],
             ['uygulamalar', 'Uygulamalar', '/uygulamalar'],
             ['referanslar', 'Referanslar', '/referanslar'],

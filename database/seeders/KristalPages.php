@@ -223,6 +223,85 @@ final class KristalPages
     }
 
     /**
+     * Customer request of 14 December 2026: a "Cihazlar" menu next to "Ürünler" and door types as
+     * sub tabs of the door page. Text and pictures written in the panel are moved, never discarded.
+     *
+     * @return list<string> changes
+     */
+    public static function addSections(): array
+    {
+        return DB::transaction(function (): array {
+            $changed = [];
+            $starters = collect(KristalContent::records())->keyBy(fn (array $record) => $record['type'].'/'.$record['slug']);
+
+            $category = Content::where(['type' => 'product-category', 'locale' => 'tr', 'slug' => 'sogutma-ekipmanlari'])->first();
+            if ($category) {
+                $meta = $category->meta ?? [];
+                if (! array_key_exists('own_menu', $meta)) {
+                    $starter = $starters['product-category/sogutma-ekipmanlari'];
+                    $meta = array_replace($meta, ['own_menu' => true,
+                        'seo_title' => $starter['meta']['seo_title'], 'seo_description' => $starter['meta']['seo_description']]);
+                    $category->update(['title' => $category->title === 'Soğutma Ekipmanları' ? 'Cihazlar' : $category->title, 'meta' => $meta]);
+                    $changed[] = 'Kategori: '.$category->title;
+                }
+                $menus = Content::where(['type' => 'menu', 'locale' => 'tr'])->get();
+                $link = Site::pathFor($category);
+                if (! $menus->contains(fn (Content $item) => ($item->meta['link'] ?? null) === $link)) {
+                    $products = $menus->first(fn (Content $item) => ($item->meta['link'] ?? null) === '/urunler');
+                    $order = $products?->sort_order ?? (int) $menus->max('sort_order') + 1;
+                    $menus->where('sort_order', '>=', $order)->each(fn (Content $item) => $item->update(['sort_order' => $item->sort_order + 1]));
+                    Content::create(array_replace($starters['menu/cihazlar'], ['sort_order' => $order]));
+                    $changed[] = 'Menü: Cihazlar';
+                }
+            }
+
+            $doors = Content::where(['type' => 'product', 'locale' => 'tr', 'slug' => 'soguk-oda-kapilari'])->first();
+            if ($doors) {
+                $created = [];
+                foreach (['carpma-kapi', 'surgulu-kapi', 'flap-kapi'] as $slug) {
+                    $record = Content::firstOrCreate(['type' => 'product', 'locale' => 'tr', 'slug' => $slug], $starters['product/'.$slug]);
+                    if ($record->wasRecentlyCreated) {
+                        $created[$slug] = $record;
+                        $changed[] = Site::pathFor($record);
+                    }
+                }
+                // The hinged door copy and photos written in the panel belong to the "Çarpma Kapı" tab.
+                $source = $doors->meta ?? [];
+                $hinged = collect($source['blocks'] ?? [])->first(fn (array $block) => str_starts_with($block['heading'] ?? '', 'Menteşeli'));
+                if ($hinged && isset($created['carpma-kapi'])) {
+                    $target = $created['carpma-kapi'];
+                    $meta = array_replace($target->meta, [
+                        'blocks' => $source['blocks'],
+                        'gallery' => $source['gallery'] ?? [],
+                        'cover_upload' => $source['cover_upload'] ?? null,
+                    ]);
+                    $target->update(['meta' => $meta]);
+                    $page = $starters['product/soguk-oda-kapilari']['meta'];
+                    $doors->update(['meta' => array_replace($source, [
+                        'blocks' => $page['blocks'] ?? [], 'faq' => $page['faq'] ?? [], 'sources' => $page['sources'] ?? [],
+                        'comparison' => $page['comparison'] ?? null, 'gallery' => [],
+                    ])]);
+                    $changed[] = 'Menteşeli kapı metni ve fotoğrafları: '.Site::pathFor($target);
+                }
+                foreach ($created as $record) {
+                    $record->update(['meta' => array_replace($record->meta, ['related' => [$doors->id]])]);
+                }
+            }
+
+            $statics = SiteSetting::where('key', 'seo_pages')->first();
+            $values = $statics?->value ?? [];
+            if (str_starts_with($values['/urunler']['seo_description'] ?? '', 'Soğutma grupları, soğutma kompresörleri')) {
+                $values['/urunler'] = KristalContent::staticSeo()['/urunler'];
+                $statics->value = $values;
+                $statics->save();
+                $changed[] = '/urunler arama açıklaması';
+            }
+
+            return $changed;
+        });
+    }
+
+    /**
      * Writes the bundled copy onto existing records that still carry the untouched starter text.
      * Anything edited in the panel is left alone.
      *

@@ -126,6 +126,14 @@ abstract class ContentResource extends Resource
                     ->options(fn (Get $get, ?Content $record): array => Content::where('type', $type.'-category')
                         ->where('locale', $record?->locale ?? $get('locale') ?? 'tr')->pluck('title', 'slug')->all())
                     ->visible(in_array($type, ['service', 'product'], true)),
+                Select::make('meta.parent')->label('Üst ürün (alt sekme olarak göster)')->searchable()
+                    ->options(fn (Get $get, ?Content $record): array => Content::where('type', 'product')
+                        ->where('locale', $record?->locale ?? $get('locale') ?? 'tr')
+                        ->when($record, fn ($query) => $query->whereKeyNot($record->id))
+                        ->get()->filter(fn (Content $item) => blank($item->meta['parent'] ?? null))->pluck('title', 'slug')->all())
+                    ->visible($type === 'product'),
+                Toggle::make('meta.own_menu')->label('Ayrı menü bölümü (ürünleri "Ürünler" listesinde göstermez)')
+                    ->visible($type === 'product-category'),
                 Select::make('meta.translation_of')->label('Türkçe kaynak sayfa')->searchable()
                     ->visible(fn (Get $get, ?Content $record) => in_array($type, SiteSeo::types(), true) && ($record?->locale ?? $get('locale') ?? 'tr') !== 'tr')
                     ->options(function (Get $get, ?Content $record) use ($type): array {

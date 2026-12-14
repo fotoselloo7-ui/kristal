@@ -5,12 +5,19 @@
         <header class="page-heading">
         <nav class="breadcrumbs" aria-label="{{ $site->text('crumbs') }}">
             <a href="{{ $site->link('/') }}">{{ $site->text('home') }}</a>
-            @if($selected)<span aria-hidden="true">/</span><a href="{{ $site->link($collectionPath) }}">{{ $collectionName }}</a>@endif
+            @if($selected && ! $ownSelected)<span aria-hidden="true">/</span><a href="{{ $site->link($collectionPath) }}">{{ $collectionName }}</a>@endif
         </nav>
         <h1>{{ $title }}</h1>
         @if($selected?->excerpt)<p class="prose">{{ $selected->excerpt }}</p>@endif
         </header>
-        @if($categories->isNotEmpty())
+        @if($sections->isNotEmpty())
+            <nav class="category-list section-switch" aria-label="{{ $site->text('categories') }}">
+                @foreach($sections as $section)
+                    <a class="button button-outline" href="{{ $site->link($site->recordPath($section)) }}" @if($selected?->slug === $section->slug) aria-current="page" @endif>{{ $section->title }}</a>
+                @endforeach
+                <a class="button button-outline" href="{{ $site->link($collectionPath) }}" @unless($ownSelected) aria-current="page" @endunless>{{ $site->text('button_products') }}</a>
+            </nav>
+        @elseif($categories->isNotEmpty())
             <nav class="category-list" aria-label="{{ $site->text('categories') }}">
                 <a class="button button-outline" href="{{ $site->link($collectionPath) }}" @unless($selected) aria-current="page" @endunless>{{ $site->text('all') }}</a>
                 @foreach($categories as $category)

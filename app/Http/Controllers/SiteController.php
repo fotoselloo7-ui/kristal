@@ -54,6 +54,12 @@ class SiteController
             $items = $items->filter(fn (Content $item) => ($item->meta['category'] ?? null) === $category);
         }
         $title = $selected?->title ?? $collectionName;
+        $sections = $type === 'product' ? $site->ownSections() : collect();
+        $ownSelected = $selected && $sections->contains(fn (Content $section) => $section->slug === $selected->slug);
+        if ($type === 'product') {
+            // Sub tabs are reached through their parent; devices have their own menu section.
+            $items = $selected ? $items->filter(fn (Content $item) => ! $site->parentProduct($item))->values() : $site->catalogue();
+        }
         $schema = [
             '@context' => 'https://schema.org',
             '@type' => 'CollectionPage',
@@ -73,7 +79,8 @@ class SiteController
             'site' => $site, 'items' => $items, 'categories' => $categories,
             'selected' => $selected, 'collectionName' => $collectionName, 'collectionPath' => '/'.$slug,
             'title' => $title, 'type' => $type, 'seoRecord' => $selected, 'schema' => $schema,
-            'breadcrumbs' => SiteSeo::breadcrumbs($site, $title, $selected ? [$collectionName, '/'.$slug] : null),
+            'sections' => $sections, 'ownSelected' => (bool) $ownSelected,
+            'breadcrumbs' => SiteSeo::breadcrumbs($site, $title, $selected && ! $ownSelected ? [$collectionName, '/'.$slug] : null),
         ]);
     }
 
@@ -115,6 +122,16 @@ class SiteController
     {
         [$collectionSlug] = config("kristal.collections.{$record->type}");
         $collectionName = $site->text('collection_'.$record->type);
+        $section = $record->type === 'product' ? $site->sectionOf($record) : null;
+        $parent = $record->type === 'product' ? $site->parentProduct($record) : null;
+        if ($section) {
+            $collectionName = $section->title;
+        }
+        $collectionPath = $section ? $site->recordPath($section) : '/'.$collectionSlug;
+        $trail = [[$collectionName, $collectionPath]];
+        if ($parent) {
+            $trail[] = [$parent->label(), $site->recordPath($parent)];
+        }
         $meta = $record->meta ?? [];
         $related = $site->content->filter(fn (Content $item) => in_array($item->id, $meta['related'] ?? []) && array_key_exists($item->type, config('kristal.collections')));
         $cover = $site->cover($record);
@@ -184,8 +201,9 @@ class SiteController
             'title' => $record->label(), 'description' => $schema['description'],
             'seoRecord' => $record, 'ogImage' => $cover,
             'ogType' => $record->type === 'post' ? 'article' : 'website',
-            'collectionName' => $collectionName, 'collectionPath' => '/'.$collectionSlug,
-            'breadcrumbs' => SiteSeo::breadcrumbs($site, $record->label(), [$collectionName, '/'.$collectionSlug]),
+            'collectionName' => $collectionName, 'collectionPath' => $collectionPath,
+            'section' => $section, 'parent' => $parent,
+            'breadcrumbs' => SiteSeo::breadcrumbs($site, $record->label(), ...$trail),
         ]);
     }
 

@@ -2,8 +2,11 @@
 @section('page')
 @php
     $cover = $site->cover($record);
-    $otherProducts = $related->where('type', 'product')->concat($site->records('product'))
-        ->where('slug', '!=', $record->slug)->unique('slug')->take(3);
+    $pool = $site->catalogue($section?->slug);
+    $otherProducts = $related->where('type', 'product')->filter(fn ($item) => $pool->contains('slug', $item->slug))
+        ->concat($pool)->whereNotIn('slug', [$record->slug, $parent?->slug])->unique('slug')->take(3);
+    $tabParent = $parent ?? $record;
+    $tabs = $site->subProducts($tabParent);
     $shortBody = blank($record->excerpt) && filled($record->body) && mb_strlen($record->body) <= 350;
     $hasMedia = filled($record->meta['gallery'] ?? null) || filled($record->meta['pdf'] ?? null) || filled($record->meta['video'] ?? null);
 @endphp
@@ -12,8 +15,17 @@
         <nav class="breadcrumbs" aria-label="{{ $site->text('crumbs') }}">
             <a href="{{ $site->link('/') }}">{{ $site->text('home') }}</a><span aria-hidden="true">/</span>
             <a href="{{ $site->link($collectionPath) }}">{{ $collectionName }}</a><span aria-hidden="true">/</span>
+            @if($parent)<a href="{{ $site->link($site->recordPath($parent)) }}">{{ $parent->label() }}</a><span aria-hidden="true">/</span>@endif
             <span aria-current="page">{{ $record->label() }}</span>
         </nav>
+        @if($tabs->isNotEmpty())
+            <nav class="sub-tabs" aria-label="{{ $tabParent->label() }}">
+                <a href="{{ $site->link($site->recordPath($tabParent)) }}" @if($record->slug === $tabParent->slug) aria-current="page" @endif>{{ $tabParent->label() }}</a>
+                @foreach($tabs as $tab)
+                    <a href="{{ $site->link($site->recordPath($tab)) }}" @if($record->slug === $tab->slug) aria-current="page" @endif>{{ $tab->label() }}</a>
+                @endforeach
+            </nav>
+        @endif
         @if($noindex)<p class="notice">{{ $site->text('preview') }}</p>@endif
         <div class="product-hero">
             @if($cover)
@@ -27,7 +39,7 @@
                 @if($record->excerpt)<p class="prose">{{ $record->excerpt }}</p>@elseif($shortBody)<div class="prose">{!! nl2br(e($record->body)) !!}</div>@endif
                 <div class="product-actions">
                     @include('site.detail-actions')
-                    <a class="button button-outline" href="{{ $site->link($collectionPath) }}" aria-label="{{ $collectionName }}"><x-site-icon name="cpu" />{{ $site->text('button_products') }}</a>
+                    <a class="button button-outline" href="{{ $site->link($collectionPath) }}" aria-label="{{ $collectionName }}"><x-site-icon name="cpu" />{{ $section ? $section->title : $site->text('button_products') }}</a>
                 </div>
             </div>
         </div>

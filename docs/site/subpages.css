@@ -389,3 +389,19 @@
     .product-actions{gap:8px}
     .product-actions .button{min-height:48px;gap:6px;padding-inline:4px;border-radius:12px;font-size:clamp(12px,3.3vw,14px)}
 }
+
+/* 14 Aralık 2026: ürün alt sekmeleri ve alt alta maddeler */
+.sub-tabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0 18px;padding-bottom:4px;border-bottom:1px solid var(--rule);scrollbar-width:thin}
+.sub-tabs a{flex:0 0 auto;display:flex;align-items:center;min-height:44px;padding:0 16px;border-bottom:3px solid transparent;color:var(--muted);font-weight:700;font-size:14px;white-space:nowrap}
+.sub-tabs a:hover{color:var(--ink)}
+.sub-tabs a[aria-current]{color:var(--cyan);border-bottom-color:var(--cyan)}
+.prose .bullet-list{margin:10px 0 16px;padding:0;list-style:none}
+.prose .bullet-list li{position:relative;margin:0;padding:5px 0 5px 20px}
+.prose .bullet-list li::before{content:"";position:absolute;left:2px;top:.95em;width:7px;height:7px;border-radius:50%;background:var(--cyan)}
+.page-content .section-switch .button{min-width:130px}
+@media(max-width:560px){
+    .sub-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;border:0;padding:0}
+    .sub-tabs a{justify-content:center;min-height:46px;padding:0 6px;border:1px solid var(--rule);border-radius:12px;font-size:13px}
+    .sub-tabs a[aria-current]{border-color:var(--cyan);background:color-mix(in srgb,var(--cyan) 14%,transparent)}
+}
+

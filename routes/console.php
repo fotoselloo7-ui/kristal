@@ -75,6 +75,14 @@ Artisan::command('kristal:products-import', function () {
     $this->info(count($changed).' ürün kaydı eklendi veya güncellendi.');
 })->purpose('Yeni ürünleri ekler ve soğuk oda kapılarını panellerden ayırır; panelde yapılan düzenlemeleri korur');
 
+Artisan::command('kristal:sections-import', function () {
+    $changed = KristalPages::addSections();
+    foreach ($changed as $line) {
+        $this->line('Güncellendi: '.$line);
+    }
+    $this->info(count($changed).' değişiklik yapıldı.');
+})->purpose('Cihazlar menüsünü ve kapı alt sekmelerini ekler; panelde yazılan metin ve fotoğrafları taşır, silmez');
+
 Artisan::command('kristal:content-import', function () {
     $result = KristalPages::import();
     foreach ($result['updated'] as $path) {

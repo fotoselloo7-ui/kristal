@@ -74,6 +74,22 @@ check(Artisan::call('kristal:products-import') === 0
     && $panel->fresh()->cover_path === 'site/images/product-panel.webp', 'Product import separates doors and keeps edited panel text');
 check(KristalPages::addProducts() === [], 'Repeated product import changes nothing');
 
+// Devices get their own menu and door types become sub tabs, without losing panel copy.
+Content::where('type', 'product')->whereIn('slug', ['carpma-kapi', 'surgulu-kapi', 'flap-kapi'])->delete();
+Content::where('type', 'menu')->where('slug', 'cihazlar')->delete();
+$devices = Content::where(['type' => 'product-category', 'slug' => 'sogutma-ekipmanlari'])->firstOrFail();
+$devices->update(['title' => 'Soğutma Ekipmanları', 'meta' => []]);
+$doors = Content::where(['type' => 'product', 'slug' => 'soguk-oda-kapilari', 'locale' => 'tr'])->firstOrFail();
+$doors->update(['meta' => array_replace($doors->meta, ['blocks' => [['heading' => 'Menteşeli Soğuk Oda Kapıları', 'text' => '• Panel metni • İkinci madde']]])]);
+check(Artisan::call('kristal:sections-import') === 0 && $devices->fresh()->title === 'Cihazlar'
+    && Content::where(['type' => 'menu', 'slug' => 'cihazlar'])->exists()
+    && Content::where(['type' => 'product', 'slug' => 'carpma-kapi'])->firstOrFail()->meta['blocks'][0]['text'] === '• Panel metni • İkinci madde'
+    && ! str_contains(json_encode($doors->fresh()->meta['blocks']), 'Panel metni'), 'Section import adds devices menu and moves the hinged door copy to its tab');
+check(KristalPages::addSections() === [], 'Repeated section import changes nothing');
+$bullets = view('site.blog-text', ['copy' => "Özellikler: • Birinci • <b>İkinci</b>\n\nDüz satır\nalt satır"])->render();
+check(substr_count($bullets, '<li>') === 2 && str_contains($bullets, '<p>Özellikler:</p>') && ! str_contains($bullets, '<b>')
+    && str_contains($bullets, "Düz satır<br />"), 'Panel bullets and line breaks are shown one under another, escaped');
+
 $published = Content::where('slug', 'endustriyel-sogutma')->firstOrFail();
 $published->update(['title' => 'Test Soğutma']);
 check(Artisan::call('db:seed') === 0 && $published->fresh()->title === 'Test Soğutma', 'Repeated seeding preserves edited content');
@@ -239,7 +255,7 @@ foreach ([
 check(str_contains($perform('/projeler')->getContent(), 'content="noindex,nofollow"')
     && ! str_contains($perform('/sitemap.xml')->getContent(), '/projeler'), 'Empty collections are excluded from indexing');
 $collection = $perform('/urunler')->getContent();
-check(str_contains($collection, 'BreadcrumbList') && str_contains($collection, 'Soğutma grupları, kompresörler')
+check(str_contains($collection, 'BreadcrumbList') && str_contains($collection, 'Soğuk oda panelleri, soğuk oda kapıları')
     && ! str_contains($collection, 'content="noindex,nofollow"'), 'Published collection has descriptive metadata and structured breadcrumbs');
 check($perform('/kurulum')->getStatusCode() === 404, 'Web installer disabled by default');
 

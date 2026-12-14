@@ -3,9 +3,19 @@
     $submenus = [
         '/kurumsal' => $site->records('page'),
         '/hizmetler' => $site->records('service-category'),
-        '/urunler' => $site->records('product-category'),
+        '/urunler' => $site->catalogue(),
         '/uygulamalar' => $site->records('application'),
     ];
+    $ownPaths = [];
+    foreach ($site->ownSections() as $section) {
+        $ownPaths[] = $site->recordPath($section);
+        $submenus[$site->recordPath($section)] = $site->catalogue($section->slug);
+    }
+    // A device page lights up its own menu entry instead of "Ürünler".
+    $here = $site->path;
+    if (str_starts_with($here, '/urunler/') && ($product = $site->record('product', basename($here))) && ($own = $site->sectionOf($product))) {
+        $here = $site->recordPath($own);
+    }
 @endphp
 <div class="topbar">
     <div class="container topbar-inner">
@@ -32,7 +42,9 @@
             @foreach($menu as $item)
                 @php
                     $link = $item->meta['link'] ?? '/';
-                    $active = $site->path === $link || ($link !== '/' && str_starts_with($site->path, $link.'/'));
+                    $active = in_array($here, $ownPaths, true)
+                        ? $link === $here
+                        : $here === $link || ($link !== '/' && str_starts_with($here, $link.'/'));
                     $children = $submenus[$link] ?? collect();
                 @endphp
                 @if($children->isNotEmpty())
@@ -42,6 +54,11 @@
                             <a href="{{ $site->link($link) }}" @if(in_array($link, ['/hizmetler', '/urunler'], true)) data-app-tab="{{ $link === '/hizmetler' ? 'services' : 'products' }}" @endif @if($site->path === $link) aria-current="page" @endif>{{ $item->title }}</a>
                             @foreach($children as $child)
                                 <a href="{{ $site->link($site->recordPath($child)) }}" @if($site->path === $site->recordPath($child)) aria-current="page" @endif>{{ $child->label() }}</a>
+                                @if($child->type === 'product')
+                                    @foreach($site->subProducts($child) as $sub)
+                                        <a class="submenu-sub" href="{{ $site->link($site->recordPath($sub)) }}" @if($site->path === $site->recordPath($sub)) aria-current="page" @endif>{{ $sub->label() }}</a>
+                                    @endforeach
+                                @endif
                             @endforeach
                         </div>
                     </details>

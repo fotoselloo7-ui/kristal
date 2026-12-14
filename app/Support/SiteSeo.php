@@ -57,7 +57,7 @@ final class SiteSeo
             $descriptions = [
                 '/kurumsal' => 'Kristal Group’un endüstriyel soğutma, projelendirme ve ekipman seçimine yaklaşımını inceleyin.',
                 '/hizmetler' => 'Soğuk odalar, hızlı soğutma, atmosfer kontrollü depolama ve iklimlendirme çözümlerini inceleyin.',
-                '/urunler' => 'Soğutma grupları, kompresörler, evaporatörler, soğuk oda panelleri ve kapıları hakkında bilgi alın.',
+                '/urunler' => 'Soğuk oda panelleri, soğuk oda kapıları, raf sistemleri ve aydınlatma hakkında bilgi alın.',
                 '/uygulamalar' => 'Gıda, tarım, soğuk zincir, et ve süt üretiminde endüstriyel soğutma uygulamalarını inceleyin.',
                 '/referanslar' => 'Kristal Group’un yayıma açılan referanslarına bu bölümden ulaşabilirsiniz.',
                 '/projeler' => 'Kristal Group’un yayıma açılan soğutma projelerine bu bölümden ulaşabilirsiniz.',
@@ -97,12 +97,9 @@ final class SiteSeo
         return false;
     }
 
-    public static function breadcrumbs(Site $site, string $title, ?array $parent = null): array
+    public static function breadcrumbs(Site $site, string $title, ?array ...$parents): array
     {
-        $crumbs = [[$site->text('search_home'), '/']];
-        if ($parent !== null) {
-            $crumbs[] = $parent;
-        }
+        $crumbs = [[$site->text('search_home'), '/'], ...array_values(array_filter($parents))];
         $crumbs[] = [$title, $site->path];
 
         return [
