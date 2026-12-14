@@ -433,7 +433,6 @@
 .marquee-group>span{display:flex;align-items:center;gap:24px;padding-inline-end:24px;white-space:nowrap;font-size:clamp(16px,2vw,25px);font-weight:600;color:color-mix(in srgb,var(--ink) 62%,transparent)}
 .marquee-group>span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan)}
 
-.section-heading .kicker::before{content:"";display:inline-block;width:26px;height:2px;margin-inline-end:9px;vertical-align:middle;background:var(--cyan)}
 .word{display:inline-block}
 
 /* Fotoğraf çerçeve içinde yakınlaşır. */
@@ -458,8 +457,6 @@
 
     :is(.section-heading,.about-content).reveal .word{opacity:0;translate:0 .7em;rotate:3deg}
     :is(.section-heading,.about-content).reveal.is-in .word{opacity:1;translate:0 0;rotate:0deg;transition:opacity .5s ease,translate .6s cubic-bezier(.2,.8,.2,1),rotate .6s ease;transition-delay:calc(var(--word) * 90ms)}
-    .section-heading.reveal .kicker::before{width:0}
-    .section-heading.reveal.is-in .kicker::before{width:26px;transition:width .7s ease .15s}
 
     .benefit-grid>li.reveal .icon{scale:.35;rotate:-25deg}
     .benefit-grid>li.reveal.is-in .icon{scale:1;rotate:0deg;transition:scale .7s cubic-bezier(.3,1.6,.5,1) .12s,rotate .7s cubic-bezier(.3,1.6,.5,1) .12s}

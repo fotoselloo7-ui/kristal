@@ -82,7 +82,6 @@ button:not(:disabled){cursor:pointer}
 .hero-inner{padding:23px 0 30px;padding-inline-start:clamp(0px,1.2vw,18px)}
 .hero-copy{max-width:clamp(290px,39vw,625px)}
 .hero-kicker{display:flex;align-items:center;gap:9px;color:#e6eff5;letter-spacing:.02em;font-size:clamp(9px,1.18vw,15px);margin-bottom:9px}
-.hero-kicker::before{content:"";width:24px;height:2px;background:var(--cyan)}
 .hero-title{color:#f8fafc;font-size:clamp(40px,5.1vw,86px);--line-height-ratio:.99;font-weight:600;letter-spacing:-.043em}
 .hero-title span{display:block;color:var(--brand-accent,#13d7ee)}
 .hero-text{max-width:26ch;margin-top:7px;color:#fff;font-size:clamp(13px,1.61vw,22px);--line-height-ratio:1.22}
@@ -276,7 +275,6 @@ button:not(:disabled){cursor:pointer}
     }
     .hero-inner{padding:24px 0 10px}
     .hero-kicker{margin-bottom:6px}
-    .hero-kicker::before{content:none}
     .hero-title{font-size:clamp(35px,9.25vw,47px)}
     .hero-text{font-size:13px;margin-top:8px}
     .hero-actions{gap:6px;margin-top:12px}
@@ -796,4 +794,14 @@ main .quote-home-panel,main .location-info{padding:0;border:0;border-radius:0;ba
     /* Alt menüde "Teklif Al" bulunduğu için dar telefonda üst bantta yer sosyal ikonlara kalır. */
     .header-inner:has(.header-social) .header-cta{display:none}
 }
+
+/* Sosyal medya ikonları markaların kendi renkleriyle. */
+.footer-grid .footer-social a:not(.brand),.header-social a{border:0;border-radius:12px;color:#fff;transition:filter .2s ease}
+.footer-grid .footer-social a:not(.brand):is(:hover,:focus-visible),.header-social a:is(:hover,:focus-visible){color:#fff;filter:brightness(1.12)}
+.footer-grid .footer-social .icon,.header-social .icon{width:25px;height:25px;color:#fff}
+.social-links .social-instagram{background:radial-gradient(circle at 30% 107%,#fdf497 0,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+.social-links .social-facebook{background:#1877f2}
+.social-links .social-youtube{background:#f00}
+.social-links .social-linkedin{background:#0a66c2}
+.social-links .social-x,.social-links .social-tiktok{background:#000}
 
