@@ -1,4 +1,4 @@
-<article class="content-card">
+<article class="content-card content-card--{{ $item->type }}">
     <a href="{{ $site->link($site->recordPath($item)) }}" class="card-link">
         @if($image = $site->cover($item))
             <img src="{{ $image }}" width="512" height="304" alt="{{ $site->coverAlt($item) }}"

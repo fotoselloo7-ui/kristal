@@ -54,3 +54,7 @@ Yönetim paneli revizyonlarında [design/ADMIN-DESIGN.md](design/ADMIN-DESIGN.md
 - Müşteri isteği: ana menüde "Cihazlar" ve "Ürünler" ayrı bölümlerdir ("Ayrı menü bölümü" işaretli ürün kategorisi). Kapı tipleri (Çarpma, Sürgülü, Flap) kapı sayfasının alt sekmeleridir; panelde "Üst ürün" alanıyla yeni alt sekme eklenebilir.
 - Panel metinlerindeki "•" maddeleri sayfada alt alta liste olarak, tek satır sonları olduğu gibi gösterilir.
 
+## Sade görünüm (14 Aralık 2026 kullanıcı isteği)
+- Yazı kalınlığı en fazla 600; menü, açıklama ve küçük etiketler 400. Butonlar küçük ve içeriğe göre genişliktedir (masaüstü 38–40 px, mobil 40 px).
+- Ana sayfa dahil fotoğraflı kartlarda başlık fotoğrafın altındadır. Hizmet kartlarında ikon dairesi görselin üstünde kalır; hover ve odak çerçevesi görsele uygulanır. Bu madde, önceki kart içi başlık tarifinin yerine geçer.
+
