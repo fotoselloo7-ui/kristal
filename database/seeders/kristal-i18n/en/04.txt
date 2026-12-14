@@ -1,0 +1,217 @@
+801|• Check door seals regularly: wipe them with a damp cloth to prevent energy loss; if you notice tears, hardening or air leaks, replace the seal without delay.
+802|• Lubricate mechanical parts: service the moving parts, tracks and locks of hinged and sliding doors periodically with cold-resistant lubricants.
+803|• Review heaters and corner profiles: in freezer rooms make sure door frame heaters work, and repair damaged hygiene corner profiles and silicone joints in time.
+804|Service and Spare Parts Support
+805|Our technical team supports you with cold room door seals, locks, hygiene profile replacement and periodic maintenance.
+806|Signs of thermal bridging
+807|Sweating or a frost line at panel joints, constant icing around the door or mould on the outer face point to an insulation or sealing problem.
+808|Ask for panel core density and thickness, facing thickness and coating, thermal conductivity or transmittance value, fire class certificate, clear door opening, threshold detail, heater and inside release hardware. The panel plan should be approved before production.
+809|How thick should the panel be?
+810|It is calculated from room and ambient temperature, core material and energy target. No single thickness suits every room.
+811|What is the difference between PUR and PIR?
+812|Both are rigid foams; PIR is usually formulated to behave better at high temperature. Decide by the product's certified fire and insulation values.
+813|Can used panels be reused?
+814|They can be considered if facing, core and locks are sound and dry. Damaged or damp panels will not give the expected insulation.
+815|Why does the door ice up?
+816|A seal leak, a failed frame heater, a door left open or a pressure equalisation problem may be the cause.
+817|How should dimensions be given for a quote?
+818|State whether they are internal or external, give width, length, height and door opening, and attach a plan if available.
+819|Room temperature
+820|Thickness and core
+821|Above or below zero regime
+822|Environment and location
+823|Sun, humidity, outdoors
+824|Indoors or outdoors
+825|Hygiene and washing
+826|Facing material
+827|Cleaning chemical and frequency
+828|Traffic intensity
+829|Door type and protection
+830|Forklift and pallet size
+831|Dimensions
+832|Panel plan and waste
+833|Plan, height, column positions
+834|Cold Room Doors
+835|Hinged, sliding or high-speed cold room doors to suit traffic and room temperature.
+836|A cold room door consists of an insulated leaf, frame and seal. Since warm, humid air enters at every opening, door type and tightness directly affect both product temperature and energy use.
+837|Hinged doors are practical for small walk-in rooms. Sliding doors save space at wide openings and pallet or forklift passages. High-speed curtain doors and strip curtains act as an extra barrier at very busy openings.
+838|Points for freezer rooms
+839|Below zero a frame heater is needed so the seal does not freeze shut. The door must open from inside, and the threshold and floor joint should be planned against icing.
+840|Check seals, hinges or tracks, locks and heaters regularly. A door that does not close or leaks air causes icing and waste and should be adjusted promptly.
+841|A seal leak, a failed frame heater, a door left open too long or a pressure equalisation problem may be the cause.
+842|Which measurements are needed for a quote?
+843|State the clear width and height of the opening, the room temperature and which vehicle will go in.
+844|Leaf thickness and heater need
+845|Door type and protection
+846|Openings per day
+847|Clear opening
+848|Vehicle and pallet passage
+849|Width and height
+850|Hygiene
+851|Facing coating
+852|Washing and cleaning routine
+853|Cold Room Door Types and Selection
+854|Hinged, sliding and high-speed cold room doors: how to choose by room temperature, traffic and clear opening, and what a quote needs.
+855|Cold Room Racking Systems
+856|Shelving layouts that suit the stored product and load weight and ease air circulation and cleaning.
+857|Racking uses cold room volume in an orderly way and keeps product off the floor. A correct layout lets cold air circulate around the goods and makes cleaning easy.
+858|Cold Room Racking Systems and Selection
+859|Cold room and cold store racking is chosen by product type, load weight and hygiene need. Layout, material and quote information.
+860|Racking types
+861|Adjustable modular shelving suits light goods, heavier-duty racking crates and boxes, and pallet racking palletised storage. Tray trolleys can replace racks in preparation and blast areas.
+862|Materials and hygiene
+863|Aluminium, stainless steel, coated steel and food-grade plastic shelf plates are common options. Damp, frequently washed areas need corrosion-resistant material.
+864|Layout
+865|Place racks without blocking evaporator airflow, leaving gaps from walls and floor. Aisle width follows the vehicle used.
+866|Can racks stand against the wall?
+867|It is better to leave a gap between wall and rack for air circulation and cleaning.
+868|Which racks are used in freezer rooms?
+869|Choose material the manufacturer declares suitable for low temperatures.
+870|Load weight
+871|Load capacity
+872|Load per shelf and total
+873|Packaging type
+874|Rack depth and shelf spacing
+875|Crate, box or pallet size
+876|Humidity and cleaning
+877|Material choice
+878|Washing frequency
+879|Room size
+880|Layout and aisle
+881|Internal dimensions and door position
+882|LED Lighting Fixtures
+883|Cold room LED fixtures suited to low temperature and humidity, giving off little heat.
+884|Cold room lighting works under low temperature, humidity and condensation. LED fixtures give off little heat, adding little to the cooling load, and tolerate frequent switching.
+885|Cold Room LED Lighting Fixtures
+886|Choosing LED fixtures for cold rooms and cold stores: low-temperature suitability, protection class, impact resistance, layout and quote information.
+887|What to look for in a fixture
+888|Ask for an operating range suited to the ambient temperature, an adequate moisture and water protection class and a shatter-resistant cover. Use protected fixtures in food areas against breakage risk.
+889|Plan fixtures to light rack aisles without shadows. Where forklifts operate, choose a height safe from impact; seal cable penetrations through the panel ceiling.
+890|Controlled transfer of a product pallet in an insulated loading section
+891|Can a motion sensor be used?
+892|It can reduce needless operation in rarely entered rooms; the sensor must suit low temperatures.
+893|How many fixtures are needed?
+894|It is calculated from room size, ceiling height, rack layout and desired light level.
+895|Fixture and driver suitability
+896|Humidity and washing
+897|Protection class
+898|Cleaning method
+899|Ceiling height
+900|Light distribution and quantity
+901|Room dimensions and rack plan
+902|Operating hours
+903|Energy use and sensor need
+904|Daily on-time
+905|Hinged Door
+906|A hinged cold room door is practical for small walk-in rooms. The leaf swings on hinges; seal and lock provide tightness.
+907|Hinged Cold Room Door
+908|Hinged cold room door: information and quote for leaf thickness, facing, seal, heater and inside release hardware.
+909|Hinged Cold Room Doors
+910|• 40-42 kg/m3 polyurethane core • Aluminium, polyurethane or PVC frame to prevent thermal bridging • Polyethylene protective film • Polyester-painted, CrNi or PVC-coated facing by application • Anodised aluminium leaf and frame profiles • Threshold or rubber sweep options • Optional viewing window • Leaf thickness 80-100-120-150 mm • Anti-panic handle that opens from inside even when locked outside • Adjustable rising hinges lifting 12 mm on opening • Soft sealing gasket around the door • Anti-freeze heater on freezer doors
+911|hinged cold room door
+912|Sliding Door
+913|A sliding cold room door leaf moves sideways on a track. It saves space at wide openings, pallet and forklift passages and narrow corridors.
+914|Sliding Cold Room Door
+915|Sliding cold room door: information and quote request for wide openings, pallet and forklift passage, track layout and sealing.
+916|Swing Door
+917|A swing (flap) door is a light leaf that opens both ways and closes by itself. It speeds passage in frequently used preparation and processing areas.
+918|Swing door: a light, self-closing door that opens both ways. Uses and the measurements needed for a quote.
+919|Food and
+920|Temperature and humidity focused storage solutions for pre-cooling, storing and dispatching harvested produce.
+921|Cold storage of farm produce means managing temperature and humidity to slow the respiration and water loss of fruit and vegetables that stay alive after harvest. The time gained varies by product, variety and harvest quality.
+922|Farm Storage
+923|Cold Storage for Food and Farm Produce
+924|Pre-cooling, temperature, humidity and ethylene compatibility define the storage plan for fruit, vegetables and farm produce. See the application needs.
+925|Application needs
+926|At harvest a lot of produce arrives quickly. Field heat must be removed fast; delay increases weight and quality loss. Pre-cooling capacity is therefore calculated separately from storage capacity.
+927|Product compatibility
+928|Some products are damaged by low temperature, others give off ethylene that ripens their neighbours. Compare temperature, humidity and ethylene sensitivity of products kept in one room.
+929|Design priorities
+930|Airflow between crates, an evaporator suited to high humidity, washable surfaces, ramp protection and batch in-and-out records are the main points. For long storage, a controlled atmosphere room can be considered.
+931|Dispatch and packaging
+932|Cold produce packed in warm, humid air collects water on its surface. Keeping the packing area cool, or packing without breaking the cold chain, reduces decay in transit. The truck body should also be pre-cooled before loading.
+933|Why is cooling right after harvest important?
+934|While produce stays warm, respiration and water loss continue fast; cooling later does not restore lost quality.
+935|Can mixed produce be stored in one room?
+936|Only for compatible conditions. Otherwise partitioning is safer.
+937|Cold Chain
+938|Storage, buffer and ramp solutions that keep product temperature from reception to dispatch.
+939|The cold chain means moving and storing temperature-sensitive product from production to consumption without leaving defined conditions. In a warehouse the weakest link is often not the room but loading and waiting.
+940|Logistics
+941|Loading ramps at a cold chain logistics warehouse
+942|Cold Chain Warehouse and Ramp Solutions
+943|Temperature continuity and records are planned between reception, buffer, storage and loading areas in cold chain warehouses. See the needs.
+944|Critical points
+945|Product meets warm air during unloading, waiting on the ramp, sorting and reloading. A chilled dock, fast door and dock shelter reduce that time and heat gain.
+946|Warehouse plan
+947|Frozen, chilled and controlled ambient zones are separated; forklift traffic and pallet flow are drawn. Busy openings need an air curtain or fast door, and humidity control against icing.
+948|Monitoring and records
+949|Sensors must be not only near the unit but also at places that may stay warm, alarms must reach a responsible person and the affected batch must be traceable.
+950|Continuity plan
+951|Who does what in a power cut, unit fault or late truck should be written down. Deciding backup capacity, generator and an alternative room in advance shortens decision time.
+952|Does an air temperature alarm mean the product is spoiled?
+953|Not by itself. Duration, core temperature and batch data must be assessed together.
+954|Should the dock be cooled?
+955|It depends on waiting time and product sensitivity; with heavy open loading it usually is needed.
+956|Meat Industry
+957|Cooling planned with separate temperature, air movement and hygiene conditions for each section from carcass chilling to dispatch.
+958|Cooling in a meat plant consists of connected areas that keep product safe from slaughter to dispatch. Each area has its own temperature, humidity and air speed.
+959|Processing
+960|Chilled meat processing area
+961|Refrigeration Solutions for Meat Processing Plants
+962|In meat plants, carcass chilling, cutting room, storage, frozen store and dispatch are planned with different temperature and hygiene needs.
+963|Sections
+964|Carcass chilling needs a high initial load and controlled airflow. Since staff work in cutting and processing rooms, low temperature without direct blowing is targeted. Storage and frozen store are planned as separate circuits.
+965|Surfaces must withstand cleaning chemicals, drainage and falls must be right, the area under evaporators kept clear of product flow and condensate dripping prevented. Clean and dirty flows must not cross.
+966|Project inputs
+967|Daily slaughter or processing volume, entry temperature, target time, shift pattern and wash programme define capacity. Temperature records should match the food safety plan.
+968|Dispatch area
+969|Product should not wait in warm air between store and truck. A chilled dispatch corridor, sealed dock and ready palletising cut waiting time; check truck temperature before loading.
+970|Why does a carcass chill room differ from a storage room?
+971|Warm carcasses bring a high instant load; separate capacity and air distribution are needed.
+972|How is condensation reduced in processing rooms?
+973|Source control, suitable air distribution, insulation and a drying programme after washing are handled together.
+974|Dairy Industry
+975|Solutions covering process cooling and product storage from raw milk reception to ripening and dispatch.
+976|Cooling in dairies does two jobs: rapidly chilling liquid product and process, and keeping packed or ripening product in condition. The two loads occur at different times and temperatures.
+977|Plants
+978|Milk bottle filling line
+979|Refrigeration in Milk and Dairy Plants
+980|In dairies, raw milk cooling, process water, ripening and storage are planned with separate temperature and humidity conditions. See the needs.
+981|Process cooling
+982|Raw milk and pasteurised product are chilled quickly. A chilled water or glycol circuit with a plate heat exchanger is common; a storage tank or ice bank can cover peak load.
+983|Ripening and storage
+984|In cheese ripening rooms humidity and air speed matter as much as temperature; high speed dries the surface. Finished product stores run on a separate regime.
+985|Plate heat exchanger with hygienic connections for food process cooling
+986|Energy and hygiene
+987|Heat rejected by refrigeration can preheat wash water. Washed areas need durable surfaces, drainage and condensation control.
+988|Load timing
+989|A sudden load occurs at milk reception and pasteurisation, while stores run more steadily all day. Whether to combine both on one rack depends on peak duration and thermal storage.
+990|Why is an indirect system used to cool milk?
+991|Chilled water or glycol separates product from refrigerant circuit and makes peak load easier to manage.
+992|Can a ripening room be built like an ordinary cold room?
+993|Equipment and automation usually differ because humidity and air speed must be controlled.
+994|About Us
+995|Kristal Group Soğutma & Proje Taahhüt LTD. ŞTİ. offers design and contracting solutions for industrial refrigeration needs.
+996|Since 2015 it has carried out design, manufacturing, contracting, installation and maintenance and repair in commercial refrigeration, industrial refrigeration and air conditioning.
+997|Thanks to its experience, expert staff, engineering infrastructure and strong partners, it has kept customer satisfaction high in every project.
+998|It holds to high quality, high performance, efficiency, energy saving, environmental sustainability, a solution-focused approach and after-sales support, without compromising customer satisfaction.
+999|About Us and Company Information
+1000|About Kristal Group Soğutma Proje Taahhüt LTD. ŞTİ.: design and contracting solutions for industrial refrigeration needs.
+1001|Mission and Vision
+1002|Defining project needs, choosing suitable equipment and considering energy use from the start of design make up our way of working.
+1003|Our Mission
+1004|To meet the sector's refrigeration and cold store system needs with the highest quality and offer reliable, innovative solutions. In every project we design efficient, sustainable systems tailored by engineering calculation, lead developments in the sector and support our customers' processes to the highest standard.
+1005|Our Vision
+1006|To be an internationally recognised, reliable and innovative brand in refrigeration systems. By following technology we aim to strengthen our leadership and add value with sustainable solutions worldwide. With a people-focused approach and customer satisfaction first, we aim for excellence at every step and shape our processes with the latest trends.
+1007|Vision and Mission
+1008|How Kristal Group works: defining the need correctly, choosing suitable equipment and addressing energy use at the start of design.
+1009|Quality
+1010|In refrigeration applications, equipment choice, maintenance access and commissioning checks are handled together with the plant's operating conditions.
+1011|Our Quality Approach
+1012|Handling equipment choice, maintenance access and commissioning checks together with the plant's operating conditions.
+1013|Certificates
+1014|No published corporate documents yet.
+1015|Corporate Documents
+1016|Kristal Group corporate documents page. Published documents are listed here; use our contact channels to request current documents.
+1490|Design, equipment and application solutions for industrial refrigeration and air conditioning.

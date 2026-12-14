@@ -15,6 +15,7 @@ final class SiteLanguages
             'en' => ['name' => 'English', 'flag' => 'GB', 'enabled' => false],
             'ru' => ['name' => 'Русский', 'flag' => 'RU', 'enabled' => false],
             'de' => ['name' => 'Deutsch', 'flag' => 'DE', 'enabled' => false],
+            'ar' => ['name' => 'العربية', 'flag' => 'SA', 'enabled' => false],
         ];
     }
 
@@ -68,6 +69,7 @@ final class SiteLanguages
         $defaults = match ($locale) {
             'en' => ['contact', 'quote', 'site-map', 'category', 'corporate', 'services', 'products', 'applications', 'projects', 'references', 'blog', 'e-catalog', 'legal'],
             'ru' => ['kontakty', 'zapros', 'karta-sayta', 'kategoriya', 'kompaniya', 'uslugi', 'produkty', 'primenenie', 'proekty', 'rekomendatsii', 'blog', 'katalog', 'pravovaya-informatsiya'],
+            'ar' => ['ittisal', 'talab-sir', 'kharitat-al-mawqi', 'fia', 'al-sharika', 'khadamat', 'muntajat', 'tatbiqat', 'mashari', 'omala', 'mudawana', 'catalog', 'qanuni'],
             'de' => ['kontakt', 'angebot', 'sitemap', 'kategorie', 'unternehmen', 'leistungen', 'produkte', 'anwendungen', 'projekte', 'referenzen', 'blog', 'e-katalog', 'rechtliches'],
             default => self::routingKeys(),
         };
@@ -80,6 +82,11 @@ final class SiteLanguages
     {
         return $code === 'tr' || (! empty($language['enabled'])
             && array_diff(self::keys(), array_keys(self::dictionary($code, $language['labels'] ?? []))) === []);
+    }
+
+    public static function direction(string $locale): string
+    {
+        return in_array($locale, ['ar', 'fa', 'he', 'ur'], true) ? 'rtl' : 'ltr';
     }
 
     public static function path(string $logical, string $locale, array $language): string

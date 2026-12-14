@@ -21,7 +21,7 @@
     <div class="container topbar-inner">
         @foreach(['phone', 'mobile'] as $field)
             @if($number = $site->setting($field))
-                <a href="tel:{{ $site->telephone($number) }}"><x-site-icon name="{{ $field === 'phone' ? 'phone' : 'smartphone' }}" />{{ $number }}</a>
+                <a href="tel:{{ $site->telephone($number) }}"><x-site-icon name="{{ $field === 'phone' ? 'phone' : 'smartphone' }}" /><bdi>{{ $number }}</bdi></a>
             @endif
         @endforeach
         @if($email = $site->setting('email'))

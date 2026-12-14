@@ -8,6 +8,7 @@ use App\Support\MediaBackup;
 use App\Support\NetveraLicense;
 use Database\Seeders\KristalBlog;
 use Database\Seeders\KristalPages;
+use Database\Seeders\KristalTranslations;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
@@ -93,6 +94,16 @@ Artisan::command('kristal:content-import', function () {
     }
     $this->info(count($result['updated']).' sayfa güncellendi, '.count($result['kept']).' sayfa korundu.');
 })->purpose('Hizmet, ürün ve uygulama metinlerini düzenlenmemiş kayıtlara aktar');
+
+Artisan::command('kristal:translate {--enable : Dilleri ziyaretçilere aç}', function () {
+    $result = KristalTranslations::import((bool) $this->option('enable'));
+    foreach (KristalTranslations::LOCALES as $locale) {
+        $this->info($locale.': '.$result['created'][$locale].' yeni kayıt, '.$result['kept'][$locale].' var olan kayıt korundu.');
+    }
+    foreach ($result['missing'] as $line) {
+        $this->line('Çevirisi eksik, atlandı: '.$line);
+    }
+})->purpose('Yayındaki Türkçe içeriği hazır çevirilerle diğer dillere ekler; var olan kayıtlara dokunmaz');
 
 Artisan::command('kristal:backup', function (DatabaseBackup $backup) {
     $this->info($backup->create());

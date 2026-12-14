@@ -356,3 +356,21 @@ $app->instance('env', 'production');
 check($perform('/')->getStatusCode() === 503 && $perform('/admin/login')->getStatusCode() === 200,
     'Production does not expose an unconfigured site and preserves admin recovery');
 $app->instance('env', 'testing');
+
+// Ready translations: complete records are added once, incomplete ones wait, panel edits stay.
+$menu = Content::create(['type' => 'menu', 'locale' => 'tr', 'slug' => 'ceviri-denemesi', 'title' => 'Anasayfa',
+    'meta' => ['link' => '/', 'alt' => 'Avantajlar', 'og_title' => 'Anasayfa'], 'status' => 'published']);
+Content::create(['type' => 'menu', 'locale' => 'tr', 'slug' => 'cevirisiz-deneme', 'title' => 'Bu cümlenin çevirisi yok', 'status' => 'published']);
+SiteSetting::updateOrCreate(['key' => SiteLanguages::SETTING], ['value' => ['de' => ['description' => 'Panelde yazıldı']]]);
+check(Artisan::call('kristal:translate') === 0, 'Translation command runs');
+$copy = Content::where(['type' => 'menu', 'locale' => 'en', 'slug' => 'ceviri-denemesi'])->first();
+check($copy && $copy->title === 'Home' && $copy->meta === ['translation_of' => $menu->id, 'link' => '/', 'alt' => 'Advantages'],
+    'A complete record is translated with its links kept and search wording dropped');
+check(! Content::where('slug', 'cevirisiz-deneme')->where('locale', '!=', 'tr')->exists(), 'A record with a missing sentence is skipped');
+check(! SiteLanguages::all()['en']['enabled'], 'Languages stay closed without the switch');
+$copy->update(['title' => 'Start page']);
+check(Artisan::call('kristal:translate', ['--enable' => true]) === 0 && $copy->fresh()->title === 'Start page'
+    && Content::where(['type' => 'menu', 'slug' => 'ceviri-denemesi'])->count() === 5, 'A repeat run keeps edits and adds no duplicates');
+$opened = SiteLanguages::all();
+check($opened['en']['enabled'] && $opened['ar']['forms'] && $opened['de']['description'] === 'Panelde yazıldı',
+    'The switch opens the languages and keeps a description typed in the panel');

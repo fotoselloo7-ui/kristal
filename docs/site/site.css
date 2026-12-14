@@ -333,7 +333,9 @@ button:not(:disabled){cursor:pointer}
 .language-chooser a{display:flex;gap:.5rem;padding:.45rem .6rem;align-items:center}
 .language-chooser a:hover,.language-chooser a[aria-current]{color:var(--cyan)}
 html:not([lang=tr]) .main-nav{min-width:0}
-html:not([lang=tr]) .main-nav .nav-link{white-space:normal;overflow-wrap:anywhere}
+/* Longer menu words stay on one line: tighten a little before the widest screens. */
+@media(min-width:800px) and (max-width:1500px){html:not([lang=tr]) .main-nav{gap:clamp(3px,.6vw,9px)}html:not([lang=tr]) .main-nav .nav-link{gap:2px;font-size:clamp(8px,.92vw,13.5px)}}
+@media(max-width:799px){html:not([lang=tr]) .main-nav .nav-link{white-space:normal}}
 html:not([lang=tr]) .hero-title{overflow-wrap:anywhere}
 @media(max-width:799px){
     html:not([lang=tr]) .header-inner .brand{flex-shrink:1;min-width:85px}

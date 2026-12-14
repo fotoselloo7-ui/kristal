@@ -68,3 +68,7 @@ Yönetim paneli revizyonlarında [design/ADMIN-DESIGN.md](design/ADMIN-DESIGN.md
 - Hareket: fotoğraflar açılarak belirir ve üzerine gelince çerçeve içinde yakınlaşır, başlık kelimeleri yükselir, hizmet kartlarında sıra numarası gösterilmez, hizmet adları kayan şerittir. Hareket azaltma tercihinde kapalıdır; uydurma sayaç eklenmez.
 - Ana sayfa dahil fotoğraflı kartlarda başlık fotoğrafın altındadır. Hizmet kartlarında ikon dairesi görselin üstünde kalır; hover ve odak çerçevesi görsele uygulanır. Bu madde, önceki kart içi başlık tarifinin yerine geçer.
 
+
+## Diller (14 Aralık 2026 kullanıcı isteği)
+- Ziyaretçi sitesi Türkçe, İngilizce, Almanca, Rusça ve Arapça yayımlanır; her dilin kendi adresi vardır (/en, /de, /ru, /ar). Arapça sağdan sola yerleşir, numaralar soldan sağa okunur.
+- Çeviriler `database/seeders/kristal-i18n` altındadır ve `php artisan kristal:translate --enable` ile yalnız eksik kayıtlar eklenir; panelde düzenlenen metin değiştirilmez. Panelde Türkçe metin değişince diğer diller kendiliğinden güncellenmez.

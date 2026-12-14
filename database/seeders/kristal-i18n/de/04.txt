@@ -1,0 +1,217 @@
+801|• Türdichtungen regelmäßig prüfen: mit einem feuchten Tuch reinigen; bei Rissen, Verhärtung oder Undichtigkeit sofort ersetzen.
+802|• Mechanik schmieren: bewegliche Teile, Laufschienen und Schlösser von Dreh- und Schiebetüren regelmäßig mit kältebeständigem Schmierstoff warten.
+803|• Heizungen und Eckprofile prüfen: In Tiefkühlräumen die Rahmenheizung kontrollieren, beschädigte Hygieneprofile und Silikonfugen rechtzeitig reparieren.
+804|Service- und Ersatzteilunterstützung
+805|Unser Technikteam unterstützt bei Türdichtung, Schloss, Hygieneprofilen und regelmäßiger Wartung.
+806|Anzeichen für Wärmebrücken
+807|Schwitzwasser oder Reiflinien an Stößen, dauerndes Eis um die Tür oder Schimmel außen weisen auf ein Dämm- oder Dichtproblem hin.
+808|Anzufragen: Kerndichte und -dicke, Blechdicke und Beschichtung, Wärmeleit- oder U-Wert, Brandklassennachweis, lichte Türöffnung, Schwellendetail, Heizung und Innenöffnung. Der Paneelplan wird vor der Fertigung freigegeben.
+809|Wie dick soll das Paneel sein?
+810|Berechnet aus Raum- und Umgebungstemperatur, Kernmaterial und Energieziel. Keine Dicke passt für jeden Raum.
+811|Was unterscheidet PUR und PIR?
+812|Beides sind Hartschäume; PIR ist meist für besseres Verhalten bei hoher Temperatur formuliert. Entscheidend sind die belegten Brand- und Dämmwerte.
+813|Können gebrauchte Paneele wiederverwendet werden?
+814|Wenn Deckschicht, Kern und Schlösser intakt und trocken sind. Beschädigte oder feuchte Paneele dämmen nicht wie erwartet.
+815|Warum vereist die Tür?
+816|Mögliche Ursachen: undichte Dichtung, defekte Rahmenheizung, offene Tür oder Problem beim Druckausgleich.
+817|Wie gibt man Maße für das Angebot an?
+818|Innen- oder Außenmaß angeben, Breite, Länge, Höhe und Türöffnung nennen, Plan beilegen.
+819|Raumtemperatur
+820|Dicke und Kern
+821|Plus- oder Minusbereich
+822|Umgebung und Standort
+823|Sonne, Feuchte, Außenbereich
+824|Innen oder im Freien
+825|Hygiene und Nassreinigung
+826|Deckschicht
+827|Reinigungsmittel und Häufigkeit
+828|Verkehrsdichte
+829|Türtyp und Schutz
+830|Stapler- und Palettenmaß
+831|Maße
+832|Paneelplan und Verschnitt
+833|Plan, Höhe, Stützenlage
+834|Kühlraumtüren
+835|Dreh-, Schiebe- oder Schnelllauftüren passend zu Verkehr und Raumtemperatur.
+836|Eine Kühlraumtür besteht aus gedämmtem Blatt, Zarge und Dichtung. Da bei jedem Öffnen warme, feuchte Luft eindringt, beeinflussen Türtyp und Dichtheit Warentemperatur und Energieverbrauch direkt.
+837|Drehtüren sind für kleine begehbare Räume praktisch. Schiebetüren sparen Platz bei breiten Öffnungen und Stapler- oder Palettenverkehr. Schnelllauftore und Streifenvorhänge dienen als zusätzliche Barriere bei häufigem Öffnen.
+838|Besonderheiten in Minusräumen
+839|Unter null braucht die Zarge eine Heizung, damit die Dichtung nicht festfriert. Die Tür muss von innen zu öffnen sein; Schwelle und Bodenanschluss gegen Vereisung planen.
+840|Dichtung, Scharniere oder Schienen, Schloss und Heizung regelmäßig prüfen. Eine nicht schließende oder undichte Tür verursacht Eis und Mehrverbrauch und muss sofort justiert werden.
+841|Mögliche Ursachen: undichte Dichtung, defekte Rahmenheizung, lange geöffnete Tür oder Druckausgleichsproblem.
+842|Welche Maße braucht das Angebot?
+843|Lichte Breite und Höhe, Raumtemperatur und mit welchem Fahrzeug eingefahren wird.
+844|Blattdicke und Heizbedarf
+845|Türtyp und Schutzelement
+846|Öffnungen pro Tag
+847|Lichte Öffnung
+848|Fahrzeug- und Palettendurchfahrt
+849|Breite und Höhe
+850|Hygiene
+851|Deckschicht
+852|Wasch- und Reinigungsplan
+853|Arten und Auswahl von Kühlraumtüren
+854|Dreh-, Schiebe- und Schnelllauftüren: Auswahl nach Raumtemperatur, Verkehr und lichter Öffnung und Angaben für das Angebot.
+855|Regalsysteme für Kühlräume
+856|Regalaufbau passend zu Ware und Last, der Luftzirkulation und Reinigung erleichtert.
+857|Regale nutzen das Raumvolumen geordnet und halten die Ware vom Boden fern. Richtig angeordnet, lassen sie die Kaltluft um die Ware strömen und erleichtern die Reinigung.
+858|Regalsysteme für Kühlräume und Auswahl
+859|Kühlraum- und Kühllagerregale nach Produktart, Last und Hygienebedarf. Aufbau, Material und Angebotsangaben.
+860|Regalarten
+861|Verstellbare Modulregale für leichte Ware, tragfähigere Regale für Kisten und Kartons, Palettenregale für Palettenlagerung. In Vorbereitungs- und Schockbereichen ersetzen Hordenwagen die Regale.
+862|Material und Hygiene
+863|Aluminium, Edelstahl, beschichteter Stahl und lebensmittelechte Kunststoffböden sind üblich. In feuchten, oft gereinigten Bereichen rostbeständiges Material wählen.
+864|Anordnung
+865|Regale so stellen, dass der Verdampferluftstrom nicht unterbrochen wird, mit Abstand zu Wand und Boden. Die Gangbreite richtet sich nach dem Fahrzeug.
+866|Dürfen Regale an der Wand stehen?
+867|Für Luftzirkulation und Reinigung sollte Abstand bleiben.
+868|Welche Regale in Minusräumen?
+869|Material wählen, das der Hersteller als tieftemperaturtauglich ausweist.
+870|Last
+871|Tragfähigkeit
+872|Last je Boden und gesamt
+873|Verpackungsart
+874|Regaltiefe und Bodenabstand
+875|Kisten-, Karton- oder Palettenmaß
+876|Feuchte und Reinigung
+877|Materialwahl
+878|Reinigungshäufigkeit
+879|Raummaß
+880|Aufstellung und Gang
+881|Innenmaße und Türlage
+882|LED-Leuchten
+883|LED-Kühlraumleuchten für tiefe Temperaturen und Feuchte mit geringer Wärmeabgabe.
+884|Kühlraumbeleuchtung arbeitet bei Kälte, Feuchte und Kondensat. LED-Leuchten geben wenig Wärme ab, belasten die Kühlung kaum und vertragen häufiges Schalten.
+885|LED-Kühlraumleuchten
+886|Auswahl von LED-Leuchten für Kühlräume: Tieftemperatureignung, Schutzart, Stoßfestigkeit, Anordnung und Angebotsangaben.
+887|Anforderungen an die Leuchte
+888|Temperaturbereich passend zur Umgebung, ausreichende Schutzart gegen Feuchte und Wasser und bruchfeste Abdeckung. In Lebensmittelbereichen splittergeschützte Leuchten verwenden.
+889|Leuchten so planen, dass Regalgänge schattenfrei sind. Bei Staplerverkehr stoßsicher hoch montieren; Kabeldurchführungen durch die Deckenpaneele abdichten.
+890|Kontrollierte Palettenübergabe in einem gedämmten Ladebereich
+891|Ist ein Bewegungsmelder möglich?
+892|In selten betretenen Räumen spart er Laufzeit; er muss für tiefe Temperaturen geeignet sein.
+893|Wie viele Leuchten sind nötig?
+894|Berechnet aus Raummaß, Deckenhöhe, Regalplan und gewünschter Beleuchtungsstärke.
+895|Eignung von Leuchte und Treiber
+896|Feuchte und Nassreinigung
+897|Schutzart
+898|Reinigungsverfahren
+899|Deckenhöhe
+900|Lichtverteilung und Anzahl
+901|Raummaße und Regalplan
+902|Nutzungsdauer
+903|Energieverbrauch und Sensorbedarf
+904|Tägliche Einschaltdauer
+905|Drehtür
+906|Die Kühlraum-Drehtür ist für kleine begehbare Räume praktisch. Das Blatt schwingt an Scharnieren; Dichtung und Schloss sorgen für Dichtheit.
+907|Kühlraum-Drehtür
+908|Kühlraum-Drehtür: Information und Angebot zu Blattdicke, Deckschicht, Dichtung, Heizung und Innenöffnung.
+909|Kühlraum-Drehtüren
+910|• Polyurethankern 40-42 kg/m3 • Zarge aus Aluminium, Polyurethan oder PVC ohne Wärmebrücke • PE-Schutzfolie • Deckschicht je nach Einsatz polyesterlackiert, CrNi oder PVC • Flügel- und Zargenprofile aus eloxiertem Aluminium • Mit Schwelle oder Gummischleppdichtung • Optional Sichtfenster • Blattdicken 80-100-120-150 mm • Antipanikgriff, der auch bei Außenverriegelung von innen öffnet • Verstellbare Steigbänder mit 12 mm Hub • Weiche Dichtung umlaufend • Frostschutzheizung bei Tiefkühltüren
+911|Kühlraum-Drehtür
+912|Schiebetür
+913|Das Blatt der Kühlraum-Schiebetür läuft seitlich auf einer Schiene. Sie spart Platz bei breiten Öffnungen, Palettenverkehr und schmalen Gängen.
+914|Kühlraum-Schiebetür
+915|Kühlraum-Schiebetür: Information und Anfrage zu breiten Öffnungen, Staplerverkehr, Laufschiene und Dichtung.
+916|Pendeltür
+917|Die Pendeltür ist eine leichte Durchgangstür, die nach beiden Seiten öffnet und selbst schließt. Sie beschleunigt den Durchgang in stark genutzten Verarbeitungsräumen.
+918|Pendeltür: leichte, selbstschließende Tür in beide Richtungen. Einsatzbereiche und Maße für das Angebot.
+919|Lebensmittel
+920|Temperatur- und feuchtegeführte Lagerlösungen für Vorkühlung, Lagerung und Versand von Erntegut.
+921|Die Kühllagerung von Agrarprodukten steuert Temperatur und Feuchte, um Atmung und Wasserverlust des nach der Ernte lebenden Obsts und Gemüses zu verlangsamen. Der Zeitgewinn hängt von Produkt, Sorte und Erntequalität ab.
+922|und Agrarlager
+923|Kühllagerung für Lebensmittel und Agrarprodukte
+924|Vorkühlung, Temperatur, Feuchte und Ethylenverträglichkeit bestimmen den Lagerplan. Sehen Sie die Anforderungen.
+925|Anforderungen der Anwendung
+926|Zur Ernte kommt viel Ware in kurzer Zeit. Die Feldwärme muss rasch abgeführt werden; Verzögerung erhöht Gewichts- und Qualitätsverlust. Die Vorkühlleistung wird daher getrennt berechnet.
+927|Produktverträglichkeit
+928|Manche Produkte leiden bei Kälte, andere geben Ethylen ab, das Nachbarware reifen lässt. Temperatur, Feuchte und Ethylenempfindlichkeit vergleichen.
+929|Planungsschwerpunkte
+930|Luftführung zwischen Kisten, passender Verdampfer für hohe Feuchte, abwaschbare Flächen, Rampenschutz und Chargenerfassung sind zentral. Für lange Lagerung kommt ein CA-Raum in Frage.
+931|Versand und Verpackung
+932|Kalte Ware in warmer, feuchter Luft verpackt, beschlägt. Ein kühler Packraum oder Verpacken ohne Unterbrechung der Kühlkette verringert Fäulnis. Auch den Laderaum vorkühlen.
+933|Warum direkt nach der Ernte kühlen?
+934|Solange die Ware warm bleibt, laufen Atmung und Wasserverlust rasch weiter; späteres Kühlen bringt die Qualität nicht zurück.
+935|Kann gemischte Ware in einem Raum lagern?
+936|Nur bei passenden Bedingungen, sonst ist eine Aufteilung sicherer.
+937|Kühlkette
+938|Lösungen für Lager, Puffer und Rampe, die die Warentemperatur von der Annahme bis zum Versand halten.
+939|Kühlkette heißt, temperaturempfindliche Ware vom Erzeuger bis zum Verbrauch ohne Abweichung zu transportieren und zu lagern. Im Lager ist das schwächste Glied oft nicht der Raum, sondern Verladen und Warten.
+940|Logistik
+941|Laderampen eines Kühlketten-Logistiklagers
+942|Kühlkettenlager und Rampenlösungen
+943|Temperaturkontinuität und Dokumentation zwischen Annahme, Puffer, Lager und Verladung werden geplant. Sehen Sie die Anforderungen.
+944|Kritische Punkte
+945|Beim Entladen, Warten, Sortieren und Verladen trifft die Ware auf Warmluft. Gekühlte Rampe, Schnelllauftor und Torabdichtung verringern Zeit und Wärmeeintrag.
+946|Lagerplan
+947|Tiefkühl-, Kühl- und temperierte Zonen werden getrennt, Staplerverkehr und Palettenfluss gezeichnet. Stark genutzte Öffnungen brauchen Luftschleier oder Schnelllauftor und Feuchtekontrolle.
+948|Überwachung und Dokumentation
+949|Fühler nicht nur am Gerät, sondern auch an warmen Stellen; Alarme müssen die verantwortliche Person erreichen, betroffene Chargen müssen nachvollziehbar sein.
+950|Kontinuitätsplan
+951|Wer bei Stromausfall, Gerätestörung oder Verspätung was tut, wird schriftlich festgelegt. Reserveleistung, Notstrom und Ausweichraum vorab zu bestimmen verkürzt die Entscheidung.
+952|Bedeutet ein Lufttemperaturalarm verdorbene Ware?
+953|Nicht allein. Dauer, Kerntemperatur und Chargendaten werden gemeinsam bewertet.
+954|Soll die Rampe gekühlt werden?
+955|Abhängig von Wartezeit und Empfindlichkeit; bei viel offener Verladung meist ja.
+956|Fleischindustrie
+957|Kälte mit eigenen Temperatur-, Luft- und Hygienebedingungen je Bereich – von der Schlachtkörperkühlung bis zum Versand.
+958|Die Kühlung im Fleischbetrieb besteht aus verbundenen Bereichen, die die Ware von der Schlachtung bis zum Versand sicher halten. Jeder hat eigene Temperatur, Feuchte und Luftgeschwindigkeit.
+959|Verarbeitung
+960|Gekühlter Fleischverarbeitungsbereich
+961|Kältelösungen für Fleischverarbeitungsbetriebe
+962|Schlachtkörperkühlung, Zerlegung, Lager, Tiefkühllager und Versand werden mit unterschiedlichen Anforderungen geplant.
+963|Bereiche
+964|Die Schlachtkörperkühlung braucht hohe Anfangsleistung und geführte Luft. Da in Zerlegung und Verarbeitung gearbeitet wird, ist tiefe Temperatur ohne direktes Anblasen das Ziel. Lager und Tiefkühllager sind getrennte Kreise.
+965|Flächen müssen Reinigungschemie widerstehen, Entwässerung und Gefälle stimmen, der Bereich unter Verdampfern vom Warenfluss getrennt und Tropfwasser vermieden werden. Rein und unrein dürfen sich nicht kreuzen.
+966|Projekteingaben
+967|Tägliche Schlacht- oder Verarbeitungsmenge, Eingangstemperatur, Zielzeit, Schichtplan und Reinigungsprogramm bestimmen die Leistung. Temperaturprotokolle passen zum HACCP-Plan.
+968|Versandbereich
+969|Die Ware darf zwischen Lager und Fahrzeug nicht warm stehen. Gekühlter Versandgang, abgedichtete Rampe und vorbereitete Paletten verkürzen die Wartezeit; Fahrzeugtemperatur vorab prüfen.
+970|Warum unterscheidet sich der Schnellkühlraum vom Lager?
+971|Warme Schlachtkörper bringen eine hohe Spitzenlast; eigene Leistung und Luftverteilung sind nötig.
+972|Wie verringert man Kondensat im Verarbeitungsraum?
+973|Feuchtequellen begrenzen, passende Luftverteilung, Dämmung und Trocknungsprogramm nach der Reinigung.
+974|Molkereiwesen
+975|Lösungen für Prozesskühlung und Lagerung von der Rohmilchannahme bis zu Reifung und Versand.
+976|Kälte in Molkereien leistet zweierlei: Flüssigprodukt und Prozess schnell kühlen und verpackte oder reifende Ware in Kondition halten. Beide Lasten treten zu unterschiedlichen Zeiten auf.
+977|Betriebe
+978|Abfülllinie für Milchflaschen
+979|Kälte in Milch- und Molkereibetrieben
+980|Rohmilchkühlung, Prozesswasser, Reifung und Lagerung werden mit eigenen Temperatur- und Feuchtebedingungen geplant. Sehen Sie die Anforderungen.
+981|Prozesskühlung
+982|Rohmilch und pasteurisierte Ware werden rasch gekühlt. Üblich sind Eiswasser- oder Glykolkreis mit Plattenwärmetauscher; Speichertank oder Eisbank decken Spitzen.
+983|Reifung und Lagerung
+984|In Käsereiferäumen zählen Feuchte und Luftgeschwindigkeit wie die Temperatur; starker Luftstrom trocknet die Oberfläche. Fertigwarenlager laufen getrennt.
+985|Hygienisch angeschlossener Plattenwärmetauscher für die Prozesskühlung
+986|Energie und Hygiene
+987|Abwärme kann das Reinigungswasser vorwärmen. Nassbereiche brauchen beständige Flächen, Entwässerung und Kondensatkontrolle.
+988|Lastzeiten
+989|Bei Annahme und Pasteurisierung entsteht eine Spitzenlast, Lager laufen gleichmäßiger. Ob beides an einen Verbund kommt, hängt von Spitzendauer und Speichermöglichkeit ab.
+990|Warum wird Milch indirekt gekühlt?
+991|Eiswasser oder Glykol trennt Produkt und Kältemittelkreis und erleichtert das Spitzenmanagement.
+992|Kann ein Reiferaum wie ein normaler Kühlraum gebaut werden?
+993|Wegen Feuchte- und Luftregelung unterscheiden sich Geräte und Automation meist.
+994|Über uns
+995|Kristal Group Soğutma & Proje Taahhüt LTD. ŞTİ. bietet Planungs- und Ausführungslösungen für industrielle Kälte.
+996|Seit 2015 ist das Unternehmen in Gewerbekälte, Industriekälte und Klimatechnik in Planung, Fertigung, Ausführung, Montage sowie Wartung und Reparatur tätig.
+997|Dank Erfahrung, Fachpersonal, Ingenieurkompetenz und starken Partnern wurde die Kundenzufriedenheit in jedem Projekt hoch gehalten.
+998|Hohe Qualität, Leistung, Effizienz, Energieeinsparung, Nachhaltigkeit, Lösungsorientierung und Service nach dem Kauf sind Grundsätze, ohne Abstriche bei der Kundenzufriedenheit.
+999|Über uns und Unternehmensangaben
+1000|Über Kristal Group Soğutma Proje Taahhüt LTD. ŞTİ.: Planungs- und Ausführungslösungen für industrielle Kälte.
+1001|Mission und Vision
+1002|Bedarf ermitteln, passende Geräte wählen und den Energieverbrauch von Beginn an bewerten – so arbeiten wir.
+1003|Unsere Mission
+1004|Den Bedarf der Branche an Kälte- und Kühllagersystemen in höchster Qualität zu erfüllen und verlässliche, innovative Lösungen zu bieten. Wir planen für jedes Projekt effiziente, nachhaltige Systeme auf Basis von Berechnungen, gehen in der Branche voran und unterstützen die Prozesse unserer Kunden auf höchstem Niveau.
+1005|Unsere Vision
+1006|Eine international anerkannte, verlässliche und innovative Marke für Kältesysteme zu sein. Wir verfolgen die Technik, festigen unsere Position und schaffen weltweit Wert durch nachhaltige Lösungen. Mit dem Menschen im Mittelpunkt streben wir in jedem Schritt nach Exzellenz und richten unsere Abläufe an neuesten Entwicklungen aus.
+1007|Vision und Mission
+1008|So arbeitet Kristal Group: Bedarf richtig erfassen, passende Geräte wählen und den Energieverbrauch schon in der Planung berücksichtigen.
+1009|Qualität
+1010|Bei Kälteanwendungen werden Geräteauswahl, Wartungszugang und Inbetriebnahmeprüfungen gemeinsam mit den Betriebsbedingungen betrachtet.
+1011|Unser Qualitätsansatz
+1012|Geräteauswahl, Wartungszugang und Inbetriebnahmeprüfungen gemeinsam mit den Betriebsbedingungen der Anlage betrachten.
+1013|Dokumente
+1014|Noch keine veröffentlichten Unternehmensdokumente.
+1015|Unternehmensdokumente
+1016|Dokumentenseite der Kristal Group. Veröffentlichte Dokumente werden hier gelistet; aktuelle Unterlagen fragen Sie über unsere Kontaktwege an.
+1490|Planung, Geräte und Anwendungslösungen für Industriekälte und Klimatechnik.

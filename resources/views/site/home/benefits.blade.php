@@ -1,5 +1,5 @@
 @php($benefits = $site->records('benefit')->filter(fn ($item) => ($item->meta['placement'] ?? '') === 'benefits'))
-@php($hasIntro = $section->title !== 'Avantajlar' || $section->excerpt || $site->cover($section) || ($section->meta['button'] ?? null) || ($section->meta['kicker'] ?? null))
+@php($hasIntro = ! in_array($section->title, ['Avantajlar', 'Advantages', 'Vorteile', 'Преимущества', 'المزايا'], true) || $section->excerpt || $site->cover($section) || ($section->meta['button'] ?? null) || ($section->meta['kicker'] ?? null))
 @if($benefits->isNotEmpty() || $hasIntro)
 <section class="benefits" aria-label="{{ $section->title }}">
     @if($hasIntro)

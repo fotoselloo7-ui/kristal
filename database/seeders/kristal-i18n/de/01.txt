@@ -1,0 +1,260 @@
+1|Startseite
+2|Unternehmen
+3|Leistungen
+4|Geräte
+5|Produkte
+6|Anwendungen
+7|Referenzen
+8|Kontakt
+9|Startseiten-Slides
+10|Vorteile
+11|Was machen wir?
+12|Lösungen für Ihren Bedarf an Industriekälte und Klimatechnik – von der Planung bis zur Inbetriebnahme.
+13|UNSERE LÖSUNGEN
+14|Alle Leistungen ansehen
+15|KRİSTAL GROUP
+16|Planungs- und Ausführungslösungen der Industriekälte für die unterschiedlichen Anforderungen von Lebensmitteln, Logistik, Landwirtschaft und Industrie.
+17|ÜBER UNS
+18|Unternehmensinformationen
+19|Gebäude mit Glas- und Metallfassade zur blauen Stunde
+20|Unsere Produkte
+21|Entdecken Sie Geräte für unterschiedliche Leistungen und Einsatzzwecke in industriellen Kälteanlagen.
+22|UNSERE PRODUKTE
+23|Alle Produkte ansehen
+24|Anwendungen und Referenzen
+25|Sehen Sie, wie industrielle Kältelösungen in verschiedenen Branchen eingesetzt werden.
+26|ANWENDUNGEN
+27|Alle Referenzen ansehen
+28|Blog und Branchenwissen
+29|Aktuelle Informationen zu Industriekälte, Energieeffizienz und Entwicklungen der Branche.
+30|WISSENSZENTRUM
+31|Alle Beiträge ansehen
+32|Was sagen unsere Kunden?
+33|Lesen Sie die Bewertungen unserer Kunden.
+34|KUNDENSTIMMEN
+35|Angebot für Ihr Projekt anfordern
+36|Teilen Sie uns Ihren Kältebedarf mit und fordern Sie eine technische Bewertung für die passende Lösung an.
+37|FÜR IHR PROJEKT
+38|Kontakt und Standort
+39|Erreichen Sie uns telefonisch, per WhatsApp oder E-Mail und sehen Sie unseren Standort auf der Karte.
+40|KONTAKTIEREN SIE UNS
+41|Die Zeit steht still,
+42|Mit industriellen Kälteanlagen mehr Effizienz in Ihrer Produktion und maximale Frische für Ihre Produkte.
+43|die Frische bleibt
+44|Angebot anfordern
+45|Leistungen ansehen
+46|LÖSUNGEN FÜR DIE INDUSTRIEKÄLTE
+47|Maschinenraum einer Industriekälteanlage mit türkisfarbenem Verdichter
+48|Kühlräume
+49|Kältelösungen nach Lagervolumen, Produktart und Temperaturanforderungen.
+50|Projektbezogen
+51|Zur Leistung
+52|Kühlraumflur mit gedämmten Türen
+53|Planung
+54|Geräteauswahl, Montage und Inbetriebnahme passend zu Ihrem Betrieb.
+55|und Ausführung
+56|Schutzhelm und Projektzeichnungen einer Industrieanlage
+57|Hohe Effizienz
+58|Niedrige Energiekosten
+59|Ingenieurlösungen
+60|Schlüsselfertig
+61|Montage und Inbetriebnahme
+62|Technischer Service
+63|und Support
+64|Engineering
+65|und Projektplanung
+66|Qualitätsorientierte
+67|Geräteauswahl
+68|Energieeffiziente
+69|Lösungen
+70|Kühllagerung
+71|Leistungen der Kühllagerung
+72|Kühlraum, Kühlhaus, CA-Lagerung und Schockfrostung – Leistungen nach Einsatzzweck.
+73|Maschinensysteme
+74|Leistungen für Kältemaschinensysteme
+75|Kältemaschinensysteme, luftgekühlte Verflüssiger, Industrieklimatechnik und schlüsselfertige Projekte.
+76|Kältegeräte
+77|Auswahlkriterien, Einsatzbereiche und Angebotsanfrage für Kältegeräte, Verdampfer, Befeuchtungseinheiten und Regler.
+78|Kühlraumkomponenten
+79|Kühlraumpaneele und Kühlraumtüren: Dämmung, Oberfläche, Durchgang, Montage und die für ein Angebot nötigen Maße.
+80|Industriekälte
+81|Planung und Ausführung gedämmter Kühlräume, ausgelegt nach Produkt, Solltemperatur und Betriebsablauf.
+82|Ein Kühlraum ist ein von Dämmpaneelen umschlossener Lagerraum, den eine Kälteanlage auf Solltemperatur hält. Ein gutes Ergebnis entsteht nicht durch die Wahl eines Fertiggeräts, sondern durch die gemeinsame Berechnung von Produkt, Tageslast, Türnutzung und Standortbedingungen.
+83|Zwei Räume mit gleicher Grundfläche können bei anderen Produkten und Einbringtemperaturen sehr unterschiedliche Kälteleistungen benötigen. Diese Seite erklärt, welche Angaben vor der Investition gesammelt werden sollten und wie die Anlage geplant wird.
+84|Kühlraumbau und Kühlraumsysteme
+85|Beim Kühlraumbau werden Produkt, Temperatur, Paneele, Tür und Kälteleistung gemeinsam geplant. Auswahlkriterien, Ablauf, Wartung und Angaben für das Angebot.
+86|Welche Probleme löst ein Kühlraum?
+87|Bei Raumtemperatur gelagerte Lebensmittel verlieren schneller an Qualität und Gewicht, der Versandplan wird enger. Ein kontrollierter Lagerraum hält das Produkt im Sollzustand und macht die Zeit zwischen Produktion und Versand planbar.
+88|Ein Kühlraum hilft auch, Produktgruppen zu trennen. Risiken wie Geruchsübertragung, Vermischung von rohen und gegarten Produkten oder gegenseitiges Nachreifen empfindlicher Früchte werden durch Trennungen und eigene Temperaturbereiche verringert.
+89|Wichtig ist die richtige Erwartung. Ein Lagerraum ist dafür ausgelegt, bereits gekühlte Ware kalt zu halten. Warme Ware schnell zu kühlen oder zu gefrieren, erfordert eine eigene Leistungs- und Luftgeschwindigkeitsberechnung.
+90|Wie funktioniert die Anlage?
+91|Im Kältekreislauf nimmt der Verdampfer Wärme aus der Raumluft auf, der Verdichter erhöht den Druck des Kältemittels, der Verflüssiger gibt die Wärme nach außen ab und das Expansionsorgan senkt den Druck wieder. Paneele und Türen begrenzen den Wärmeeintrag; der Regler steuert die Anlage nach Temperatur und Abtauprogramm.
+92|Woher kommt die Wärme im Raum?
+93|In die Lastberechnung gehen ein: Wärme durch Wände, Decke und Boden, warme feuchte Luft beim Öffnen der Tür, die Wärme der eingebrachten Ware, die Atmungswärme von Obst und Gemüse, Beleuchtung, Ventilatormotoren und Personal. Wird ein Posten vergessen, läuft der Raum an normalen Tagen scheinbar gut, erreicht aber an starken Ladetagen den Sollwert nicht.
+94|Hauptkomponenten
+95|Die Dämmhülle besteht aus Paneelen, Eckprofilen, Bodendämmung und Kühlraumtür. Auf der Kälteseite stehen Verflüssigungssatz oder Zentralanlage, Verflüssiger, Verdampfer, Expansionsventil, Rohrleitungen und Schaltschrank.
+96|Zur Überwachung gehören Temperaturfühler, bei Bedarf ein Feuchtefühler, ein Alarmausgang und ein Datenlogger. Räume im Minusbereich benötigen zusätzlich Bodenheizung, Druckausgleichsventil und Türrahmenheizung.
+97|Palettenregale und Luftkühler in einem gedämmten Industriekühlraum
+98|Welche Kriterien bestimmen die Auslegung?
+99|Zuerst zählen Produktart und Einbringtemperatur. Dann folgen Tagesmenge, gewünschte Abkühlzeit, gesamte Lagermenge, Paletten- oder Regalaufstellung, Häufigkeit der Türöffnung und höchste Umgebungstemperatur.
+100|Die Luftverteilung ist so wichtig wie die Leistung. Ist der Luftstrom des Verdampfers durch Ware verstellt, kühlt eine Ecke, während eine andere warm bleibt. Regal- und Palettenplan werden deshalb zusammen mit der Geräteaufstellung gezeichnet.
+101|Ist eine Unterteilung nötig?
+102|Ein großer Raum wirkt zunächst einfacher. Bei unterschiedlichen Temperaturen, saisonaler Belegung oder Trennung von Roh- und Fertigware können zwei kleinere Räume praktischer sein: Einer kann leer abgeschaltet werden, bei Störung wird die Ware in den anderen gebracht. Entschieden wird im Vergleich der Mehrkosten mit dieser Flexibilität.
+103|Häufige Planungsfehler
+104|Wird der Raum nur auf die heutige Menge ausgelegt, stehen nach einigen Monaten Regale vor dem Verdampfer. Ein sehr großer, meist leerer Raum bedeutet dagegen unnötige Investition und Energie; die Wachstumsreserve sollte auf Absatz- oder Produktionsplänen beruhen, nicht auf Annahmen.
+105|Weitere häufige Fehler: Verflüssiger im unbelüfteten Keller oder Zwischengeschoss, Ablaufleitung erst nachträglich geplant, Tür zum wärmsten und feuchtesten Bereich, fehlende Schutz- und Alarmausgänge im Schaltschrank. Jeder davon ist nach der Montage teuer zu beheben und stört den Betrieb.
+106|Prioritäten nach Einsatzbereich
+107|Kühlräume bestehen aus gleichen Bauteilen, doch der Zweck ändert die Prioritäten. In Restaurants, Hotels und Großküchen sind die Räume klein, die Tür wird oft geöffnet und der Platz ist knapp; schnelle Erholung, leicht zu reinigende Oberflächen und rutschfeste Böden zählen. In Supermarktlagern geht den ganzen Tag Ware ein und aus, deshalb sind Streifenvorhang und Regalordnung wichtig.
+108|Im Lebensmittelgroßhandel bestimmen Paletten- und Staplerverkehr Türbreite, Bodenfestigkeit und Anfahrschutz. In Produktionsbetrieben ist der Raum Teil der Linie: Temperatur und Takt der Ware ergeben sich aus dem Produktionsplan. Bei Blumen, pharmazeutischen Rohstoffen oder Chemikalien sind Lagervorgaben des Herstellers und Aufzeichnungspflichten der Ausgangspunkt.
+109|Montage und Inbetriebnahme
+110|Der Ablauf beginnt mit Aufmaß und Bedarfsaufnahme. Die Wärmelast wird berechnet, Paneeldicke, Türtyp und Kälteaggregate werden gewählt und der Aufstellplan zur Freigabe vorgelegt. Zuerst entstehen Boden und Paneelhülle, dann Geräte, Rohrleitungen, Entwässerung und Elektrik.
+111|Zur Inbetriebnahme gehören Dichtheitsprüfung, Evakuieren, Befüllen und Einstellen der Regelung. Die Abnahme sollte nicht nur das Herunterkühlen des leeren Raums prüfen, sondern auch Abtauung, Ablauf, Türdichtheit, Alarm und möglichst eine Temperaturaufzeichnung unter Last.
+112|Bei der Übergabe erhält der Nutzer Sollwerte, Alarmbedeutungen, tägliche Kontrollen und Servicezugänge schriftlich.
+113|Energieeffizienz
+114|Am günstigsten lässt sich der Verbrauch in der Planung senken. Passende Paneeldicke, wärmebrückenfreie Stöße, eine dicht schließende Tür, ein nicht überdimensionierter Verdichter und ein gut belüfteter Verflüssigerstandort wirken direkt auf den Verbrauch.
+115|Im Betrieb helfen Streifenvorhänge, bedarfsgerechte Abtauung, ein nicht unnötig niedriger Sollwert und saubere Register, dieselbe Leistung mit weniger Energie zu erzielen. Die Wirkung jeder Änderung sollte bei ähnlicher Last mit Zählerdaten verglichen werden.
+116|Wartung und Betrieb
+117|Bei der Wartung werden Register, Ventilatoren und Ablauf, Türdichtung, elektrische Anschlüsse, Drücke und Temperaturen sowie Leckagespuren geprüft. Ungleichmäßige Vereisung, Tropfwasser, längere Laufzeiten und häufige Alarme sind Frühwarnzeichen.
+118|Arbeiten am Kältemittel dürfen nur von befugtem Fachpersonal ausgeführt werden. Serviceberichte mit Datum, Messwerten und getauschten Teilen erleichtern die Ursachensuche.
+119|Vorbereitung vor dem Angebot
+120|Produktart, Solltemperatur, Tagesmenge, Raummaße, möglicher Gerätestandort und Anschlussleistung reichen für eine erste Bewertung. Baupläne und Fotos verkürzen die Besichtigung. Fehlende Angaben klären wir gemeinsam.
+121|Lässt sich die Kühlraumleistung allein aus Kubikmetern berechnen?
+122|Nein. Das Volumen ist nur ein Ausgangswert. Ohne Einbringtemperatur, Tagesmenge, Abkühlzeit, Türnutzung und Umgebungstemperatur lässt sich keine verlässliche Leistung wählen.
+123|Kann ein Pluskühlraum später zum Tiefkühlraum werden?
+124|Nicht immer. Sind Paneeldicke, Bodendämmung, Türbauart, Abtauung und Einsatzbereich des Verdichters nicht für Minustemperaturen geeignet, sind umfangreiche Änderungen nötig.
+125|Ist eine Bodendämmung zwingend?
+126|Das hängt von Temperaturbereich und Gebäude ab. In Tiefkühlräumen sind Bodendämmung und Frostschutz in der Regel erforderlich; im Plusbereich wird nach Wärmeverlust und Kondensationsrisiko entschieden.
+127|Warum bleibt die Ware warm, obwohl der Raum den Sollwert anzeigt?
+128|Der Regelfühler misst meist die Lufttemperatur. Dicht gestapelte oder verpackte Ware kühlt im Kern viel langsamer. Bei kritischen Produkten sollte die Produkttemperatur gesondert gemessen werden.
+129|Wovon hängt die Montagezeit ab?
+130|Raumgröße, Bodenvorbereitung, Lieferung von Paneelen und Geräten, Rohrlänge, Elektroversorgung und Abstimmung mit anderen Arbeiten. Ein schriftlicher Terminplan folgt nach der Besichtigung.
+131|Auswahlkriterium
+132|Worauf es wirkt
+133|Angaben für das Angebot
+134|Produktart und Verpackung
+135|Temperatur, Feuchte und Luftgeschwindigkeit
+136|Produktliste, Kisten- oder Kartonart
+137|Tägliche Einbringmenge
+138|Kälteleistung
+139|Menge und Einbringtemperatur am stärksten Tag
+140|Raummaße und Aufstellung
+141|Paneelfläche, Luftverteilung
+142|Breite, Länge, Höhe, Regal- oder Palettenplan
+143|Nutzungshäufigkeit
+144|Türtyp und zusätzliche Wärmelast
+145|Türöffnungen pro Tag, Staplerverkehr
+146|Außenbedingungen
+147|Auswahl von Verflüssiger und Elektrik
+148|Gerätestandort, Lüftung, Energieversorgung
+149|Kälte
+150|Verbundanlagen, Verflüssiger, Regelung und Rohrleitungen nach Lastprofil und Temperaturstufen des Betriebs.
+151|Ein Kältemaschinensystem umfasst Verdichter, Wärmeabgabe, Expansion und Regelung, die die Kälte für Räume oder Prozesse eines Betriebs erzeugen. Der Anlagentyp richtet sich nicht nach der Leistung eines Geräts, sondern danach, wie viele Stellen auf welche Temperatur zu welchen Tageszeiten gekühlt werden.
+152|Für einen kleinen Lagerraum kann ein Kompaktaggregat genügen; bei mehreren Räumen, Schocktunnel und Verarbeitungsbereich ist oft eine Zentralanlage mit gemeinsam arbeitenden Verdichtern sinnvoller.
+153|Kältemaschinen und Zentrallösungen
+154|Verbundsatz, Verflüssiger, Regelung und Rohrleitungen werden nach dem Lastprofil gewählt. Anlagentypen und Entscheidungskriterien.
+155|Welche Probleme werden gelöst?
+156|Nach und nach ergänzte Geräte führen zu unübersichtlichen Leitungen, unterschiedlichen Regelungen und schwieriger Wartung. Eine von Anfang an geplante Anlage stuft die Leistung nach Last, erleichtert den Service und macht Störungsfolgen vorhersehbar.
+157|Die Grenzen der bestehenden Anlage zu kennen, wenn die Produktion wächst, ein Raum hinzukommt oder sich das Sortiment ändert, gehört zur selben Arbeit.
+158|Einsatzbereiche
+159|Zentrale oder gruppierte Anlagen lohnen sich vor allem, wenn mehrere Temperaturstufen in einem Betrieb vorhanden sind. Im Obstpackhaus Vorkühlung und Lager, im Fleischbetrieb Schlachtkörperkühlung, Zerlegeraum und Tiefkühllager, in der Molkerei Eiswasser und Produktlager lassen sich aus einem Maschinenraum planen. In Verteilzentren werden Laderampe, Kühl- und Tiefkühlbereich als getrennte Kreise versorgt.
+160|Anlagentypen
+161|Drei Grundaufbauten werden nach Zahl der Kühlstellen und benötigten Temperaturstufen verglichen.
+162|Einzelaggregate
+163|Jeder Kühlraum hat eigenen Verdichter und Kreislauf. Eine Störung betrifft die anderen Räume nicht, die Montage ist relativ einfach. Mit der Gerätezahl wachsen Wartungsstellen, Verkabelung und verteilte Abwärme.
+164|Zentrale Verbundanlagen
+165|Mehrere Verdichter versorgen über gemeinsame Saug- und Druckleitungen mehrere Verdampfer. Bei geringer Last können Verdichter abschalten. Rohrleitung, Ölrückführung und Regelung verlangen dafür mehr Sorgfalt.
+166|Prozesskühlung und Kälteträgersysteme
+167|Statt Prozessgeräte direkt mit Kältemittel zu versorgen, kann Kaltwasser oder Glykolgemisch zirkulieren. Das hält die Füllmenge im Maschinenraum und kann das Risiko im Lebensmittelbereich senken; zusätzlicher Wärmetauscher und Pumpenenergie sind einzurechnen.
+168|Hauptteile sind Verdichter, Ölabscheider, Verflüssiger, Sammler, Filtertrockner, Expansionsventile, Verdampfer, Sicherheitsorgane, Druck- und Temperaturfühler sowie Schalt- und Automationsschrank. Große Anlagen können Abscheider, Economiser, Wärmerückgewinnung und Fernüberwachung umfassen.
+169|Temperaturstufen trennen
+170|Plus- und Minusräume am selben Saugdruck kühlen die wärmeren Räume mit unnötig niedrigem Druck und kosten Energie. Daher werden meist getrennte Saugleitungen, eigene Verdichtergruppen oder gestufte Kreisläufe geprüft. Die Zahl der Stufen richtet sich nach Raumgrößen und Laufzeiten.
+171|Parallel auf gemeinsamem Rahmen montierte Industrieverdichter
+172|Auswahl- und Auslegungskriterien
+173|Grundlage ist das Lastprofil: Temperatur jedes Raums, Gleichzeitigkeit, Sommer- und Winterbedingungen, Tagesmenge und erwartetes Wachstum. Das Kältemittel wird nach Leistung und Effizienz sowie Sicherheitsklasse, Vorschriften, Verfügbarkeit und Servicekompetenz gewählt.
+174|Ausfallszenario und Betriebssicherheit
+175|Die Planung muss klar beantworten, was beim Ausfall eines Verdichters geschieht. Reserveleistung für kritische Räume, Wechselbetrieb, getrennte Einspeisung, Notstrom und Alarmempfänger außerhalb der Arbeitszeit werden festgelegt. Der Bedarf richtet sich nach der Verderblichkeit der Ware und wird mit den Kosten abgewogen.
+176|Montage und Inbetriebnahme
+177|Zuerst entstehen Fließschema, Geräteliste und Aufstellplan. Rohre werden sauber verbunden, druckgeprüft und evakuiert, dann befüllt und eingestellt. Sicherheitsdruckschalter, Druckentlastung und Not-Aus werden vor der Übergabe geprüft.
+178|Startwerte wie Saug- und Hochdruck, Temperaturen, Überhitzung, Unterkühlung und Stromaufnahme werden protokolliert. Sie dienen später als Referenz für Leistungsverluste.
+179|Worauf bei der Verrohrung zu achten ist
+180|Zu kleine Rohre kosten Leistung durch Druckverlust; bei zu großen kehrt das Öl bei Teillast nicht zurück. Gefälle in waagrechten Leitungen, Ölbögen in Steigleitungen, Kälteisolierung und schwingungsdämpfende Befestigungen sind nötig. Absperrbare Ventile und Filter sparen später viel Zeit.
+181|Die Effizienz hängt vor allem von der Differenz zwischen Verdampfungs- und Verflüssigungstemperatur ab. Zu kalte Verdampfung und verschmutzte oder luftarme Verflüssiger vergrößern sie. Gleitender Verflüssigungsdruck, drehzahlgeregelte Ventilatoren und Verdichter, passende Abtauung und Wärmenutzung sind je Projekt zu prüfen.
+182|Der Nutzen jeder Maßnahme hängt vom Betrieb ab. Vorher sollten Verbrauch und Last gemessen und danach unter gleichen Grenzen verglichen werden.
+183|Wartung und Überwachung
+184|Der Wartungsplan umfasst Ölstand und -zustand, Schwingungen, Geräusche, elektrische Messungen, Druck- und Temperaturtrends, Lecksuche und Prüfung der Sicherheitsorgane. Trends warnen früher als ein einzelner Messwert.
+185|Belüftung des Maschinenraums, Warnzeichen, Zutrittsschutz und Notfallanweisung gehören zur Betreiberverantwortung.
+186|Angaben für das Angebot
+187|Liste der Kühlräume, Solltemperaturen, täglicher Warenfluss, vorhandene Geräte, Maschinenraumfläche, Anschlussleistung und Wachstumspläne ermöglichen eine erste Bewertung. Bei Bestandsanlagen helfen Störungs- und Verbrauchsdaten.
+188|Ist eine Zentralanlage immer effizienter?
+189|Nein. Eine gut geregelte Zentralanlage kann Vorteile bringen; bei wenigen, weit entfernten Räumen heben Leitungsverluste und Komplexität sie auf.
+190|Kann an die bestehende Anlage ein Raum angeschlossen werden?
+191|Nicht ohne gemeinsame Prüfung von Verdichter- und Verflüssigerleistung, Rohrdurchmessern, Sammler, Schaltschrank und Regelung. Die vermutete Reserve fehlt im Sommer oft.
+192|Warum ist häufiges Takten des Verdichters ein Problem?
+193|Motor und Mechanik werden bei jedem Start belastet, die Ölrückführung leidet und die Temperatur schwankt. Ursachen können Überdimensionierung, Einstellfehler oder ein Kältemittelproblem sein.
+194|Was unterscheidet Chiller und Direktverdampfung?
+195|Ein Chiller erzeugt Kaltwasser oder Glykol und fördert es zum Verbraucher. Bei der Direktverdampfung verdampft das Kältemittel direkt im Verdampfer.
+196|Ersetzt Fernüberwachung die Wartung?
+197|Nein. Fernüberwachung zeigt Alarme und Trends; Lecks, Verschmutzung, lose Anschlüsse und Verschleiß erfordern Kontrolle vor Ort.
+198|Entscheidung
+199|Bewertet wird
+200|Folge einer falschen Wahl
+201|Leistungsstufung
+202|Teillastzeiten und Mindestlast
+203|Häufiges Takten, instabile Temperatur
+204|Kältemittel
+205|Sicherheit, Vorschriften, Service, Einsatzbereich
+206|Unpassende Geräte, schwierige Beschaffung
+207|Redundanz
+208|Kritische Ware und zulässiger Stillstand
+209|Ein Ausfall trifft den ganzen Betrieb
+210|Leitungsführung
+211|Entfernung, Höhenunterschied, Ölrückführung
+212|Leistungsverlust, Gefahr für den Verdichter
+213|Regelung
+214|Sollwert, Abtauung, Alarm und Aufzeichnung
+215|Störung wird spät erkannt
+216|Luftgekühlte
+217|Leistungsauswahl, Aufstellung, Schallbedingungen und Servicezugang für Verflüssiger, die die Wärme an die Außenluft abgeben.
+218|Ein luftgekühlter Verflüssiger ist ein Wärmetauscher, der die Wärme aus Raum und Verdichter mit Ventilatoren an die Außenluft abgibt. Ein falsch gewählter oder schlecht belüfteter Verflüssiger führt trotz guter Anlage zu Leistungsverlust und Hochdruckalarm.
+219|Diese Leistung sollte als Ganzes gesehen werden: Auswahl des passenden Verflüssigers, Planung des Standorts, Montage und Festlegung der Wartung.
+220|Verflüssiger
+221|Luftgekühlte Verflüssiger
+222|Luftgekühlte Verflüssiger: Auswahl und Montage
+223|Auswahl nach Außentemperatur, Luftführung, Schallgrenze und Reinigungszugang. Kriterien zu Aufstellung und Wartung.
+224|Wie wird die Wärme abgegeben?
+225|Das Kältemittel kommt als heißes Hochdruckgas vom Verdichter, kühlt im Register zunächst ab, verflüssigt sich und wird zum Austritt hin noch etwas unterkühlt. Die Luft über die Lamellen nimmt die Wärme auf. Steigt die Lufttemperatur oder sinkt die Luftmenge, steigen Verflüssigungstemperatur und -druck.
+226|Da luftgekühlte Verflüssiger weder Wasseranschluss noch Kühlturm brauchen, sind sie in Kühlhäusern, Lebensmittelbetrieben, Laden- und Küchenkälte sowie kleinen und mittleren Industrieanlagen verbreitet. Bei knappem oder schlechtem Wasser bleibt der Betrieb einfach. Bei sehr großen Lasten und in sehr heißen Regionen können Verdunstungs- oder wassergekühlte Varianten verglichen werden.
+227|Kriterien der Leistungsauswahl
+228|Die abzuführende Wärme ist größer als die Last am Verdampfer, denn auch der Großteil der Verdichterenergie gelangt in den Verflüssiger. Er wird daher nicht allein nach der Kälteleistung gewählt.
+229|Katalogleistungen gelten für bestimmte Prüfbedingungen. Beim Vergleich von Herstellern müssen Lufttemperatur, Kältemittel und Temperaturdifferenz gleich sein.
+230|Dachverflüssiger mit Abstand für Service und Luftstrom
+231|Aufstellplan
+232|Der Verflüssiger muss saubere Luft frei ansaugen und warme Luft abführen, ohne sie wieder anzusaugen. An Wände gequetschte, abgedeckte oder gegeneinander blasende Geräte geraten in einen Warmluftkreislauf.
+233|Die Service- und Luftabstände des Herstellers gehören in die Zeichnung. Tragfähigkeit, Schwingungsdämpfer, Regen und Schnee, Gefälle der Heißgasleitung und Kabelweg werden im selben Plan gelöst.
+234|Küsten- und Staubgebiete
+235|Salzhaltige Luft am Meer kann Lamellen und Befestigungen angreifen; beschichtete Register oder geeignete Materialien sollten geprüft werden. In staubiger und faseriger Umgebung ist eine gut zugängliche, oft zu reinigende Aufstellung vorzuziehen.
+236|Gehäuse und Ventilatoranordnung
+237|Liegende Modelle mit Ausblas nach oben verringern in offenen Bereichen die Rückströmung. Stehende, seitlich ausblasende Modelle sparen in engen Gängen Platz, sind aber windempfindlicher. Große V-Geräte bieten viel Fläche auf kleiner Grundfläche; Höhe, Tragwerk und Kranzugang sind zu planen.
+238|Häufige Aufstellfehler
+239|Geräte ohne Abstand nebeneinander, ein nachträgliches Dach darüber, Aufstellung neben Kamin oder Küchenabluft und fehlende Leiter oder Bühne für den Service sind die häufigsten Probleme. Auf Terrassen mit hohen Wänden kann die Luft zirkulieren; dann ist eine Aufständerung oder Wandöffnung nötig.
+240|Schall und Nachbarschaft
+241|Ventilatorgeräusch fällt nachts stärker auf. Langsam laufende oder große Ventilatoren, Nachtbegrenzung, Schwingungsdämpfer und eine reflexionsarme Aufstellung helfen. Bei Schallgrenzen ist zu fragen, in welchem Abstand und unter welchen Bedingungen gemessen wurde.
+242|Ventilator- und Regelungsoptionen
+243|Die Stufenregelung schaltet Ventilatoren nacheinander. Drehzahlgeregelte AC- oder EC-Ventilatoren regeln den Druck sanfter und senken bei Teillast den Schall. Zu niedriger Verflüssigungsdruck bei Kälte ist ebenfalls problematisch; ein Mindestwert kann für das Expansionsventil nötig sein.
+244|Montage und Inbetriebnahme
+245|Das Gerät steht waagrecht auf festem Sockel, Rohre behalten Querschnitt und Gefälle, Lamellen werden vor Stößen geschützt. Nach Dichtheitsprüfung, Evakuieren und Befüllen werden Drehrichtung, Schaltfolge, Stromaufnahme und Druck geprüft.
+246|An einem heißen Tag gemessene Startwerte sollten aufbewahrt werden, um später Verschmutzung oder Ventilatorprobleme zu erkennen.
+247|Energie und Leistung
+248|Ein sauberes Register und funktionierende Ventilatoren lassen den Verdichter gegen niedrigeren Druck arbeiten. Ein zu kleiner Verflüssiger scheint günstig, kann in heißen Zeiten aber Verbrauch und Störungen erhöhen. Der Nutzen einer größeren Auslegung ist mit Ventilatorverbrauch, Platz und Kosten abzuwägen.
+249|Wartung
+250|Bei der Wartung werden Lamellen mit geeignetem Druck und Richtung gereinigt, verbogene gerichtet, Flügel, Lager, Motorstrom, Klemmen und Schwingungen geprüft. Ölspuren können auf ein Leck hinweisen und sind vom Fachpersonal zu prüfen.
+251|Die Reinigung richtet sich nach der Verschmutzung der Umgebung statt nach dem Kalender. Vor der Wartung ist die Energie abzuschalten und ein Anlaufen der Ventilatoren zu verhindern.
+252|Kälteleistung und Temperaturstufen, Kältemittel, Verdichtermodell, Maße und Fotos des Aufstellorts, Schallanforderungen und Stromversorgung reichen für eine erste Bewertung.
+253|Darf der Verflüssiger in einem geschlossenen Raum stehen?
+254|Nur, wenn ausreichende Lüftung oder Kanäle die Abwärme nach außen führen. Ein unbelüfteter Raum heizt sich schnell auf und verursacht Hochdruckstörungen.
+255|Ist ein verschmutzter Verflüssiger die einzige Ursache für Hochdruck?
+256|Nein. Ventilatorausfall, Warmluftkreislauf, Überfüllung, nicht kondensierbare Gase oder Ventilprobleme können ebenfalls Hochdruck verursachen.
+257|Kann der Verflüssiger durch einen größeren ersetzt werden?
+258|Möglich; Sammler, Füllmenge, Rohrdurchmesser, Winterregelung und Tragfläche sind gemeinsam zu prüfen.
+259|Warum EC-Ventilatoren?
+260|Die Drehzahlregelung im Motor ermöglicht bei Teillast weniger Energie und Schall. Der Gewinn hängt von Laufzeiten und Einstellung ab.

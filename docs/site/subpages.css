@@ -488,3 +488,22 @@
 .page-content .page-heading{padding-block:clamp(10px,2vw,22px) clamp(18px,2.4vw,30px)}
 .page-content .category-list{margin-bottom:clamp(20px,2.4vw,32px)}
 
+/* Sağdan sola diller (Arapça): yön okları ve sabit konumlu parçalar aynalanır, harf aralığı harfleri ayırmaz. */
+[dir=rtl] *{letter-spacing:normal!important}
+[dir=rtl] svg:has(>use[href="#icon-arrow-right"]),[dir=rtl] svg:has(>use[href="#icon-arrow-left"]){scale:-1 1}
+[dir=rtl] .marquee{direction:ltr}
+[dir=rtl] .skip-link:focus{left:auto;right:8px}
+[dir=rtl] .submenu{left:auto;right:0}
+html[dir=rtl] .content-card .card-arrow{right:auto!important;left:10px}
+[dir=rtl] .footer-contact .icon{margin-right:0;margin-left:4px}
+[dir=rtl] .about-photo{clip-path:polygon(0 0,100% 0,100% 100%,16% 100%);padding-right:0;padding-left:2px}
+[dir=rtl] .about-photo figcaption{left:auto;right:var(--edge)}
+[dir=rtl] .cta-copy::before{left:auto;right:-25px}
+[dir=rtl] .hero-slide::after{transform:scaleX(-1)}
+[dir=rtl] .prose .bullet-list li::before{left:auto;right:2px}
+[dir=rtl] .page-content :is(.blog-toc,.detail-toc) a::after{rotate:-135deg}
+[dir=rtl] .map-credit{right:auto;left:0}
+
+[dir=rtl] .whatsapp-float{right:auto;left:max(18px,env(safe-area-inset-left,0px))}
+@media(max-width:799px){[dir=rtl] .whatsapp-float{left:max(12px,env(safe-area-inset-left,0px))}}
+@media(min-width:800px){[dir=rtl] .cookie-consent{left:auto;right:var(--edge)}}

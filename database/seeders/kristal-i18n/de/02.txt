@@ -1,0 +1,340 @@
+261|Wie oft sollte der Verflüssiger gereinigt werden?
+262|Das hängt von der Umgebung ab. Bei Pollen, Staub oder Öldunst sind häufigere Kontrollen nötig. Ein steigender Verflüssigungsdruck kann Reinigungsbedarf anzeigen.
+263|Kriterium
+264|Warum es wichtig ist
+265|Vor Ort zu prüfen
+266|Auslegungs-Außentemperatur
+267|Der härteste Tag bestimmt die Leistung
+268|Sommerbedingungen der Region und Gerätestandort
+269|Register und Druckfestigkeit unterscheiden sich
+270|Kältemittel- und Verdichterdaten der Anlage
+271|Verflüssigungstemperaturdifferenz
+272|Gleicht Größe und Verbrauch aus
+273|Auswahlbedingungen des Herstellers
+274|Schallgrenze
+275|Beeinflusst Ventilatordrehzahl und Modellwahl
+276|Nachbargebäude, Betriebszeiten
+277|Verschmutzung der Umgebung
+278|Lamellenabstand und Beschichtung
+279|Staub, Laub, Öldunst, Salzluft
+280|Klimatechnik
+281|Klimalösungen, die Temperatur, Feuchte, Frischluft und Luftbewegung in Produktions-, Vorbereitungs- und Lagerbereichen gemeinsam planen.
+282|Industrieklimatechnik regelt Temperatur, Feuchte, Luftreinheit und Luftbewegung in Produktions- oder Arbeitsbereichen nach Prozess und Personal. Anders als die Komfortklimatisierung geht es nicht nur um Kühle, sondern um den Zustand, den Produkt und Prozess verlangen.
+283|Anders als im Kühlraum arbeiten hier ständig Menschen, Maschinen erzeugen Wärme und meist muss Frischluft zugeführt werden.
+284|(HLK-Systeme)
+285|Klimatechnik (HLK)
+286|Industrielle Klimatechnik (HLK)
+287|In der Industrieklimatechnik werden Temperatur, Feuchte, Frischluft und Luftverteilung nach dem Produktionsablauf ausgelegt. Komponenten und Kriterien.
+288|Welche Probleme werden gelöst?
+289|Unkontrollierte Temperatur kann das Produkt schädigen, Feuchte erhöht Kondensat- und Schimmelgefahr, falsche Luftführung trägt Verunreinigungen in saubere Bereiche. Stauwärme um Geräte mindert Komfort und Leistung des Personals.
+290|Die Planung bestimmt die Ursache jedes Problems einzeln. Manche Bereiche brauchen Kühlung, andere Entfeuchtung, manche nur eine richtig platzierte Abluft.
+291|Räume für Lebensmittelvorbereitung und Verpackung, Zerlegung, Back- und Kochbereiche, Reife- und Fermentationsräume, Schalt- und Leitwarten, Ladezonen und Werkstätten verlangen unterschiedliche Konzepte. Selbst in einem Gebäude kann ein Bereich gekühlt werden, während der nächste nur Abluft und saubere Luft braucht.
+292|Ein Zentral- oder Innengerät filtert die Luft, kühlt oder erwärmt sie am Register und verteilt sie per Ventilator über Kanäle oder direkt. Liegt die Registeroberfläche unter dem Taupunkt, wird Feuchte abgeschieden. Kältequelle ist ein Direktverdampfer oder ein Kaltwassersatz.
+293|Frischluft und Druckhaltung
+294|Die Frischluftmenge richtet sich nach Personenzahl, Prozessemissionen und Abluft. In Hygienebereichen kann die saubere Zone im Überdruck gehalten werden, sodass beim Türöffnen Luft von sauber nach weniger sauber strömt.
+295|Zur Anlage gehören Ventilator, Filterstufen, Kühl- und Heizregister, Tropfenabscheider und Ablauf, Misch- und Regelklappen, Kanäle und Auslässe, Wärmerückgewinnung sowie Temperatur-, Feuchte- und Drucksensoren. In Waschbereichen zählt auch die Beständigkeit gegen Reinigungsmittel.
+296|Systemvarianten
+297|Direktverdampfende Kompakt- oder Splitgeräte sind in kleinen, getrennten Räumen schnell montiert. Ein Lüftungsgerät eignet sich, wenn Frischluft, Filterung und Feuchteregelung zusammen nötig sind. Chiller mit Fan-Coils versorgen viele Stellen aus einer Quelle. In stark belegten Kühlräumen verringern Textilschläuche oder beidseitig ausblasende Kühler die Zugluft.
+298|Geschützter Verpackungsförderer und Schleuse in einem gekühlten Lebensmittelbetrieb
+299|Auslegungskriterien
+300|Hohe Luftgeschwindigkeit ist nicht immer gut. Direktes Anblasen offener Ware trocknet sie aus und wirbelt Staub auf; kalte Zugluft stört das Personal. Art und Lage der Auslässe folgen daher dem Aufstellplan.
+301|Häufige Fehler
+302|Geräteauswahl nur nach Fläche, Maschinenwärme und Reinigungsfeuchte nicht berücksichtigt, keine Zuluft für Ablufträume und Auslässe über offener Ware verhindern den Sollzustand. Ohne Zugang zu Filtern und Registern wird die Wartung verschoben und die Leistung sinkt rasch.
+303|Ein großer Teil der Energie entfällt auf Ventilatoren und Frischluftaufbereitung. Bedarfsabhängiger Volumenstrom, Wärmerückgewinnung, freie Kühlung, geringe Kanalverluste und saubere Filter senken den Verbrauch.
+304|Ein eigenes Programm außerhalb der Produktion spart einfach Energie, sofern Feuchte- und Hygienebedingungen nachweislich erhalten bleiben.
+305|Das Projekt umfasst Lastberechnung, Luftmengen sowie Kanal- und Geräteanordnung. Nach der Montage werden Volumenströme und Drücke eingemessen, der Siphon geprüft und die Regelung getestet. Ein laufendes Gerät ohne Messung belegt den Sollzustand nicht.
+306|Filterdruckverlust wird überwacht, Register und Kondensatwanne gereinigt, Riemen oder Motor geprüft, Klappenstellung und Sensoren kontrolliert. Stehendes Wasser begünstigt Keimwachstum und muss regelmäßig geprüft werden.
+307|Kenngrößen im Betrieb
+308|Werden Temperatur, Feuchte, Filterdruck, Druckrichtung, Ablauf und Energieverbrauch regelmäßig erfasst, fallen Probleme vor Beschwerden auf. Sollwerte sind beim Saisonwechsel zu prüfen, damit im Winter nicht gleichzeitig gekühlt und geheizt wird.
+309|Grundriss und Höhe, Prozess, Personenzahl, Maschinenliste, Temperatur- und Feuchtebereich, vorhandene Lüftung und Probleme können beim ersten Termin besprochen werden. Fotos von Kondensat oder Hitzestellen helfen.
+310|Reicht in Industrieräumen ein Splitgerät?
+311|In kleinen, einfachen Räumen möglich. Sind Frischluft, Feuchteregelung, Hygienefilter oder weite Luftverteilung nötig, muss ein passendes System geplant werden.
+312|Warum entsteht Kondensat an der Decke?
+313|Feuchte Luft gibt Wasser ab, wenn sie eine Fläche unter dem Taupunkt berührt. Abhilfe: Feuchtequelle verringern, Fläche dämmen und Luftführung ordnen.
+314|Lassen sich Klima- und Kühlraumanlage verbinden?
+315|Eine gemeinsame Kältezentrale ist möglich; wegen verschiedener Temperaturen, Laufzeiten und Ausfallrisiken muss die Kreistrennung sorgfältig geplant werden.
+316|Braucht die Feuchteregelung ein eigenes Gerät?
+317|Das Kühlregister entfeuchtet teilweise. Soll die Feuchte ohne tiefe Temperatur niedrig sein, kann Nacherwärmung oder ein Entfeuchter nötig werden.
+318|Wann sollten Filter gewechselt werden?
+319|Nicht nach festem Kalender, sondern nach Druckverlust, Sichtprüfung und Hygieneplan. In staubigen Zeiten verkürzt sich das Intervall.
+320|Einfluss auf die Auslegung
+321|Zu erhebende Angaben
+322|Solltemperatur und -feuchte
+323|Kühl- und Entfeuchtungsleistung
+324|Toleranz von Produkt und Prozess
+325|Interne Wärmequellen
+326|Sensible Last
+327|Maschinenleistung, Garen, Beleuchtung, Personen
+328|Wasser- und Dampfverbrauch
+329|Latente Last und Kondensatrisiko
+330|Reinigungshäufigkeit, offene Kessel
+331|Hygienezonen
+332|Druckrichtung und Filterung
+333|Waren- und Personalfluss
+334|Decke und Bauwerk
+335|Kanalführung und Gerätestandort
+336|Grundriss, Schnitt, Tragwerk
+337|Lagerung und
+338|Kühlhäuser mit Raumaufteilung für frische und verarbeitete Ware, Stapelplan, Feuchte- und Temperaturbereichen.
+339|Ein Kühlhaus lagert Ware in einem oder mehreren gedämmten Räumen wochen- oder monatelang bei definierter Temperatur und Feuchte. Anders als beim einzelnen Kühlraum werden Annahme, Vorkühlung, Lagerung und Versand gemeinsam geplant.
+340|Der Erfolg hängt oft von Entscheidungen vor der Technik ab: welches Produkt, wann, wie viel kommt an und wann geht es hinaus.
+341|Lagersysteme
+342|Frisches Obst in Kisten im Kühlhaus
+343|Kühlhausbau und Lagersysteme
+344|Ein Kühlhaus wird nach Sortiment, Ernte- oder Produktionsspitzen, Raumaufteilung und Luftführung geplant. Ablauf und Auswahlkriterien.
+345|Welchen Bedarf deckt das Lager?
+346|Muss die Ernteschwemme sofort verkauft werden, geraten Preis und Qualität unter Druck. Lagerkapazität verteilt den Verkauf über die Zeit. Für Verarbeiter ist sie ein Puffer für Rohstoff und Versand.
+347|Lagerung verbessert die Qualität nicht, sie verlangsamt den Verlust. Beschädigte oder spät gekühlte Ware hält auch im guten Lager nur begrenzt.
+348|Erzeugergemeinschaften, Packbetriebe, Exporteure, Großmärkte, Tiefkühlhändler sowie Molkerei- und Fleischbetriebe nutzen Kühlhäuser in unterschiedlichem Rhythmus. Erzeuger füllen einmal im Jahr und leeren langsam; im Handel zählen täglicher Umschlag und schnelles Laden. Die Planung muss diesem Rhythmus folgen.
+349|Kapazität und Raumplan
+350|Die Gesamtmenge kann statt in einem großen Raum nach Produkt und Einlagerung geteilt werden. Kleine Räume füllen sich schneller, erreichen früher den Sollwert und können leer abgeschaltet werden; dafür steigt die Zahl der Paneele und Türen.
+351|Bruttovolumen ist nicht Nutzkapazität. Gänge, Abstand unter dem Verdampfer, Wandabstand und Staplerverkehr verringern die Netto-Tonnage. Beim Angebotsvergleich nach der Stapelannahme fragen.
+352|Vorbereitung für Wachstum
+353|Ist eine zweite Stufe geplant, können Maschinenraum, Leitungsweg, Schaltschrank und Paneelrichtung darauf ausgelegt werden. Ventile und Anschlüsse werden vorab geplant, damit spätere Räume ohne Betriebsunterbrechung angeschlossen werden. Geringe Mehrkosten ersparen großen Rückbau.
+354|Gedämmte Versandzone mit palettierten Kisten vor Kühlraumtüren
+355|Temperatur, Feuchte und Luftzirkulation
+356|Jedes Produkt hat seinen sicheren Temperaturbereich. Manches Obst und Gemüse leidet bei sehr tiefen Temperaturen unter Kälteschäden, trockene Ware kann bei hoher Feuchte schimmeln. Ein einziger Sollwert für alles ist falsch.
+357|Die Feuchte hängt eng mit Verdampferoberflächentemperatur und Luftmenge zusammen. Ein kleines, sehr kaltes Register entzieht zu viel Wasser und erhöht den Gewichtsverlust. Luft muss zwischen den Kisten strömen; Ware darf nicht an Wand oder Gerät anliegen.
+358|Gebäude und Infrastruktur
+359|Bodentragfähigkeit, Entwässerung, Paneelplan, Deckenraum, Türrichtung, Rampenhöhe, Trafo bzw. Anschlussleistung und Fläche für die Abwärme sind zu Beginn zu prüfen. Spätere Nachbesserungen kosten Zeit und Geld.
+360|Genehmigungen, Lizenzen und Förderbedingungen hängen von Region und Betriebsart ab; aktuelle Auskünfte geben die zuständigen Stellen.
+361|Häufige Investitionsfehler
+362|Die teuersten Fehler: Auslegung nur nach Grundstücksgröße, zu kleine Kälteleistung trotz Erntespitzen, fehlende Rampe und Annahmezone, Stromanschluss zuletzt. Auch ein Aufbau, bei dem eine Störung alle Räume lahmlegt, ist riskant.
+363|Bauablauf
+364|Machbarkeit und Bedarf, Lastberechnung, Planung und Geräteauswahl, Bodenvorbereitung, Paneel- und Türmontage, Kälte- und Elektroarbeiten, Inbetriebnahme und Einweisung folgen nacheinander. Für den Erntetermin werden Lieferzeiten rückwärts geplant.
+365|Energie und Betrieb
+366|Rechtzeitiges Vorkühlen der Räume, möglichst kühl angelieferte Ware, kurz geöffnete Türen und abgeschaltete Leerräume beeinflussen den Verbrauch. In großen Lagern zeigen Zähler und Temperaturprotokolle je Raum Probleme früh.
+367|Rückverfolgbarkeit und Bestand
+368|Ohne Chargennummer, Einlagerdatum und Raumposition bleibt alte Ware hinten. FIFO oder Verfallsdatum beeinflussen auch Regal- und Gangplan. Temperaturprotokolle je Raum zeigen schnell, welche Chargen betroffen sind.
+369|Vor der Saison: Verdampfer und Verflüssiger reinigen, Abtauung und Ablauf testen, Dichtungen, Sensoren und Alarm prüfen. Ein Ausfall bei vollem Lager kostet weit mehr als die Wartung; Ersatzteile und Notfallkontakte vorab festlegen.
+370|Für eine erste Bewertung: Produktliste, Zieltonnage, maximale Tagesanlieferung, Lagerdauer, Grundstücks- oder Gebäudemaße, Stromversorgung und geplanter Eröffnungstermin.
+371|Wie ergeben sich die Kosten eines Kühlhauses?
+372|Anzahl und Größe der Räume, Temperaturbereich, Paneele und Türen, Kälteleistung, Automation, Boden- und Elektroarbeiten. Zahlen ohne diese Angaben sind nicht vergleichbar.
+373|Können verschiedene Früchte in einem Raum lagern?
+374|Möglich, wenn Temperatur, Feuchte und Ethylenempfindlichkeit passen. Sonst drohen Nachreife, Fremdgeruch oder Kälteschäden.
+375|Wann ist eine eigene Vorkühlung nötig?
+376|Kommt Ware warm vom Feld und muss schnell kühlen, sind eigene Leistung und Luftgeschwindigkeit einzuplanen. Das Gerät des Lagerraums reicht dafür oft nicht.
+377|Kann ein bestehendes Gebäude zum Kühlhaus werden?
+378|Paneelräume lassen sich einbauen, wenn Statik, Boden, Feuchte, Höhe und Stromversorgung passen. Das wird bei der Besichtigung geprüft.
+379|Was tun bei Stromausfall?
+380|Kritische Zeit, Empfindlichkeit der Ware und Notstromleistung gemeinsam planen. Geschlossene Türen verlangsamen den Anstieg, sind aber keine Dauerlösung.
+381|Planungspunkt
+382|Zu klärende Frage
+383|Auswirkung
+384|Produktgruppen
+385|Gemeinsam lagerbar?
+386|Raumzahl und Temperaturbereich
+387|Einlagergeschwindigkeit
+388|Wie viel kommt pro Tag?
+389|Verdichter- und Verdampferleistung
+390|Stapelsystem
+391|Palette, Kiste oder Regal?
+392|Nettokapazität und Luftweg
+393|Vorkühlung
+394|Eigener Bereich nötig?
+395|Zeit bis zum Zielwert
+396|Versand
+397|Gibt es Rampe und Pufferzone?
+398|Temperaturkontinuität
+399|CA-Lager mit
+400|Langzeitlagerung in gasdichten Räumen, in denen neben Temperatur und Feuchte auch Sauerstoff und Kohlendioxid geregelt werden.
+401|Die CA-Lagerung verlangsamt die Atmung mancher Früchte und Gemüse, indem im kalten, feuchten Raum auch Sauerstoff, Kohlendioxid und Ethylen geregelt werden. Nötig sind dichter Raum, Gasregelung, genaue Messung und geschultes Personal.
+402|Nicht jedes Produkt und jede Sorte profitiert gleich. Die Entscheidung beginnt mit den Produkteigenschaften und der Zieldauer.
+403|Lagerung (CA)
+404|CA-Lagerung (kontrollierte Atmosphäre)
+405|Bau eines CA-Lagers
+406|Beim CA-Lager werden Raumdichtheit, Gasregelung, Messtechnik und Arbeitsschutz gemeinsam geplant. Eignung und Kriterien.
+407|Wann ist das sinnvoll?
+408|Für Betriebe, die lange lagern und außerhalb der Saison verkaufen und ausreichend homogene Partien bilden können. Für schnell verkaufte Ware oder häufig betretene Räume ist normale Kühllagerung oft besser.
+409|Beim Öffnen geht die Atmosphäre verloren. Die Raumgröße richtet sich daher nach der auf einmal vermarkteten Menge.
+410|Einsatzgebiete
+411|Am bekanntesten ist das Verfahren für Äpfel und Birnen; auch für Kiwi, manches Steinobst und bestimmte Gemüse gibt es erforschte Anwendungen. Ob ein Produkt profitiert, ist sortenweise aus aktuellen Quellen zu prüfen. Überreife, gedrückte oder kranke Partien eignen sich nicht.
+412|Unterschiede zum normalen Kühllager
+413|Ein normales Lager kann tagsüber geöffnet und gelüftet werden. Der CA-Raum wird schnell gefüllt, geschlossen und bis zum Verkauf nicht geöffnet; kontrolliert wird über Proben durch ein Fenster. Dafür sind Dichtheit, Gaserzeugung, Messung, Sicherheit und mehr Disziplin nötig.
+414|Der Raum wird gefüllt, gekühlt und geschlossen. Sauerstoff wird durch Stickstoff oder die Atmung gesenkt; überschüssiges CO2 entfernt ein Adsorber. Bei Bedarf wird Ethylen abgebaut. Ein Analysator entnimmt regelmäßig Proben und die Regelung steuert Ventile und Geräte.
+415|Die Gaswerte hängen von Produkt, Sorte, Reife, Anbau und Lagerdauer ab. Werte aus anderen Anlagen dürfen ohne aktuelle Forschung und Beratung nicht übernommen werden.
+416|Hauptteile: gasdichte Paneelhülle und Tür, Sichtfenster, Druckausgleichsventil und Atemsack, Stickstoffgenerator, CO2-Adsorber, Gasanalysator, Probeleitungen, Kälte- und Befeuchtungsanlage.
+417|Belüftete Apfelkisten für das CA-Lager
+418|Raumzahl und -volumen, Sorten, Befülldauer, Absenkzeit, Dichtheitskriterium, Analysatorkapazität und spätere Räume werden gemeinsam festgelegt. Der Verdampfer darf die Ware nicht austrocknen und muss lange stabil kühlen.
+419|Befüllplan
+420|Ware ähnlicher Reife und Herkunft in einem Raum verbessert das Ergebnis. Dauert die Ernte mehrere Tage, sollten Raumzahl und -größe so gewählt werden, dass frühe Ware nicht lange offen wartet. Kisten müssen Luft durchlassen und Proben ermöglichen.
+421|Arbeitssicherheit
+422|Ein sauerstoffarmer Raum ist lebensgefährlich, und die Gefahr ist weder riech- noch sichtbar. Geschlossene CA-Räume nicht betreten; Türen brauchen Warnungen und Verriegelung; Zutritt nur nach Lüften und Sauerstoffmessung nach Verfahren.
+423|Selbst das Hineinbeugen durch das Probefenster ist riskant. Tragbares Gaswarngerät, schriftlicher Notfallplan und Schulung gehören zum Projekt.
+424|Paneelstöße, Ecken sowie Rohr- und Kabeldurchführungen werden gasdicht ausgeführt. Die Anlage läuft an, der Raum besteht den Dichtheitstest, der Analysator wird kalibriert und die Gasregelung erprobt. Ergebnisse werden dokumentiert und vor der Ernte wiederholt.
+425|Ein undichter Raum belastet die Stickstoffanlage. Regelmäßige Dichtheitsprüfung, schnelles geplantes Befüllen, Verdampferwartung und Abtrennen leerer Räume beeinflussen die Betriebskosten.
+426|Hauptursachen für Verluste: Dichtheit nur bei Erstmontage prüfen, unkalibrierter Analysator, verschiedene Sorten mit gleichen Werten und unregelmäßige Nutzung des Fensters. Ein trockenes oder gefrorenes Druckausgleichsventil kann Paneele und Tür beschädigen.
+427|Außerhalb der Saison Stöße, Dichtungen, Ventile, Probeleitungen, Sensoren und Filter prüfen. Ohne Kalibriernachweis kann das Vertrauen in Anzeigewerte zu Verlusten führen.
+428|Produkt- und Sortenliste, Jahresmenge, Verkaufszeiträume, vorhandene Kühlräume, Stromversorgung und Flächenmaße bilden die Basis der ersten Bewertung.
+429|Kann ein Kühlraum zum CA-Raum werden?
+430|Möglich, wenn Paneele, Stöße, Boden, Tür und Durchführungen die Dichtheitsprüfung bestehen. Druckausgleich und Sicherheitstechnik sind zwingend.
+431|Ist CA für jede Apfelsorte gleich?
+432|Nein. Gas- und Temperaturwerte hängen von Sorte, Reife und Dauer ab; falsche Werte können physiologische Schäden verursachen.
+433|Darf der Raum während der Lagerung betreten werden?
+434|Bei geschlossener Atmosphäre nicht. Ist Zutritt nötig, lüften, Sauerstoff messen und das schriftliche Verfahren befolgen.
+435|Ersetzt die Gasregelung die Kühlung?
+436|Nein. Sie ergänzt richtige Temperatur und Feuchte.
+437|Ist es für kleine Betriebe geeignet?
+438|Das hängt von Partiegröße, Warenwert, Verkaufsplan und technischer Kompetenz ab. Die Wirtschaftlichkeit sollte mit normaler Kühllagerung verglichen werden.
+439|Komponente
+440|Aufgabe
+441|Kontrolle im Betrieb
+442|Dichter Raum und Tür
+443|Atmosphäre halten
+444|Dichtheitsprüfung vor Befüllung
+445|Druckausgleich
+446|Paneele und Tür schützen
+447|Wasserstand und Verstopfung
+448|Stickstoffanlage
+449|Sauerstoff senken
+450|Reinheit und Durchfluss
+451|CO2-Adsorber
+452|Überschüssiges CO2 entfernen
+453|Regeneration und Filterzustand
+454|Analysator
+455|Gaswerte messen
+456|Regelmäßige Kalibrierung
+457|Schockfrostung und
+458|Schockfrost- und Schnellkühllösungen, ausgelegt nach Chargenlast und Verpackung, um den Produktkern in der geplanten Zeit abzukühlen.
+459|Schockfrosten senkt die Produkttemperatur mit hoher Luftgeschwindigkeit oder Kontakt in kurzer, definierter Zeit auf Gefrierniveau. Schnellkühlen bringt Ware ohne Gefrieren rasch auf sichere Lagertemperatur. Die Technik ähnelt sich, Leistung und Einstellungen nicht.
+460|Maßstab ist nicht die Raumluft, sondern dass der am langsamsten kühlende Punkt in der geforderten Zeit den Zielwert erreicht.
+461|Schnellkühlung
+462|Schockfrosten und Schnellkühlen
+463|Schockfrostanlagen und Schnellkühlung
+464|Eine Schockfrostanlage wird nach Eingangstemperatur, Chargenmenge, Zeit und Verpackung ausgelegt. Raum, Tunnel und Schnellkühler im Vergleich.
+465|Warum ist eine eigene Anlage nötig?
+466|Ein Lagerraum hält kalte Ware kalt. Eine große warme oder ungefrorene Charge kühlt darin langsam und erwärmt die übrige Ware.
+467|Langsames Gefrieren bildet größere Eiskristalle und erhöht den Auftauverlust. Schnellkühlen verkürzt die Zeit im kritischen Temperaturbereich.
+468|Fleisch, Geflügel, Fisch, Backwaren und Fertiggerichte, Obst und Gemüse, Tiefkühldesserts und Milchprodukte sind typische Anwendungen. In der Großküche ist das Schnellkühlen gegarter Speisen eine eigene Hygieneanforderung. Wegen unterschiedlicher Produkte werden Zeiten durch Versuche geprüft.
+469|Schockräume nehmen Wagen- oder Palettenchargen auf. Tunnel fördern die Ware kontinuierlich oder taktweise. Plattenfroster entziehen Wärme per Kontakt aus gleichförmigen Packungen. Schnellkühlschränke eignen sich für kleine Chargen.
+470|Hordenwagen mit Abstand am Eingang eines Schockfrosters
+471|Angaben für die Leistungsberechnung
+472|Produktart und Wassergehalt, Eingangs- und Zielkerntemperatur, Chargenmenge, Stück- oder Packungsdicke, Verpackung, Zielzeit und Chargen pro Tag. Beim Gefrieren muss die Erstarrungswärme abgeführt werden – weit mehr als beim Kühlen.
+473|Beim Einbringen ist die Last am höchsten und sinkt dann. Verdichter und Verdampfer werden nach dieser Anfangslast und Zeit gewählt, nicht nach dem Tagesmittel.
+474|Wenn mehr Leistung nötig ist
+475|Mehr Chargen sind mit Abtau- und Entladezeiten oft nicht möglich. Dünnere Portionen, Vorkühlung oder bessere Beladung sollten vor neuen Geräten geprüft und per Kerntemperatur belegt werden.
+476|Luftführung und Aufstellung
+477|Viel Luft allein genügt nicht. Strömt sie um den Stapel statt hindurch, gefriert die Mitte spät. Leitvorhänge, Wagenstellung, Hordenabstand und Ventilatorlage werden gemeinsam geplant.
+478|Schnelle Luft auf offener Ware trocknet die Oberfläche. Verpackungszeitpunkt, Qualität und Kühlzeit gemeinsam betrachten.
+479|Zeit nur nach Raumtemperatur bestimmen, Horden ohne Abstand stapeln, unterschiedliche Dicken mischen und während der Produktion abtauen verhindern das Ergebnis. Zusatzventilatoren im Lagerraum verlängern die Zeit und überlasten den Verdichter.
+480|Montage, Abtauung und Tür
+481|Im Minusbereich sind Bodendämmung und Frostschutz, beheizter Türrahmen, Druckausgleich und gute Entwässerung nötig. Die Abtauung richtet sich nach den Chargen und wird in den Produktionsplan eingebaut.
+482|Für Arbeiten bei laufenden Ventilatoren sind Schutzkleidung und eine von innen zu öffnende Tür vorzusehen.
+483|Anbindung an das Lager
+484|Schockgefrostete Ware sollte ohne Zwischenlagerung in warmen Fluren ins Tiefkühllager. Die Lage von Schockraum, Lager und Versandtor beeinflusst Qualität und Energie. Das Lager muss die Tagesmenge aufnehmen.
+485|Nachweis und Dokumentation
+486|Bei der Inbetriebnahme wird mit echter Ware und Volllast getestet und die Kerntemperatur an mehreren Stellen gemessen. Schriftlich festgelegte Zeit, Beladung und Einstellungen sichern Wiederholbarkeit und gehören zum HACCP-Plan.
+487|Energie und Wartung
+488|Nicht zu warm eingebrachte Ware, volle gleichmäßige Beladung, schnell geschlossene Tür und sauberer Verdampfer verbessern Zeit und Verbrauch. Gewartet werden Ventilatoren, Abtauung, Ablaufheizung, Dichtung, Sensoren und Drücke.
+489|Bitte mitteilen: Produktliste, Stückmaße, Verpackung, Eingangs- und Zieltemperatur, Chargenmenge, Zielzeit, Chargen pro Tag, Fläche und Stromleistung.
+490|Was unterscheidet Schockfroster und Tiefkühlraum?
+491|Der Tiefkühlraum lagert bereits gefrorene Ware. Der Schockfroster bietet viel höhere Spitzenleistung und Luftbewegung zum schnellen Gefrieren.
+492|Was beeinflusst die Gefrierzeit am meisten?
+493|Dicke und Verpackung, Luftgeschwindigkeit, Lufttemperatur und Beladung. Mit der Dicke steigt die Zeit deutlich.
+494|Darf heiß Gegartes direkt hinein?
+495|Wenn die Anlage dafür ausgelegt ist. Dampflast, Hygieneplan und Abtauung sind zu berücksichtigen.
+496|Ändert eine halbe Beladung das Ergebnis?
+497|Die Luft kann durch Leerräume kurzschließen. Für Teilladungen sind Anordnung und Leitbleche festzulegen.
+498|Wie wird die Kerntemperatur überwacht?
+499|Mit einem Fühler am dicksten, am langsamsten kühlenden Punkt. Der Raumfühler ersetzt ihn nicht.
+500|Verfahren
+501|Geeigneter Einsatz
+502|Zu beachten
+503|Schockraum
+504|Wechselnde Ware, Wagenchargen
+505|Luft muss alle Seiten erreichen
+506|Tunnel
+507|Kontinuierliche Produktion
+508|Bandgeschwindigkeit und Dicke
+509|Plattenfroster
+510|Gleichförmige Blöcke und Packungen
+511|Kontaktfläche und Druck
+512|Schnellkühler
+513|Gegarte Speisen, kleine Chargen
+514|Kerntemperaturfühler
+515|Planung, Technik
+516|Kälteprojekte mit schriftlich festgelegtem Umfang, Zuständigkeiten und Abnahmekriterien – von der Besichtigung bis zur Inbetriebnahme.
+517|Ein schlüsselfertiges Kälteprojekt führt Bedarfsanalyse, Berechnung und Planung, Lieferung, Montage, Test und Übergabe in einem schriftlichen Umfang aus. Ziel ist nicht nur der Einbau, sondern das Erreichen der festgelegten Produkt- und Betriebsbedingungen.
+518|Ein klarer Umfang zu Beginn verhindert die Frage „Wessen Aufgabe ist das?“ während der Montage.
+519|und Komplettmontage
+520|Schlüsselfertiges Kälteprojekt und Montage
+521|Besichtigung, Lastberechnung, Auswahl, Montage, Test und Übergabe nach schriftlichem Umfang. So läuft ein schlüsselfertiges Kälteprojekt ab.
+522|Wann braucht es ein Projekt?
+523|Neubau, ein zusätzlicher Raum, geändertes Sortiment oder Volumen sowie die Erneuerung einer störanfälligen, verbrauchsintensiven Anlage.
+524|Auch kleine Änderungen können Schaltschrank, Abwärmefläche oder den Betriebspunkt des Verdichters betreffen.
+525|Ablaufschritte
+526|Jeder Schritt hat ein Ergebnis; erst nach Freigabe geht es weiter – das spart Nacharbeit.
+527|1. Aufnahme und Datenerhebung
+528|Produkte, Zieltemperaturen, Tagesfluss, Gebäude, Boden, Strom und Wasser, Aufstellfläche und Betriebszeiten werden festgelegt. Fehlende Daten werden als Annahme dokumentiert.
+529|2. Berechnung und Planung
+530|Für jeden Raum wird die Wärmelast berechnet, das System gewählt und Aufstell- und Fließplan erstellt. Waren-, Personal- und Abfallfluss werden hygienisch geprüft.
+531|3. Angebot und Umfang
+532|Geräteliste, Paneel- und Türdaten, Automation, enthaltene und ausgeschlossene Leistungen, Lieferzeit, Zahlung und Lieferbedingungen werden klar benannt.
+533|4. Ausführung
+534|Paneele, Geräte, Rohre, Entwässerung und Elektrik werden in Abstimmung mit Bau und Boden montiert. Änderungen werden protokolliert und freigegeben.
+535|5. Test, Inbetriebnahme und Übergabe
+536|Druckprüfung, Evakuieren, Füllung, Einstellungen, Sicherheitstests und Temperaturüberwachung werden abgeschlossen. Pläne, Sollwerte sowie Bedien- und Wartungsunterlagen werden übergeben.
+537|Zeichnungen und Freigaben
+538|Aufstell- und Paneelplan, Gerätepositionen, Leitungs- und Ablaufwege sowie Strombedarf werden vor Baubeginn freigegeben. Spätere Änderungen wirken auf Material und Zeit. Abweichende Maße führen zu neuen Plänen.
+539|Terminplan und Beschaffung
+540|Paneele, Verdichter, Verdampfer und Sondertüren haben unterschiedliche Lieferzeiten. Der Plan wird von der längsten Lieferzeit und dem Eröffnungs- oder Erntetermin rückwärts aufgebaut, inklusive Estrich, Netzanschluss und Tests.
+541|Techniker prüft die Bedingungen bei der Inbetriebnahme eines Kühlhauses
+542|Angebote vergleichen
+543|Der niedrigste Preis ist ohne gleiche Auslegungsbedingungen nicht der wirtschaftlichste. Energieverbrauch und Servicezugang mitbewerten.
+544|Oft übersehene Punkte
+545|Verbleib der Verflüssigerwärme, frostfreier Abtauablauf, Anfahrschutz, Stromausfall, Feuchte und Eis an Türen, Serviceraum und Reserve gehören in die Planung.
+546|Welche Gewerke sind beteiligt?
+547|Eine Kälteanlage ist nicht nur Mechanik: Bau für Boden und Stahl, Elektro für Schrank und Einspeisung, Sanitär für Abläufe, Betriebsleitung für den Warenfluss. Ohne Termine und Verantwortliche wartet das Montageteam.
+548|Risiken früh erkennen
+549|Zu wenig Anschlussleistung, schwacher Boden, enge Zufahrt, Geräte nahe Nachbarn und Genehmigungen sind häufige Risiken. Eine Checkliste bei der Besichtigung macht das Angebot verlässlicher.
+550|Energiekonzept
+551|Energieeffizienz ist kein Zubehör. Richtige Aufteilung, Dämmung, Stufung nach Last, gut belüfteter Verflüssiger, abgestimmte Abtauung und Messpunkte gehören ins Projekt. Zähler je Raum erleichtern Entscheidungen.
+552|Nach der Übergabe
+553|Wartungsplan, kritische Ersatzteile, Alarmmeldungen und Notfallkontakte werden zur Übergabe geklärt. Eine Prüfung beim ersten Saisonwechsel zeigt Abweichungen von den Annahmen.
+554|Was braucht es zum Start?
+555|Kurze Bedarfsbeschreibung, geschätzte Leistung, Maße oder Plan, Ort und Zieltermin genügen. Unterlagen können im ausführlichen Formular angehängt werden.
+556|Gehören Bauarbeiten zum schlüsselfertigen Umfang?
+557|Je nach Projekt. Wer Bodenplatte, Dach, Stromzuleitung oder Entwässerung übernimmt, steht einzeln im Angebot.
+558|Gibt es ein Angebot ohne Besichtigung?
+559|Eine Vorbewertung mit ungefährem Umfang ist möglich. Ein verbindliches Angebot braucht geprüfte Vor-Ort-Bedingungen.
+560|Was passiert bei Änderungen im Projekt?
+561|Lastberechnung und Auswahl werden erneut geprüft; Termin- und Preisfolgen schriftlich freigegeben.
+562|Welche Unterlagen gehören zur Übergabe?
+563|Aufstell- und Fließplan, Elektroplan, Gerätedaten, Sollwerte, Inbetriebnahmemessungen, Wartungsanleitung und Garantiebedingungen.
+564|Steht die Produktion bei einer Modernisierung still?
+565|Etappen oder Provisorien sind möglich; die Unterbrechung wird bei der Besichtigung nach Risiko und Anlage bewertet.
+566|Prüfpunkt
+567|Was im Angebot stehen sollte
+568|Risiko bei Fehlen
+569|Auslegungsbedingungen
+570|Produkt, Menge, Eingangs- und Zieltemperatur, Außenluft
+571|Angebote mit verschiedenen Annahmen
+572|Geräte
+573|Marke, Modell und Leistung bei Auslegung
+574|Nicht vergleichbare Leistungswerte
+575|Hülle
+576|Paneeldicke, Türtyp, Bodendetail
+577|Wärmeverlust und Kondensat
+578|Ausgeschlossene Leistungen
+579|Bau, Elektro, Kran, Genehmigungen
+580|Überraschungskosten
+581|Abnahme und Service
+582|Testverfahren, Unterlagen, Servicebedingungen
+583|Streit bei der Übergabe
+584|Kältegeräte sind der Grundbaustein von Kühllagerung und Industriekühlung. Die richtige Wahl ist entscheidend für Lebensmittelsicherheit, längere Haltbarkeit und optimale Prozessleistung.
+585|Kältegeräte spielen in vielen Branchen eine zentrale Rolle:
+586|Lebensmittel- und Getränkeindustrie: Lagerung und Transport empfindlicher Ware wie Obst, Gemüse, Fleisch und Milchprodukte.
+587|Pharma und Medizin: Bedingungen zur Stabilität von Arzneimitteln, Impfstoffen und Medizinprodukten.
+588|Logistik und Distribution: frische und sichere Lieferung an den Verbraucher.
+589|Industrielle Produktion: Temperaturregelung in Fertigungslinien.
+590|Eigenschaften der Kältegeräte
+591|Hohe Energieeffizienz: moderne Geräte maximieren die Einsparung.
+592|Umweltfreundliche Kältemittel: ozonschonend und mit minimaler Umweltwirkung.
+593|Breites Leistungsangebot: vom kleinen Gewerbelager bis zur großen Industrieanlage.
+594|Präzise Temperaturregelung: schützt die Produktqualität.
+595|Vorteile der Kältegeräte
+596|Qualitätserhalt: verhindert Verderb von Lebensmitteln, Arzneimitteln und empfindlicher Ware.
+597|Niedrige Betriebskosten: Effizienz senkt langfristig den Aufwand.
+598|Lange Lebensdauer: robuste Bauweise und hochwertige Materialien.
+599|Einfache Wartung und Ersatzteile: ein Vorteil für jeden Betrieb.
+600|Kristal Group bietet innovative und zuverlässige Lösungen für die Branche. Unsere Produkte:

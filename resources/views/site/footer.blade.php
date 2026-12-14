@@ -2,7 +2,7 @@
     <div class="container footer-grid">
         <div class="footer-brand">
             <a class="brand" href="{{ $site->link('/') }}">@include('site.brand-image', ['position' => 'footer'])</a>
-            <p>{{ $site->setting('company') }}</p>
+            <p><bdi>{{ $site->setting('company') }}</bdi></p>
             <p>{{ $site->setting('description') }}</p>
             @include('site.social-links', ['class' => 'footer-social'])
         </div>
@@ -25,7 +25,7 @@
             @if($address = $site->setting('address')) <p><x-site-icon name="map-pin" />{{ $address }}</p> @endif
             @foreach(['phone', 'mobile'] as $field)
                 @if($number = $site->setting($field))
-                    <a href="tel:{{ $site->telephone($number) }}"><x-site-icon name="phone" />{{ $number }}</a>
+                    <a href="tel:{{ $site->telephone($number) }}"><x-site-icon name="phone" /><bdi>{{ $number }}</bdi></a>
                 @endif
             @endforeach
             @if($email = $site->setting('email')) <a href="mailto:{{ $email }}"><x-site-icon name="mail" />{{ $email }}</a> @endif

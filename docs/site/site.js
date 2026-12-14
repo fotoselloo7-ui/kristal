@@ -315,7 +315,8 @@ for (const box of document.querySelectorAll('[data-reviews]')) {
         tr:['Ana Sayfa','Hizmetler','Ürünler','Blog','Teklif Al','Hızlı gezinme'],
         en:['Home','Services','Products','Blog','Get a quote','Quick navigation'],
         de:['Start','Leistungen','Produkte','Blog','Angebot','Schnellnavigation'],
-        ru:['Главная','Услуги','Продукция','Блог','Запрос','Быстрая навигация']
+        ru:['Главная','Услуги','Продукция','Блог','Запрос','Быстрая навигация'],
+        ar:['الرئيسية','الخدمات','المنتجات','المدونة','عرض سعر','تنقل سريع']
     })[locale];
     // Live links are emitted by Blade only when published in the current language.
     // The static Turkish preview uses the existing relative menu URLs.

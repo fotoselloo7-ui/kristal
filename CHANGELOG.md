@@ -2,6 +2,7 @@
 
 ## 1.0.0 · 10 Aralık 2026
 
+- İngilizce, Almanca, Rusça ve Arapça dilleri: menü, ana sayfa, hizmet, ürün, uygulama ve kurumsal sayfalar; Arapça sağdan sola; `kristal:translate` komutu (14 Aralık 2026).
 - Telefonda küçük menü düğmesi ve açılış animasyonu; hizmet kartları yan yana iki, her başlık iki satır (14 Aralık 2026).
 - Telefonda "Bu sayfada" listesi alt alta düzenli satırlar (14 Aralık 2026).
 - Telefonda üst şeride sağa hizalı e-posta adresi (14 Aralık 2026).

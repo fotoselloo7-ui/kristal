@@ -5,7 +5,7 @@
         <div class="location-grid">
             <div class="page-panel location-info">
                 <h3>{{ $site->setting('title', 'Kristal Group') }}</h3>
-                @if($company = $site->setting('company'))<p>{{ $company }}</p>@endif
+                @if($company = $site->setting('company'))<p><bdi>{{ $company }}</bdi></p>@endif
                 @include('site.contact-links')
             </div>
             @include('site.map', ['mapOnly' => true])

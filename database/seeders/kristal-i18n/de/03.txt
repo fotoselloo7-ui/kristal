@@ -1,0 +1,200 @@
+601|Nach hohen Qualitätsstandards gefertigt: Wir verwenden erstklassige Materialien.
+602|Anpassbare Ausführungen: Wir entwickeln Lösungen für Ihren Betrieb.
+603|Technischer Support rund um die Uhr: Unser Serviceteam ist da, wenn Sie es brauchen.
+604|Kontaktieren Sie uns, um mehr über Kältegeräte zu erfahren oder passende Lösungen für Ihren Bedarf zu entdecken!
+605|(Verflüssiger & Verdampfer)
+606|Kälteaggregate (Verflüssiger & Verdampfer)
+607|Auswahl und Arten industrieller Kälteaggregate
+608|Ein Aggregat wird nach Leistung, Verdampfungs- und Umgebungstemperatur, Kältemittel, Schall und Aufstellung gewählt. Typen, Checkliste und Wartung.
+609|Wofür wird es eingesetzt?
+610|Es erzeugt Kälte für Kühlräume, Lager, Verarbeitungsbereiche und Prozesslinien. Für kleine Volumen dienen anschlussfertige Geräte mit einem Verdichter, für große oder mehrräumige Anlagen Verbundsätze mit mehreren Verdichtern.
+611|Obst- und Gemüselagerung, Fleisch- und Molkereilager, Tiefkühlräume, Logistiklager sowie Kühlräume in Küchen und Märkten sind die häufigsten Anwendungen. Da Temperatur und Tageslast verschieden sind, passt nicht jedes Modell überall.
+612|Funktionsprinzip
+613|Im Verdampfer nimmt das verdampfende Kältemittel Wärme aus der Raumluft auf. Der Verdichter bringt den Dampf auf hohen Druck, der Verflüssiger gibt die Wärme nach außen ab, und das Expansionsventil führt die Flüssigkeit dosiert zurück. Passt ein Bauteil nicht, begrenzt es die Leistung des ganzen Kreislaufs.
+614|Luftgekühlte Verflüssiger auf dem Dach mit freiem Luftweg
+615|Aggregattypen
+616|Offene Aggregate auf Rahmen sind gut zugänglich, aber wenig geschützt und brauchen einen geschützten Platz. Gehäuseaggregate schützen zusätzlich vor Wetter und Schall. Stopfersysteme (Monoblock) vereinen alles in einem Gehäuse, werden in die Paneelwand montiert und sind für kleine Räume praktisch. Verbundanlagen versorgen mehrere Verdampfer mit gemeinsamen Verdichtern.
+617|Ein Verdichter oder mehrere?
+618|Ein Aggregat mit einem Verdichter ist einfach und günstig, bei Ausfall bleibt der Raum aber ungekühlt. Zwei oder mehr Verdichter ermöglichen Stufenbetrieb und Teilleistung im Störfall. Bei kritischer Ware sind auch zwei kleine getrennte Aggregate eine Option. Entscheidend sind Warenwert, zulässiger Ausfall und Anfahrtszeit des Service.
+619|Auswahlkriterien
+620|Technische Werte hängen von Modell und Projekt ab. Diese Seite nennt keine festen Leistungswerte; Herstellerdaten mit Auswahlbedingungen werden beim Angebot vorgelegt.
+621|Häufige Auswahlfehler
+622|Am häufigsten: Vergleich nur nach PS, zu niedrig angenommene Sommertemperatur, ein nicht passender Verdampfer, nicht berücksichtigte lange Leitungen und die Weiterverwendung von Teilen für ein altes Kältemittel. Gleiche Leistungsangaben können unter anderen Bedingungen gemessen sein – Auswahlbedingungen schriftlich verlangen.
+623|Gemeinsam zu planende Teile
+624|Expansionsventil, Sammler, Magnetventil, Schauglas, Druckschalter, Schaltschrank und Raumthermostat bestimmen das Verhalten der Anlage. Nur den Verdichter zu tauschen beseitigt die Ursache oft nicht.
+625|Regel- und Schutztechnik
+626|Ein einfacher Thermostat scheint für kleine Räume zu reichen, doch eine Störung wird dann oft erst bemerkt, wenn die Ware warm ist. Ein digitaler Regler steuert Abtauung, Ventilatorverzögerung und Alarmgrenzen. Hoch- und Niederdruckschalter, Motorschutz, Phasenfolgerelais, Kurbelwannenheizung und Ölschutz beeinflussen die Lebensdauer. Fernmeldung bei der Reglerwahl angeben.
+627|Montage
+628|Das Aggregat steht auf einem festen, schwingungsdämpfenden Untergrund mit Luftzufuhr und Servicezugang. Leitungslänge und Höhenunterschied beeinflussen die Ölrückführung. Elektroschutz, Phasenfolge, Ablauf und Sicherheitspressostate werden vor Inbetriebnahme geprüft.
+629|Verflüssigerreinigung, Ölstand, Druck- und Temperaturmessung, Ventilatoren und Schütze, Filtertrockner und Dichtheit sind die Basis der Wartung. Längere Laufzeiten, häufige Alarme oder ungleiche Vereisung sofort prüfen.
+630|Unterlagen zum Angebot
+631|Modell von Aggregat und Verdichter, Kälteleistung und Leistungsaufnahme bei Auswahlbedingungen, Kältemittel, Schaltplan, Maße sowie Betriebs- und Wartungsanleitung des Herstellers. Eine Garantie mit Dauer, Umfang und Wartungsbedingung schriftlich verlangen.
+632|Was unterscheidet Aggregat und Monoblock?
+633|Beim Splitsystem stehen Verdichter und Verflüssiger außen, der Verdampfer innen, verbunden durch Leitungen. Beim Monoblock ist der gesamte Kreislauf in einem werkseitig geschlossenen Gehäuse.
+634|Ist ein größeres Aggregat die sichere Wahl?
+635|Nicht immer. Ein überdimensioniertes Aggregat taktet häufig, senkt die Feuchte unnötig und verteuert die Investition.
+636|Reicht ein Tausch eins zu eins?
+637|Nicht, wenn sich Ware, Leistungsbedarf oder Kältemittelbedingungen geändert haben. Vorher Last und Leitungen prüfen.
+638|Kann das Aggregat aufs Dach?
+639|Ja, wenn Statik, Wind, Sonne, Servicezugang und Leitungsweg passen. Das wird bei der Besichtigung bewertet.
+640|Welche Angaben braucht ein Angebot mindestens?
+641|Raummaß oder Volumen, Produktart, Zieltemperatur, tägliche Einlagerung und Aufstellort.
+642|Warum entscheidend
+643|Benötigte Angabe für das Angebot
+644|Erreicht den Sollwert auch an starken Tagen
+645|Lastberechnung oder Waren- und Raumdaten
+646|Verdampfungstemperatur
+647|Die Leistung hängt davon ab
+648|Raumtemperatur und gewünschte Feuchte
+649|Umgebungstemperatur
+650|Bestimmt die Verflüssigerleistung
+651|Aufstellort und Belüftung
+652|Kompatibilität, Vorschriften und Service
+653|Bestandsanlage und Präferenz
+654|Stromversorgung
+655|Anlaufstrom und Schutz
+656|Phasen, Leistung und Verteilung
+657|Schall und Aufstellung
+658|Genehmigung und Nachbarschaft
+659|Flächenmaße, nahe Gebäude
+660|Verdampfer
+661|Luftkühlerauswahl passend zu Raumtemperatur, Feuchte, Ware und Aufbau, mit Abtaulösung und Ablaufplan.
+662|Der Verdampfer ist der Lamellen-Wärmetauscher mit Ventilator im Kühlraum, in dem das Kältemittel verdampft und der Luft Wärme entzieht. Er bestimmt Temperatur, Feuchte und Luftbewegung und damit direkt die Warenqualität.
+663|(Luftkühler)
+664|Verdampfer (Luftkühler)
+665|Auswahl von Kühlraumverdampfern (Luftkühler)
+666|Leistung, Temperaturdifferenz, Luftmenge, Lamellenabstand und Abtauart richten sich nach der Ware. Sehen Sie die Auswahltabelle.
+667|Wie funktioniert er?
+668|Der Ventilator führt die Raumluft durch das Register. Die kältere Oberfläche gibt Wärme an das Kältemittel weiter, ein Teil der Feuchte bleibt als Wasser oder Eis. Unter null verengt Eis den Luftweg, daher ist regelmäßiges Abtauen nötig.
+669|Bauformen
+670|Deckenluftkühler in Würfelform eignen sich für hohe Regalräume, zweiseitig ausblasende Flachkühler für niedrige Vorbereitungsräume, Weitwurfmodelle für lange Lager und Spezialgeräte mit starken Ventilatoren für Schockräume.
+671|Obst- und Gemüselager brauchen großflächige, feuchteschonende Modelle, Fleischräume hygienische, leicht zu öffnende Gehäuse, Tiefkühllager starke Abtauung und weite Lamellen, Verarbeitungsräume langsame zweiseitige Ausblasung, Schockräume Hochdruckventilatoren. Gleiche Leistung heißt nicht gleiches Gerät.
+672|Temperaturdifferenz und Feuchte
+673|Je größer die Differenz zwischen Raumluft und Verdampfungstemperatur, desto kleiner kann das Gerät sein, desto mehr Wasser entzieht es aber. Für frisches Obst, Gemüse und unverpackte Ware begrenzen großflächige Kühler mit kleiner Differenz den Gewichtsverlust.
+674|Einfluss der Luftgeschwindigkeit
+675|Hohe Geschwindigkeit kühlt schneller, trocknet offene Ware aber stärker. Im Lager ist eine ruhige Zirkulation bis in jede Ecke das Ziel, beim Schockfrosten wird bewusst erhöht. Eine Drehzahlregelung senkt nach dem Abkühlen Tempo und Verbrauch.
+676|Ventilatorverdampfer an der Kühlraumdecke mit gedämmter Leitung
+677|Lamellenabstand und Abtauung
+678|In feuchten Minusräumen vereisen enge Lamellen schnell, daher wird weiter gewählt. In sauberen Plusräumen bieten enge Lamellen mehr Fläche. Abgetaut wird mit Luft, elektrisch, mit Heißgas oder Wasser, je nach Temperatur und System.
+679|Leistung, Lamellenabstand, Ventilatorzahl und Maße hängen vom Modell ab; genaue Werte mit Auswahlbedingungen beim Angebot.
+680|Aufstellung und Ablauf
+681|Die Luft soll nicht direkt auf die Tür gerichtet oder durch Ware blockiert werden; hinten Ansaugraum lassen. Die Ablaufleitung mit Gefälle verlegen, im Tiefkühlraum beheizen und außen mit Siphon versehen – sonst vereist die Wanne und es tropft.
+682|Expansionsventil und Verteiler
+683|Die volle Fläche wird nur bei gleichmäßiger Verteilung und richtig eingestelltem Ventil genutzt. Ein zu kleines Ventil unterversorgt das Register, ein zu großes oder falsch eingestelltes kann Flüssigkeit zum Verdichter leiten. Ein elektronisches Ventil regelt bei wechselnder Last stabiler.
+684|Geprüft werden Lamellen, Ventilatoren und Gitter, Abtauheizung, Fühlerlage, Ablauf und Ventileinstellung. Eis nur an einem Teil des Registers kann auf Verteilungs- oder Füllmengenprobleme hinweisen.
+685|Häufige Probleme: nur die Leistung betrachten und die Wurfweite ignorieren, zu oft abtauen, Ablauf nicht beheizen und Regale bis auf Gerätehöhe bauen.
+686|Anzufragen: Leistung bei Auswahlbedingungen, Luftmenge und Wurfweite, Lamellenabstand, Abtauleistung, Maße und Gewicht, Elektroanschluss und Gehäusematerial; im Lebensmittelbereich auch Reinigbarkeit und Oberfläche.
+687|Warum vereist der Verdampfer ständig?
+688|Mögliche Ursachen: zu wenig Abtauung, defekte Heizung oder Fühler, offene Tür, Ventilatorausfall oder zu wenig Kältemittel.
+689|Steigt die Raumtemperatur beim Abtauen?
+690|Kurzzeitig möglich. Richtige Dauer und ein Abtauende-Fühler begrenzen das.
+691|Was verringert das Austrocknen der Ware?
+692|Großflächiger Kühler mit kleiner Temperaturdifferenz, passende Luftgeschwindigkeit und bei Bedarf Befeuchtung.
+693|Ein großes oder zwei kleine Geräte?
+694|Zwei Geräte verbessern die Luftverteilung und bieten Reserve; Anschlüsse und Regelung nehmen zu.
+695|Welche Angaben braucht das Angebot?
+696|Raummaße, Temperatur, Ware, Einlagermenge, Türnutzung und vorhandenes Aggregat.
+697|Leistung und Temperaturdifferenz
+698|Lastberechnung, Produktart
+699|Wurfweite
+700|Die hinterste Ecke muss kühlen
+701|Raumlänge, Regalhöhe
+702|Lamellenabstand
+703|Vereisungsdauer
+704|Raumtemperatur, Türnutzung
+705|Abtauart
+706|Energie und Dauer
+707|Betriebsprogramm, Systemart
+708|Gehäuse und Beschichtung
+709|Hygiene und Korrosion
+710|Reinigung, Salz, saure Umgebung
+711|Befeuchtungsgeräte
+712|Geräte, die in Räumen mit feuchtigkeitsverlierender Ware wie Obst und Gemüse die relative Feuchte stabil halten.
+713|Beim Kühlen kondensiert der Verdampfer Feuchte aus der Luft. Bei unverpackter Frischware führt das zu Wasser- und Gewichtsverlust. Ein Befeuchter hält die Raumfeuchte nahe am Bedarf der Ware.
+714|Befeuchtungsgeräte für Kühlhäuser
+715|Befeuchter gegen Gewichtsverlust im Kühlhaus: welche Lager sie brauchen, wie sie geregelt werden und was ein Angebot benötigt.
+716|Welche Lager brauchen sie?
+717|Obst- und Gemüselager, Blumen und manche Reiferäume. Bei geschlossen verpackter oder gefrorener Ware meist nicht nötig.
+718|Regelung und Wasserqualität
+719|Das Gerät arbeitet mit einem Feuchtefühler und darf Ware und Flächen nicht benetzen. Gegen Kalk und Hygieneprobleme Wasserqualität und Reinigung einplanen.
+720|Apfelkisten neben einer gasdichten Kühlraumtür
+721|Braucht jeder Kühlraum Befeuchtung?
+722|Nein. Es hängt von Ware, Verpackung und Lagerdauer ab.
+723|Ist mehr Feuchte immer besser?
+724|Nein; Kondensat- und Schimmelgefahr steigen. Der Zielwert richtet sich nach der Ware.
+725|Produktart
+726|Soll-Feuchte
+727|Zu lagernde Ware
+728|Raumvolumen
+729|Leistung und Verteilung
+730|Innenmaße
+731|Temperatur
+732|Frostrisiko und Verfahren
+733|Betriebstemperatur
+734|Wasserquelle
+735|Wartung und Hygiene
+736|Wasserqualität und Ablauf
+737|Regler und Ersatzteile
+738|Digitale Regler für Temperatur, Ventilator und Abtauung sowie Ersatzteile für Kälteanlagen.
+739|Der digitale Regler liest die Raumtemperatur und steuert Verdichter, Ventilatoren und Abtauung nach Sollwerten. Modelle mit Alarm erkennen Abweichungen früh.
+740|Kühlraumregler und Ersatzteile
+741|Regler, Fühler, Ventil, Ventilatormotor und Abtauteile: Funktion, Austausch und Angaben für das Angebot.
+742|Häufig benötigte Teile
+743|Temperatur- und Abtaufühler, Magnet- und Expansionsventile, Druckschalter, Schütze und Schutzelemente, Ventilatormotoren, Abtauheizungen, Filtertrockner und Schaugläser.
+744|Kompatibilität
+745|Bei der Auswahl Gerätemodell, Kältemittel und Stromversorgung prüfen. Ein ähnlich aussehendes Teil kann für anderen Druck oder andere Leistung gebaut sein.
+746|Gekapselter Stromzähler zur Überwachung einer Kältelinie
+747|Was tun bei einem Fehlercode?
+748|Code mit Gerätemodell notieren und an den autorisierten Service weitergeben; ohne Ursache keine Einstellungen ändern.
+749|Reicht ein Foto des Teils?
+750|Ein Foto mit lesbarem Typenschild erleichtert die Suche nach dem richtigen Teil.
+751|Bestandsanlage
+752|Teilekompatibilität
+753|Typenschilddaten von Gerät und Teil
+754|Druckfestigkeit
+755|Kältemittel
+756|Abtauverfahren
+757|Anzahl Relais und Fühler
+758|Elektrisch, Heißgas oder Umluft
+759|Überwachungsbedarf
+760|Alarm und Fernmeldung
+761|Kritische Temperaturgrenzen
+762|Kühlraumpaneele
+763|PROFILIERTE (TRAPEZ) POLYURETHAN-KÜHLHAUSPANEELE MIT VERRIEGELUNG
+764|Kühlraumpaneele werden als verriegelbare Fertigelemente mit Polyurethanschaum in 40 kg/m3 (±5 %) Dichte hergestellt: Längen von 2 bis 12 m, Dicken 80, 100, 120, 150 und 200 mm, Standardbreite 111 cm mit Verriegelung.
+765|Unsere Paneele sind antibakteriell und hygienisch. Sie sind hochwertig, langlebig und für eine einfache, schnelle und saubere Montage konstruiert.
+766|Dicke und Auswahl von Kühlraumpaneelen
+767|Dicke, Deckschicht und Stoßausbildung richten sich nach Raumtemperatur und Nutzung. Entscheidungstabelle, Montage und Pflege.
+768|Paneelaufbau
+769|Standardpaneele entstehen durch Ausschäumen mit 40-42 kg/m3 Polyurethan zwischen zwei profilierten, polyesterlackierten verzinkten Blechen. Optional sind PVC, CrNi-Edelstahl, Plastisol oder verzinktes Blech. Wandpaneele mit Spezialnase vermeiden Wärmebrücken am Deckenanschluss. Exzenterschlösser ziehen die Paneele dicht zusammen.
+770|Deckschicht und Hygiene
+771|Lackiertes verzinktes Blech ist für die meisten Lagerräume üblich. Bei Salzwasser, sauren Reinigern oder ständiger Nassreinigung kommen Edelstahl oder beständigere Beschichtungen in Frage. Abgerundete Eckprofile erleichtern die Reinigung.
+772|Wie wird die Dicke bestimmt?
+773|Sie hängt von Solltemperatur, Außenbedingungen und Aufstellort ab: Kühle Räume (+8 °C/+15 °C) 60–80 mm, Standardkühlräume (0 °C/+4 °C) 80–100 mm, Tiefkühllager (-18 °C/-25 °C) 120–150 mm, Schockräume (-40 °C) 150–200 mm. Bei Sonneneinstrahlung, hohen Lagern und stark belasteten Decken eine Stufe dicker wählen.
+774|Paneelstoß, Türdichtung und Bodenschwelle eines Kühlraums
+775|Stöße und Boden
+776|Ein großer Teil der Wärme dringt nicht durch die Fläche, sondern durch schlechte Stöße ein. Verriegelung, Eckelemente, Durchführungen und Abhängungen müssen dicht sein. In Minusräumen braucht der Boden Dämmung, Dampfsperre und Frostschutz.
+777|Feuchte- und Dampfkontrolle
+778|Kondensiert und gefriert Wasserdampf in der Dämmung, wird das Paneel schwerer und dämmt schlechter. Daher müssen die Stöße auf der warmen Seite durchgehend dicht sein; im Minusraum läuft die Dampfsperre am Boden-Wand-Anschluss ununterbrochen.
+779|Türtypen
+780|Drehtüren für kleine begehbare Räume, Schiebetüren für breite Öffnungen und Stapler, Schnelllauftore als zusätzliche Barriere bei häufigem Öffnen. In Minusräumen Rahmen- und Bodenheizung verlangen.
+781|Wie wählt man das richtige Paneel und die richtige Tür?
+782|Für maximale Einsparung und lange Lebensdauer richten sich Paneel und Tür nach Ihrem Projekt. Die wichtigsten Kriterien:
+783|• Betriebstemperatur: Je tiefer, desto dicker die Dämmung. Kühlräume (0 °C / +4 °C) 80–100 mm, Tiefkühllager (-18 °C / -25 °C) 120–150 mm, Schockräume (-40 °C) 150–200 mm. Unter 0 °C eine Tür mit Rahmenheizung wählen.
+784|• Ware und Hygiene: Für Trockenware, Obst und Gemüse genügt lackiertes verzinktes Blech; oft gereinigte Fleisch-, Milch- und Fischbereiche brauchen antibakterielles PVC oder Edelstahl 304.
+785|• Verkehr und Beladung: Drehtüren für kleine und mittlere Räume mit Personenverkehr; platzsparende Schiebetüren für schmale Gänge und breite Stapler- oder Palettendurchfahrten.
+786|• Boden und Schwelle: Bei Hubwagen oder Stapler eine schwellenlose Tür und ein mit Birkensperrholz verstärktes Bodenpaneel wählen.
+787|• Standort und Klima: In direkter Sonne eine Stufe dickere Paneele wählen, um Außenwärme auszugleichen.
+788|Finden wir gemeinsam die beste Lösung für Ihr Projekt
+789|Unser technisches Team bietet eine kostenlose Besichtigung und ein Angebot für das passende Paneel- und Türsystem.
+790|Schnelle, professionelle Kühlraummontage
+791|Dank modularem Aufbau und Exzenterschlössern montiert unser Fachteam die Systeme schnell, sauber und fehlerfrei.
+792|• Boden- und Niveauprüfung: Vor der Montage wird mit dem Laser gemessen; Boden-U-Profile werden absolut dicht befestigt.
+793|• Paneelmontage: Wand- und Deckenpaneele werden mit Nut-Feder und Exzenterschlössern verriegelt, Wärmebrücken werden vermieden.
+794|• Tür und Dämmung: Die passende Tür wird ausgerichtet, Rahmenfugen mit hochdichtem PU-Schaum gefüllt.
+795|• Hygienekehlen und Endkontrolle: Alle Fugen werden mit antibakteriellen Hygieneprofilen geschlossen, die Dichtheit geprüft und der Raum betriebsbereit übergeben.
+796|Schlüsselfertige Montageunterstützung
+797|Wir liefern nicht nur Produkte, sondern bieten auch die schnelle Montage mit Garantie durch unser Fachteam. Sprechen Sie uns an.
+798|Wie pflegt man Kühlraumpaneele und Türen?
+799|Regelmäßige Pflege erhält Dämmleistung, Hygiene und Lebensdauer.
+800|• Richtige Reiniger verwenden: mit warmem Wasser und pH-neutralen Hygienereinigern ohne Säure oder Chlor wischen. Bleiche, aggressive Chemikalien und Scheuerbürsten vermeiden.

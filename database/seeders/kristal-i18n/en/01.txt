@@ -1,0 +1,260 @@
+1|Home
+2|Company
+3|Services
+4|Equipment
+5|Products
+6|Applications
+7|References
+8|Contact
+9|Home Page Slides
+10|Advantages
+11|What Do We Do?
+12|Solutions for your industrial refrigeration and air-conditioning needs, from design through commissioning.
+13|OUR SOLUTIONS
+14|View All Services
+15|KRİSTAL GROUP
+16|Design and installation solutions in industrial refrigeration for the differing needs of food, logistics, agriculture and industry.
+17|ABOUT US
+18|Company Information
+19|Facility with a glass and metal façade at blue hour
+20|Our Products
+21|Explore equipment for different capacities and uses in industrial refrigeration systems.
+22|OUR PRODUCTS
+23|View All Products
+24|Applications and References
+25|Explore how industrial refrigeration solutions are applied in different industries.
+26|APPLICATIONS
+27|See All References
+28|Blog and Industry Insights
+29|Up-to-date information on industrial refrigeration technology, energy efficiency and industry developments.
+30|KNOWLEDGE CENTRE
+31|View All Articles
+32|What Do Our Customers Say?
+33|Read our customers' reviews.
+34|CUSTOMER REVIEWS
+35|Get a Quote for Your Project
+36|Tell us your industrial refrigeration needs and request a technical assessment for a solution that fits your project.
+37|FOR YOUR PROJECT
+38|Contact and Location
+39|Reach us by phone, WhatsApp or email and see our location on the map.
+40|GET IN TOUCH
+41|Time Stands Still,
+42|Efficiency in your production and maximum freshness in your products with industrial refrigeration systems.
+43|Freshness Stays
+44|Get a Quote
+45|Explore Services
+46|INDUSTRIAL REFRIGERATION SOLUTIONS
+47|Industrial refrigeration machine room with a teal compressor
+48|Cold Rooms
+49|Refrigeration solutions based on storage volume, product type and temperature requirements.
+50|Tailored to You
+51|View the Service
+52|Cold room corridor lined with insulated doors
+53|Design
+54|Equipment selection, installation and commissioning to suit your facility.
+55|and Installation
+56|Hard hat and project drawings for an industrial facility
+57|High Efficiency
+58|Low Energy Cost
+59|Engineering Solutions
+60|Turnkey
+61|Installation and Commissioning
+62|Technical Service
+63|and Support
+64|Engineering
+65|and Project Design
+66|Quality-Focused
+67|Equipment Selection
+68|Energy-Efficient
+69|Solutions
+70|Cold Storage
+71|Cold Storage Services
+72|Explore cold room, cold store, controlled atmosphere storage and blast freezing services by intended use.
+73|Machinery Systems
+74|Refrigeration Machinery Services
+75|Explore refrigeration machinery, air-cooled condensers, industrial air conditioning and turnkey project services.
+76|Refrigeration Equipment
+77|Selection criteria, uses and quote requests for refrigeration equipment, evaporators, humidification units and controllers.
+78|Cold Room Components
+79|Cold room panels and cold room doors: insulation, surface finish, traffic layout, installation and the measurements needed for a quote.
+80|Industrial Refrigeration
+81|Design and installation of insulated cold rooms sized to your product, target temperature and way of working.
+82|A cold room is a storage space enclosed by insulated panels and held at a target temperature by a refrigeration system. A good result does not come from picking an off-the-shelf unit, but from calculating the product, daily load, door use and site conditions together.
+83|Two rooms of the same floor area can need very different cooling capacity when they hold different products at different entry temperatures. This page explains what information should be gathered before investing in a cold room and how the system is planned.
+84|Cold Room Installation and Cold Room Systems
+85|In a cold room project, product, temperature, panels, door and cooling capacity are planned together. Selection criteria, process, maintenance and quote information.
+86|What problems does a cold room solve?
+87|Food left at room temperature loses quality faster, loses weight and leaves a tighter shipping schedule. A controlled storage space keeps the product in the target condition and makes the time between production and shipment manageable.
+88|A cold room also helps separate product groups. Risks such as odour transfer, mixing of raw and cooked products or sensitive fruits ripening one another are reduced with partitions and separate temperature regimes.
+89|It is important to set expectations correctly. A storage room is designed to keep already chilled products cold. Cooling or freezing warm products quickly requires a separate capacity and air speed calculation.
+90|How does the system work?
+91|In the refrigeration cycle the evaporator takes heat from the room air, the compressor raises the refrigerant pressure, the condenser rejects the heat outdoors and the expansion device brings the refrigerant back to low pressure. Panels and doors limit incoming heat; the controller runs the equipment according to temperature and defrost programme.
+92|Where does the heat entering the room come from?
+93|The load calculation adds together heat through walls, ceiling and floor, warm and humid air entering when the door opens, the heat of incoming product, respiration heat of fresh fruit and vegetables, lighting, fan motors and working staff. If one of these is missed, the room seems to work on a normal day but cannot reach its target on a busy loading day.
+94|Main components
+95|The insulated envelope consists of panels, corner pieces, floor insulation and the cold room door. On the refrigeration side there are a condensing unit or central system, condenser, evaporator, expansion valve, pipework and electrical panel.
+96|Monitoring includes temperature sensors, a humidity sensor where needed, an alarm output and a data logger. Rooms operating below zero also need parts such as floor heating, a pressure relief valve and a door frame heater.
+97|Pallet racks and an air cooler in an insulated industrial cold room
+98|Which criteria drive the design?
+99|The first facts are the product type and the temperature at which it enters the room. Next come the daily intake, the time allowed to reach target temperature, total stored quantity, pallet or shelf layout, how often the door opens and the highest ambient temperature around the room.
+100|Air distribution matters as much as capacity. If the evaporator's airflow is blocked by stacked goods, one corner cools while another stays warm. The rack and pallet plan is therefore drawn together with the equipment layout.
+101|Is partitioning needed?
+102|One large room looks simpler at first. If products need different temperatures, occupancy is seasonal or raw and processed products must be separated, two smaller rooms may be more practical: one can be switched off when empty, and stock can move to the other if one fails. The decision weighs the extra panel and equipment cost against this flexibility.
+103|Common planning mistakes
+104|Sizing the room for today's quantity only means racks spill in front of the evaporator a few months later. Conversely, a very large room that runs mostly empty is wasted investment and energy; growth allowance should rest on a sales or production plan, not on guesswork.
+105|Other frequent mistakes are placing the condenser in an unventilated basement or mezzanine, planning the drain route as an afterthought, opening the door onto the hottest and most humid area, and leaving protection and alarm outputs out of the electrical panel. Each of these is costly and disruptive to fix after installation.
+106|Priorities by type of use
+107|Cold rooms use the same building elements, but the purpose changes design priorities. In restaurants, hotels and catering kitchens the room is small, the door opens often and space is tight; fast recovery, easy-to-clean surfaces and non-slip floors matter most. In supermarket back rooms goods move in and out all day, so strip curtains and shelving layout become important.
+108|In wholesale food distribution, pallet and forklift traffic determine door width, floor strength and impact protection. In production plants the room is part of the line: the temperature and frequency of incoming product are calculated from the production plan. For non-food goods such as flowers, pharmaceutical raw materials or chemicals, the manufacturer's storage conditions and record-keeping duties are the starting point.
+109|Installation and commissioning steps
+110|The process starts with site measurements and your requirements. The heat load is calculated, panel thickness, door type and refrigeration equipment are selected and the layout drawing is submitted for approval. On site, the floor and panel envelope come first, then equipment, pipework, drainage and electrical work.
+111|Commissioning includes leak testing, evacuation, refrigerant charging and control settings. Acceptance should not look only at the empty room cooling down; completed defrost, free drainage, door sealing, working alarm and, if possible, a temperature record under load should also be checked.
+112|At handover the user should receive the set values, alarm meanings, daily checks and service access points in writing.
+113|Energy efficiency
+114|The cheapest time to cut consumption is at the design stage. Suitable panel thickness, joints without thermal bridges, a door that closes and seals, a compressor that is not oversized and a condenser location with free air directly affect consumption.
+115|In operation, using strip curtains, matching defrost frequency to actual icing, not setting the temperature lower than needed and keeping coils clean deliver the same service with less energy. The effect of any change should be compared with meter data under similar load.
+116|Maintenance and operation
+117|Routine maintenance checks coil cleanliness, fans and drainage, door gasket, electrical connections, pressure and temperature values and signs of leakage. Uneven icing on the evaporator, dripping water, longer running times and frequent alarms are early warnings.
+118|Work involving refrigerant must be done by authorised technicians. Service records with date, readings and replaced parts make the cause of recurring faults easier to find.
+119|Preparing before a quote
+120|Product type, target temperature, daily intake, room dimensions, possible equipment location and available power are enough to start an assessment. Architectural drawings and site photos, if available, shorten the survey. Missing details can be clarified together.
+121|Can cold room capacity be calculated from cubic metres alone?
+122|No. Volume is only a starting point. Without product entry temperature, daily quantity, cooling time, door use and ambient temperature, a reliable capacity cannot be chosen.
+123|Can a chilled room later be converted into a freezer room?
+124|Not always. If panel thickness, floor insulation, door construction, evaporator defrost and compressor operating range are not suited to sub-zero temperatures, major changes are needed.
+125|Is floor insulation a must for a cold room?
+126|It depends on the temperature regime and the building. In freezer rooms, floor insulation and frost heave protection are normally a required design item; in chilled rooms the decision is made by assessing heat loss and condensation risk.
+127|Why does the product stay warm while the room reads the target temperature?
+128|The control sensor usually measures air temperature. Tightly stacked or packed product cools much more slowly at its core than the air. For critical products, product temperature should be measured separately.
+129|What determines installation time?
+130|Room size, floor preparation, panel and equipment supply, pipe distance, electrical infrastructure and coordination with other site work set the duration. A written schedule should be given after the site survey.
+131|Selection criterion
+132|What it affects
+133|Information to share for a quote
+134|Product type and packaging
+135|Temperature, humidity and air speed
+136|Product list, crate or carton type
+137|Daily intake
+138|Cooling capacity
+139|Quantity and entry temperature on the busiest day
+140|Room dimensions and layout
+141|Panel area, air distribution
+142|Width, length, height, rack or pallet plan
+143|Frequency of use
+144|Door type and extra heat load
+145|Daily openings, forklift traffic
+146|Outdoor environment
+147|Condenser and electrical selection
+148|Equipment location, ventilation, power supply
+149|Refrigeration
+150|Compressor packs, condensers, controls and pipework planned to the facility's load profile and temperature levels.
+151|A refrigeration machinery system is the set of compressors, heat rejection, expansion and control equipment that produces the cooling needed by a facility's rooms or processes. The system type is chosen not by the power of a single unit but by how many points must be cooled, to which temperature and at what times of day.
+152|A compact unit may be enough for a small storage room, while a facility with several rooms, a blast tunnel and a processing area may be better served by a central system with compressors working together.
+153|Refrigeration Machinery and Central Solutions
+154|Compressor pack, condenser, controls and pipework are selected to the facility's load profile. System types and decision criteria.
+155|Which problems does it address?
+156|Units added piece by piece create scattered pipework, different control logic and harder maintenance over time. A system planned from the start stages capacity with load changes, eases service access and makes clear in advance which rooms a fault would affect.
+157|Knowing the limits of the existing system when production grows, a room is added or the product range changes is part of the same work.
+158|Areas of use
+159|Central or grouped systems make most sense where several temperature levels exist in one facility. In a fruit packing house pre-cooling and storage, in a meat plant carcass chilling, cutting room and frozen store, in a dairy ice water and product storage can all be planned from the same machine room. In distribution centres the loading dock, chilled and frozen zones are fed as separate circuits.
+160|System types
+161|Three basic layouts are compared by the number of points to be cooled and the temperature levels required.
+162|Individual units
+163|Each cooled space has its own compressor and circuit. A fault in one circuit does not affect other rooms and installation is relatively simple. As the number of units grows, so do service points, cabling and scattered rejected heat.
+164|Central compressor packs
+165|Several compressors feed several evaporators through shared suction and discharge lines. When the load drops, some compressors can stop. In return, pipework, oil return and control design need more care.
+166|Process cooling and secondary fluid systems
+167|Instead of feeding process equipment directly with refrigerant, chilled water or a glycol mixture can be circulated. This keeps the refrigerant charge in the machine room and can reduce risk in food areas; the extra heat exchanger and pump energy must be accounted for.
+168|The main parts are the compressor, oil separator, condenser, liquid receiver, filter drier, expansion valves, evaporators, safety devices, pressure and temperature sensors and the electrical and automation panel. Large plants may also include separators, an economiser, heat recovery and remote monitoring.
+169|Separating temperature levels
+170|Connecting chilled and frozen rooms to the same suction pressure cools warmer rooms at a lower pressure than needed and wastes energy. Separate suction lines, separate compressor groups or staged cycles are therefore usually considered. The number of levels depends on room sizes and running hours.
+171|Industrial compressors arranged in parallel on a shared frame
+172|Selection and design criteria
+173|Design is based on the load profile: each room's temperature, simultaneity, summer and winter conditions, daily intake and expected growth. Refrigerant choice is weighed by capacity and efficiency together with safety class, legal limits, supply and service capability.
+174|Failure scenario and continuity
+175|The design must answer clearly what happens if one compressor stops. Reserve capacity for critical rooms, compressor rotation, separate power supply, generator scenario and who receives the alarm out of hours are defined. The need for continuity depends on how fast the product spoils and is decided together with its cost.
+176|Installation and commissioning
+177|A flow diagram, equipment list and layout are prepared first. Pipes are joined cleanly and carefully, pressure tested and evacuated, then charged and set. Correct operation of safety pressure switches, pressure relief and emergency stop must be verified before handover.
+178|Initial values such as suction and discharge pressures, temperatures, superheat, subcooling and current are recorded in the commissioning report. It serves as a reference for spotting later performance loss.
+179|Points to watch in pipework
+180|Too small a pipe diameter loses capacity through pressure drop; too large and oil may not return to the compressor at low load. Slope on horizontal runs, oil traps on risers, anti-condensation insulation on cold lines and vibration-isolating hangers are required. Being able to isolate valves and filters for service without emptying the system saves much time later.
+181|Efficiency is driven mainly by the difference between evaporating and condensing temperatures. Running the evaporator colder than needed and a dirty or airless condenser widen this gap. Floating head pressure with outdoor air, speed-controlled fans and compressors, suitable defrost and heat recovery are methods to weigh for each project.
+182|The gain from each method varies by facility. Before deciding, current consumption and load should be measured and then compared on the same basis.
+183|Maintenance and monitoring
+184|The maintenance plan covers oil level and condition, vibration, noise, electrical readings, pressure and temperature trends, leak checks and testing of safety devices. Watching trends warns earlier than looking at a single reading.
+185|Machine room ventilation, warning signs, preventing unauthorised access and an emergency instruction are part of the operator's duties.
+186|Information needed for a quote
+187|A list of rooms to be cooled, target temperatures, daily product flow, existing equipment, machine room area, available power and growth plans allow a first assessment. At an existing plant, recent fault and consumption records make the solution more concrete.
+188|Is a central system more efficient in every facility?
+189|No. A central system with well-designed part-load control can help; with a few rooms far apart, pipe losses and complexity can cancel the advantage.
+190|Can a new room be added to the existing system?
+191|Not without checking compressor and condenser capacity, pipe sizes, liquid receiver, electrical panel and controls together. The assumed spare capacity may not exist in summer conditions.
+192|Why is frequent compressor cycling a problem?
+193|The motor and mechanical parts are stressed at every start, oil return can suffer and temperature fluctuates. Causes include oversized capacity, a setting error or a refrigerant problem.
+194|What is the difference between a chiller and a direct expansion system?
+195|A chiller produces chilled water or glycol and sends it to the point of use. In a direct expansion system the refrigerant evaporates directly in the evaporator.
+196|Does remote monitoring replace maintenance?
+197|No. Remote monitoring shows alarms and trends; leaks, fouling, loose connections and mechanical wear need on-site checks.
+198|Decision
+199|What is assessed
+200|Result of a wrong choice
+201|Capacity staging
+202|Part-load hours and minimum load
+203|Frequent cycling, unstable temperature
+204|Refrigerant
+205|Safety, regulations, service, operating range
+206|Incompatible equipment, difficult supply
+207|Redundancy
+208|Critical product and acceptable downtime
+209|One fault affects the whole plant
+210|Pipe route
+211|Distance, height difference, oil return
+212|Lost capacity, risk of compressor damage
+213|Control
+214|Set point, defrost, alarm and logging needs
+215|Fault noticed late
+216|Air-Cooled
+217|Capacity selection, layout, noise limits and service access for condensers that reject the system's heat to outdoor air.
+218|An air-cooled condenser is a heat exchanger that uses fans to transfer the heat from the room and compressor to outdoor air. A poorly chosen condenser, or one starved of air, causes lost capacity and high-pressure alarms even if the rest of the system is good.
+219|This service should be treated as a whole: choosing the right condenser, planning its location, installing it and defining its maintenance conditions.
+220|Condensers
+221|Air-Cooled Condensers
+222|Air-Cooled Condenser Selection and Installation
+223|Air-cooled condensers are chosen by outdoor temperature, air path, noise limit and cleaning access. See layout and maintenance criteria.
+224|How is heat rejected?
+225|Refrigerant arrives from the compressor as hot high-pressure gas, first cools in the coil, then condenses into liquid and cools a little further towards the outlet. Air passing over the finned surface takes this heat. As air temperature rises or airflow falls, condensing temperature and pressure increase.
+226|Because air-cooled condensers need no water supply or cooling tower, they are common in cold stores, food businesses, shop and kitchen refrigeration and small to medium industrial plants. Where water is scarce or poor in quality they keep operation simple. For very large loads and very hot regions, evaporative or water-cooled options can also be compared.
+227|Capacity selection criteria
+228|The heat to be rejected is greater than the load at the evaporator, since most of the compressor's energy also reaches the condenser. A condenser is therefore not chosen from room cooling capacity alone.
+229|Catalogue capacities are given under specific test conditions. When comparing manufacturers, check that air temperature, refrigerant and temperature difference are the same.
+230|Roof condensers spaced for service access and airflow
+231|Layout plan
+232|The condenser must draw clean air freely and discharge warm air without pulling it back into its own intake. Units squeezed against walls, covered on top or blowing into each other enter a hot air loop.
+233|The manufacturer's service and air clearances must be shown on the drawing. Support strength, vibration mounts, rain and snow, discharge gas line slope and cable route are resolved on the same plan.
+234|Coastal and dusty areas
+235|Salty air near the sea can corrode fins and fasteners; coated coils or suitable materials should be considered. In dusty and fibrous environments choose a layout that can be cleaned often with open access.
+236|Casing and fan arrangement
+237|Horizontal top-discharge models blow air upwards in open areas and reduce recirculation. Vertical side-discharge models save space in narrow passages but are more exposed to prevailing wind and facing walls. Large V-type units offer a big surface on a small footprint; height, supports and crane access must be planned.
+238|Common layout mistakes
+239|The most frequent problems are lining units up with no gaps, later building a canopy over the condenser, placing it next to a flue or kitchen exhaust and leaving no ladder or platform for service. On a terrace with high walls, air can circulate inside them; the unit may need raising or an opening in the wall.
+240|Noise and neighbours
+241|Fan noise is more noticeable at night. Low-speed or large-diameter fans, a night speed limit, vibration mounts and a layout that does not add reflections help reduce it. Where noise limits apply, ask at what distance and conditions the manufacturer's data was measured and check that added panels do not block airflow.
+242|Fan and control options
+243|Staged fan control switches fans in sequence. Speed-controlled AC or EC fans adjust pressure more smoothly and can lower noise at light load. Very low condensing pressure in cold weather is also a problem; a minimum limit may be needed so the expansion valve can work.
+244|Installation and commissioning
+245|The unit is set level on a firm base, pipes keep the right size and slope and fins are protected from impact. After leak test, evacuation and charging, fan rotation, control sequence, current and condensing pressure are checked.
+246|Initial readings taken on a hot day should be kept to distinguish fouling or fan problems in later service.
+247|Energy and performance
+248|A clean coil and properly working fan let the compressor work against lower pressure. An undersized condenser seems to lower initial cost but can raise consumption and fault risk in hot periods. The gain from oversizing should be weighed against fan consumption, space and cost.
+249|Maintenance
+250|Maintenance cleans the fins with suitable pressure and direction, straightens crushed fins and checks fan blades, bearing noise, motor current, terminals and vibration. Oil traces can indicate a leak and should be inspected by authorised staff.
+251|Cleaning frequency should follow how dirty the environment is rather than the calendar. Power must be isolated and fans prevented from starting before maintenance.
+252|Cooling capacity and temperature levels, refrigerant, compressor model, dimensions and photos of the installation area, noise sensitivity and power supply are enough to start an assessment.
+253|Can the condenser be placed in a closed room?
+254|Only if enough ventilation or ducting is designed to carry the rejected heat outside. An unventilated room heats up quickly and causes high-pressure faults.
+255|Is a dirty condenser the only cause of a high-pressure alarm?
+256|No. Fan failure, warm air recirculation, overcharge, non-condensable gas or a valve problem can also raise pressure.
+257|Can the existing condenser be replaced with a larger one?
+258|It may be possible; liquid receiver, refrigerant charge, pipe sizes, low ambient control and support area must be assessed together.
+259|Why choose an EC fan?
+260|With speed control built into the motor, lower energy and noise at light load can be targeted. The gain depends on running hours and control settings.

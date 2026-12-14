@@ -1,0 +1,200 @@
+601|Manufactured to High Quality Standards: we use first-class materials in our production.
+602|Customisable Designs: we develop solutions tailored to your business.
+603|24/7 Technical Support: our service team is with you whenever you need it.
+604|Contact us now to learn more about refrigeration equipment or to discover solutions tailored to your needs!
+605|(Condenser & Evaporator)
+606|Condensing Units (Condenser & Evaporator)
+607|Industrial Condensing Unit Selection and Types
+608|A condensing unit is selected by capacity, evaporating and ambient temperature, refrigerant, noise and layout. Unit types, checklist and maintenance.
+609|What is it used for?
+610|It produces cooling for cold rooms, stores, processing areas and process lines. Ready-made single-compressor units are used for small volumes, and racks with several compressors for large or multi-room plants.
+611|Fruit and vegetable storage, meat and dairy stores, frozen product rooms, logistics warehouses, and back-of-house cold rooms in kitchens and markets are the most common uses. Temperature level and daily load differ in each, so one model does not fit everywhere.
+612|Working principle
+613|As the evaporator takes heat from room air, the refrigerant evaporates. The compressor raises the vapour to high pressure, the condenser rejects heat outdoors and liquefies it, and the expansion valve feeds the liquid back to the evaporator in a controlled way. If one part is mismatched, it limits the capacity of the whole cycle.
+614|Air-cooled condensers installed on a roof with clear airflow
+615|Unit types
+616|Open-frame units are easy to service but have little protection and need a sheltered spot. Housed units give extra protection against weather and noise. Monoblock units have the evaporator in the same body, mount on the panel and are practical for small rooms. Rack systems feed several evaporators from shared compressors.
+617|One compressor or more?
+618|A single-compressor unit is simple and economical, but the room loses cooling if it fails. Two or more compressors give staged operation at low load and partial capacity during a fault. For critical stock, two separate small units are also an option. Decide together with product value, acceptable downtime and service response time.
+619|Selection criteria
+620|Technical values vary by model and project. No fixed capacity or power figure is given on this page; manufacturer data with selection conditions should be shared at the quote stage.
+621|Common selection mistakes
+622|The most frequent are comparing by horsepower alone, assuming low summer temperatures, choosing an evaporator that does not match the unit, ignoring long pipe runs and reusing parts suited to an old refrigerant. The same capacity label may be measured under different conditions, so ask for the selection conditions in writing.
+623|Parts planned together
+624|The expansion valve, liquid receiver, solenoid valve, sight glass, pressure switches, control panel and room thermostat define how the system behaves. Replacing only the compressor may not remove the cause of an old problem.
+625|Control and protection equipment
+626|A simple thermostat may seem enough for a small room, but a fault is then often noticed only after the product has warmed. A digital room controller manages the defrost programme, fan delay and alarm thresholds. High and low pressure switches, motor protection, phase sequence relay, crankcase heater and oil protection directly affect unit life. If remote alerts are wanted, say so when the controller is chosen.
+627|Installation
+628|The unit is placed on a firm, vibration-damping base where it can draw air and be serviced. Pipe length and height difference affect oil return. Electrical protection, phase sequence, drainage and safety pressure switches are checked before commissioning.
+629|Cleaning the condenser, oil level, pressure and temperature readings, fans and contactors, filter drier and leak checks are the basis of periodic maintenance. Longer run times, frequent alarms or uneven frosting should be investigated without delay.
+630|Documents to request with the quote
+631|Ask for unit and compressor model, cooling capacity and power draw at selection conditions, refrigerant, wiring diagram, layout dimensions and the manufacturer's operating and maintenance instructions. Any warranty should state its period, scope and maintenance requirement in writing.
+632|What is the difference between a condensing unit and a monoblock?
+633|In a split system the compressor and condenser are outside the room, the evaporator inside, joined by pipes. In a monoblock the whole circuit is in one body and factory-sealed.
+634|Is a bigger unit the safe choice?
+635|Not always. An oversized unit may start and stop often, lower humidity more than needed and raise investment cost.
+636|Is replacing the old unit like for like enough?
+637|It may not be if the product, capacity need or refrigerant conditions have changed. Check load and pipework before replacing.
+638|Can the unit go on the roof?
+639|Yes, if load bearing, wind, sun, service access and pipe route are suitable. These are assessed at the site survey.
+640|What is the minimum information for a quote?
+641|Room size or volume, product type, target temperature, daily intake and the unit location are needed for a first selection.
+642|Why it is decisive
+643|Information needed for the quote
+644|Ensures the target is reached on a busy day
+645|Load calculation or product and room data
+646|Evaporating temperature
+647|Capacity changes with this value
+648|Room temperature and humidity expectation
+649|Ambient temperature
+650|Determines condenser performance
+651|Unit location and ventilation
+652|Compatibility, regulation and service
+653|Existing system and preference
+654|Power supply
+655|Starting current and protection
+656|Phase, power and panel condition
+657|Noise and layout
+658|Permits and neighbours
+659|Area dimensions, nearby buildings
+660|Evaporators
+661|Air cooler selection to suit room temperature, humidity, product and layout, with defrost solution and drainage plan.
+662|An evaporator is the finned heat exchanger with fans inside the cold room, where refrigerant evaporates and takes heat from the air. It sets not only room temperature but also humidity and air movement, so it plays a direct part in product quality.
+663|(Air Coolers)
+664|Evaporators (Air Coolers)
+665|Cold Room Evaporator Selection (Air Coolers)
+666|Capacity, temperature difference, airflow, fin spacing and defrost type of a cold room evaporator are set by the product. See the selection table.
+667|How does it work?
+668|The fan draws room air through the coil. Because the surface is colder than the air, heat passes to the refrigerant and some moisture stays on the surface as water or ice. Below zero, built-up ice narrows the air path and periodic defrosting is needed.
+669|Mounting styles
+670|Ceiling cubic coolers suit high racked rooms, dual-discharge flat types low preparation areas, long-throw models long stores, and special units with powerful fans blast rooms.
+671|Fruit and vegetable stores want large-surface models that keep humidity; meat rooms hygienic, easily opened casings; frozen stores strong defrost and wide fins; processing halls low-velocity dual discharge; blast rooms high-pressure fans. The same capacity figure does not mean the same unit in these uses.
+672|Temperature difference and humidity
+673|The larger the difference between room air and evaporating temperature, the smaller the unit can be, but the more water it removes. For fresh fruit, vegetables and unpacked goods, large-surface coolers with a small difference limit weight loss.
+674|Effect of air speed on the product
+675|High air speed cools faster but increases surface drying on open product. Storage aims for calm circulation that reaches every point, while blast freezing deliberately raises the speed. Fan speed control can lower speed after pull-down and cut fan consumption.
+676|Fan evaporator mounted on a cold room ceiling with insulated line
+677|Fin spacing and defrost
+678|In damp, sub-zero conditions, narrow fins ice up quickly, so wider spacing is chosen. In clean rooms above zero, closer fins give more surface in the same volume. Defrost can be by air, electric heaters, hot gas or water, depending on room temperature and system design.
+679|Capacity, fin spacing, number of fans and dimensions vary by model; exact values should be stated with selection conditions at the quote stage.
+680|Positioning and drainage
+681|Place the unit so airflow does not blow straight at the door or get blocked by stock, leaving suction space behind. The drain pipe must slope, be heated in freezer rooms and trapped outside; otherwise ice builds in the pan and water drips on the floor.
+682|Expansion valve and distributor
+683|Using the full evaporator surface depends on even distribution to the circuits and a correctly set expansion valve. An undersized valve starves part of the coil; an oversized or misadjusted one may send liquid back to the compressor. An electronic valve can give steadier control at varying load.
+684|Fin cleaning, fans and grilles, defrost heaters, sensor position, drainage and expansion valve setting are checked. Frost on only part of the coil can point to a distribution or charge problem.
+685|The most common problems are judging by capacity alone and ignoring air throw, setting too many defrosts, leaving the drain unheated and stacking shelves up to unit level.
+686|Ask for capacity at selection conditions, airflow and throw, fin spacing, defrost power, size and weight, electrical connection and casing material. For food areas also ask about cleanability and surface material.
+687|Why does the evaporator keep icing up?
+688|Insufficient defrost, a faulty heater or sensor, a door left open, fan failure or low refrigerant charge may be the cause.
+689|Does room temperature rise during defrost?
+690|There may be a short rise. Correct duration and a termination sensor limit it.
+691|What reduces product drying?
+692|A large-surface cooler with a small temperature difference, suitable air speed and, if needed, humidification.
+693|One large unit or two small ones?
+694|Two units can improve air distribution and give redundancy; connections and controls increase.
+695|What is needed for a quote?
+696|Room dimensions, temperature, product, intake quantity, door use and existing condensing unit details.
+697|Capacity and temperature difference
+698|Load calculation, product type
+699|Air throw distance
+700|The far corner of the room must cool
+701|Room length, rack height
+702|Fin spacing
+703|Time to frost up
+704|Room temperature, door use
+705|Defrost type
+706|Energy and duration
+707|Operating schedule, system type
+708|Casing and coating
+709|Hygiene and corrosion
+710|Washing, salt, acidic environment
+711|Humidification Units
+712|Units that keep relative humidity balanced in rooms storing moisture-losing products such as fruit and vegetables.
+713|During cooling the evaporator condenses moisture from the air. For unpacked fresh produce this can cause water and weight loss. A humidifier helps keep room humidity close to what the product needs.
+714|Cold Store Humidification Units
+715|Humidifiers that help reduce product weight loss in cold stores: which stores need them, how they are controlled and what a quote requires.
+716|Which stores need it?
+717|Fruit and vegetable storage, flowers and some ripening rooms are uses where humidity matters. It is mostly unnecessary for sealed packaged or frozen goods.
+718|Control and water quality
+719|The unit should work with a humidity sensor and must not wet product or surfaces. Plan water quality and regular cleaning to prevent scale and hygiene problems.
+720|Apple crates stacked beside a gas-tight cold room door
+721|Does every cold room need humidification?
+722|No. It depends on product, packaging and storage time.
+723|Is higher humidity always better?
+724|No; condensation and mould risk may increase. The target should follow the product.
+725|Product type
+726|Target relative humidity
+727|Product to be stored
+728|Room volume
+729|Capacity and distribution
+730|Internal dimensions
+731|Temperature
+732|Freezing risk and method
+733|Operating temperature
+734|Water source
+735|Maintenance and hygiene
+736|Water quality and drainage
+737|Controllers and Spare Parts
+738|Digital controllers for temperature, fan and defrost management, and spare parts for refrigeration systems.
+739|A digital controller reads room temperature from a sensor and runs the compressor, evaporator fans and defrost to set values. Models with alarms help spot temperature deviations early.
+740|Cold Room Controllers and Spare Parts
+741|Cold room digital controller, sensor, valve, fan motor and defrost parts: what they do, when to replace them and what a quote needs.
+742|Frequently used parts
+743|Temperature and defrost sensors, solenoid and expansion valves, pressure switches, contactors and protection devices, fan motors, defrost heaters, filter driers and sight glasses are needed most.
+744|Compatibility
+745|Check the unit model, refrigerant and power supply when choosing a spare part. A similar-looking part may be made for a different pressure or capacity.
+746|Enclosed electrical sub-meter monitoring a refrigeration line
+747|What if a fault code appears?
+748|Note the code with the unit model and pass it to authorised service; do not change settings before the cause is understood.
+749|Is a photo of the part enough?
+750|A photo with a readable model and ratings on the label makes finding the right part easier.
+751|Existing system
+752|Part compatibility
+753|Unit and part label details
+754|Pressure rating
+755|Refrigerant type
+756|Defrost method
+757|Number of relays and sensors
+758|Electric, hot gas or off-cycle defrost
+759|Monitoring need
+760|Alarm and remote alerts
+761|Critical temperature limits
+762|Cold Room Panels
+763|CORRUGATED (TRAPEZOIDAL) INTERLOCKING POLYURETHANE COLD STORE PANELS
+764|Cold room panels are produced as interlocking prefabricated units, injected with polyurethane at 40 kg/m3 (±5%) density. They are made in lengths from 2 to 12 metres and thicknesses of 80, 100, 120, 150 and 200 mm, in standard 111 cm interlocking widths.
+765|Our panels are antibacterial and hygienic. Besides high quality and long life, they are designed for easy, fast and neat installation.
+766|Cold Room Panel Thickness and Selection
+767|Cold room panel thickness, facing and joint detail are chosen by room temperature and use. Decision table, installation and maintenance.
+768|Panel construction
+769|Standard panels are made by injecting polyurethane at 40-42 kg/m3 between two ribbed sheets of polyester-painted galvanised steel. Facings are not limited to polyester; PVC, stainless CrNi, plastisol or galvanised sheet are optional. Wall panels have special lugs that prevent thermal bridging at the ceiling joint. Eccentric cam locks pull panels tightly together to keep heat transfer to a minimum.
+770|Facing choice and hygiene
+771|Painted galvanised facing is a common choice for most storage rooms. Where salt water, acidic cleaners or constant washing occur, stainless or highly resistant coatings are considered. Rounded corner profiles make cleaning easier.
+772|How is thickness decided?
+773|Panel thickness depends on target room temperature, outdoor conditions and location. Cool rooms (+8°C/+15°C) use 60–80 mm, standard cold rooms (0°C/+4°C) 80–100 mm, frozen stores (-18°C/-25°C) 120–150 mm and blast rooms (-40°C) 150–200 mm. For sun-exposed outdoor installations, high stores and ceilings with a heavy heat load, choose one size up to save energy.
+774|Cold room panel joint, door seal and floor threshold
+775|Joints and floor
+776|Much heat loss comes not from the panel face but from poor joints. Cam locks, corner pieces, pipe and cable penetrations and ceiling hangers must be sealed. Freezer rooms need floor insulation, a vapour barrier and protection against frost heave.
+777|Moisture and vapour control
+778|If water vapour moving to the cold side condenses and freezes inside the insulation, the panel gets heavier and insulates less. Joints must therefore be continuously sealed on the warm side. In freezer rooms the vapour barrier must be unbroken at floor-wall joints.
+779|Door types
+780|Hinged doors serve small walk-in rooms, sliding doors wide openings and forklifts, and high-speed curtain doors act as an extra barrier at very busy openings. Freezer rooms need frame and floor heaters.
+781|How to Choose the Right Cold Room Panel and Door?
+782|For maximum energy saving and long service life, panels and doors should be chosen to suit your project. The key criteria are:
+783|• Room operating temperature: the lower it is, the thicker the insulation. Chill rooms (0°C / +4°C) use 80–100 mm, frozen stores (-18°C / -25°C) 120–150 mm and blast rooms (-40°C) 150–200 mm panels and doors. Below 0°C, choose a door with a heated frame so seals do not freeze.
+784|• Product and hygiene: polyester-painted galvanised sheet is enough for dry goods and fruit and vegetables; frequently washed meat, dairy and fish areas need antibacterial PVC-coated or 304 stainless facings.
+785|• Traffic and loading: hinged doors for small and medium rooms with staff access; space-saving sliding doors for narrow corridors and wide forklift or pallet openings.
+786|• Floor and threshold: for pallet truck or forklift loading, choose a flush door without a threshold and a floor panel reinforced with birch plywood for heavy loads.
+787|• Location and climate: for a store in direct sun, choose panels one size thicker to offset outdoor heat and prevent energy loss.
+788|Let's Find the Best Solution for Your Project Together
+789|Our technical team offers a free site survey and quote for the panel and door system best suited to your product and space.
+790|Fast, Professional Cold Room Installation
+791|Thanks to their modular design and eccentric lock technology, our panel and door systems are installed quickly, cleanly and accurately by our expert team.
+792|• Floor and level check: the area is measured with a laser level before installation; floor and base U-profiles are fixed for complete sealing.
+793|• Interlocking panel assembly: wall and ceiling panels are locked tightly with tongue-and-groove details and cam locks, eliminating thermal bridges.
+794|• Door and insulation: a suitable cold room door is set level and frame gaps are filled with high-density polyurethane foam.
+795|• Hygienic coving and final check: all inner and outer joints are closed with antibacterial hygiene profiles, tightness is tested and the room is handed over ready for use.
+796|Turnkey Installation Support
+797|Beyond supplying products, we offer fast installation with a warranty by our expert team. Contact us for survey and installation details.
+798|How to Maintain Cold Room Panels and Doors?
+799|Regular maintenance is important to keep first-day insulation performance, hygiene standards and long life.
+800|• Use the right cleaners: wipe panels and doors with warm water and pH-neutral hygienic cleaners without acid or chlorine. Avoid bleach, harsh chemicals and abrasive brushes that damage the facing.

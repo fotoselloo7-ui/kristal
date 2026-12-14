@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ $site->locale }}">
+<html lang="{{ $site->locale }}"@if(\App\Support\SiteLanguages::direction($site->locale) === 'rtl') dir="rtl"@endif>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
