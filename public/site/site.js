@@ -388,7 +388,7 @@ for (const box of document.querySelectorAll('[data-reviews]')) {
 
 /* Nor may it sit on top of the page's own action and send buttons. */
 (() => {
-    const actions = document.querySelectorAll('main :is(.product-actions, .map-actions, form button[type=submit])');
+    const actions = document.querySelectorAll('main :is(.product-actions, .map-actions, form button[type=submit]), .footer-credit');
     if (!actions.length || !('IntersectionObserver' in window)) return;
     const visible = new Set();
     const watcher = new IntersectionObserver(entries => {

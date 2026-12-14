@@ -373,6 +373,11 @@ final class Site
         return SocialLinks::current($this->preview);
     }
 
+    public function footerCredit(): ?array
+    {
+        return FooterCredit::current($this->locale, $this->preview);
+    }
+
     public function trackingIds(): array
     {
         if ($this->preview) {

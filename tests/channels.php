@@ -199,6 +199,12 @@ check(substr_count($home, $instagram) === 2 && str_contains($home, 'social-links
 SiteSetting::updateOrCreate(['key' => App\Support\SocialLinks::KEY], ['value' => ['instagram' => null, 'facebook' => 'https://evil.example/kristal', 'youtube' => 'javascript:alert(1)']]);
 check(App\Support\SocialLinks::current() === [] && ! str_contains($call('/iletisim')->getContent(), 'social-links'), 'Cleared or foreign social addresses show no icon');
 SiteSetting::where('key', App\Support\SocialLinks::KEY)->delete();
+$bottom = substr($home, strpos($home, 'class="footer-bottom"'));
+check(str_contains($bottom, 'class="footer-credit" href="https://netvera.tr"') && ! str_contains($bottom, '/site-haritasi'), 'The bottom line carries the signature link instead of the site map');
+SiteSetting::updateOrCreate(['key' => App\Support\FooterCredit::KEY], ['value' => ['credit_text' => 'Deneme imza', 'credit_url' => 'javascript:alert(1)']]);
+$changed = $call('/iletisim')->getContent();
+check(str_contains($changed, '<span class="footer-credit">Deneme imza</span>') && ! str_contains($changed, 'javascript:alert'), 'The panel text is shown and an unsafe link is dropped');
+SiteSetting::where('key', App\Support\FooterCredit::KEY)->delete();
 SiteSetting::updateOrCreate(['key' => MapSettings::KEY], ['value' => ['embed_url' => 'https://evil.example/embed', 'business_url' => 'javascript:alert(1)']]);
 $map = MapSettings::current();
 check($map['embed_url'] === null && str_starts_with($map['business_url'], 'https://www.google.com/maps?cid=')

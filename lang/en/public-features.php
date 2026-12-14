@@ -58,6 +58,7 @@ return [
     'map_open' => 'Open in Google Maps',
     'map_directions' => 'Get Directions',
     'map_fallback' => 'If the map does not appear, open the location in Google Maps.',
+    'credit' => 'Designed with care by NetVera Teknoloji Yazılım',
     'map_privacy' => 'The map is provided by Google on computers and by OpenStreetMap on phones; these services may process data under their own privacy terms when it is displayed.',
     'reviews_all' => 'See All Google Reviews',
     'reviews_loading' => 'Loading reviews…',

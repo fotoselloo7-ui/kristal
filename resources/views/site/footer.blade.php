@@ -40,7 +40,13 @@
                     <a href="{{ $site->link($site->recordPath($record)) }}">{{ $record->title }}</a>
                 @endforeach
                 @if($site->trackingIds() || $site->measuresInteractions())<button class="footer-button" type="button" data-consent-settings>{{ $site->text('cookies') }}</button>@endif
-                <a href="{{ $site->link('/site-haritasi') }}">{{ $site->text('search_map') }}</a>
+                @if($credit = $site->footerCredit())
+                    @if($credit['url'])
+                        <a class="footer-credit" href="{{ $credit['url'] }}" target="_blank" rel="noopener">{{ $credit['text'] }}</a>
+                    @else
+                        <span class="footer-credit">{{ $credit['text'] }}</span>
+                    @endif
+                @endif
             </nav>
         </div>
     </div>

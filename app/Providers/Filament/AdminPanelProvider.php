@@ -9,6 +9,7 @@ use App\Filament\Pages\EmailSignature;
 use App\Filament\Pages\EditProfile;
 use App\Filament\Pages\Languages;
 use App\Filament\Pages\LicenseManagement;
+use App\Filament\Pages\FooterSettings;
 use App\Filament\Pages\LocationSettings;
 use App\Filament\Pages\SocialSettings;
 use App\Filament\Pages\ReviewSettings;
@@ -66,7 +67,7 @@ class AdminPanelProvider extends PanelProvider
             ->multiFactorAuthentication([AppAuthentication::make()->recoverable()], isRequired: config('kristal.require_totp'))
             ->colors(['primary' => Color::hex('#00cdeb')])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
-            ->pages([ManagementDashboard::class, Backups::class, BrandSettings::class, StaticSeo::class, Languages::class, SystemMail::class, EmailSignature::class, LicenseManagement::class, LocationSettings::class, SocialSettings::class, ReviewSettings::class, SeoAudit::class])
+            ->pages([ManagementDashboard::class, Backups::class, BrandSettings::class, StaticSeo::class, Languages::class, SystemMail::class, EmailSignature::class, LicenseManagement::class, LocationSettings::class, SocialSettings::class, FooterSettings::class, ReviewSettings::class, SeoAudit::class])
             ->middleware([EncryptCookies::class, AddQueuedCookiesToResponse::class, StartSession::class,
                 AuthenticateSession::class, ShareErrorsFromSession::class, VerifyCsrfToken::class,
                 SubstituteBindings::class, DisableBladeIconComponents::class, DispatchServingFilamentEvent::class])

@@ -7,6 +7,7 @@ use App\Filament\Pages\BrandSettings;
 use App\Filament\Pages\EmailSignature;
 use App\Filament\Pages\Languages;
 use App\Filament\Pages\LicenseManagement;
+use App\Filament\Pages\FooterSettings;
 use App\Filament\Pages\LocationSettings;
 use App\Filament\Pages\SocialSettings;
 use App\Filament\Pages\ReviewSettings;
@@ -97,6 +98,7 @@ final class AdminNavigation
                 SiteSettingResource::class => ['Site Ayarları', 'adjustments-horizontal'],
                 LocationSettings::class => ['Konum ve Harita', 'map-pin'],
                 SocialSettings::class => ['Sosyal Medya', 'share'],
+                FooterSettings::class => ['Footer (Alt Bölüm)', 'rectangle-stack'],
                 ReviewSettings::class => ['Müşteri Yorumları', 'chat-bubble-left-right'],
                 StaticSeo::class => ['Sabit Sayfa SEO', 'document-magnifying-glass'],
             ])),
