@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Content;
 use App\Models\SiteSetting;
 use App\Support\SiteLanguages;
+use App\Support\SiteSeo;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -60,13 +61,48 @@ final class KristalTranslations
                     $result['created'][$locale]++;
                 }
 
+                self::relate($locale);
                 if ($enable) {
+                    self::searchTexts($locale, $memory);
                     self::enable($locale, self::line((string) ($identity['description'] ?? ''), $memory));
                 }
             }
         });
 
         return $result;
+    }
+
+    /** Related links that still point to Turkish records move to the copy in this language. */
+    private static function relate(string $locale): void
+    {
+        $turkish = Content::query()->where('locale', 'tr')->pluck('id')->flip();
+        $copies = Content::query()->where('locale', $locale)->get();
+        $ids = $copies->filter(fn (Content $copy) => filled($copy->meta['translation_of'] ?? null))
+            ->mapWithKeys(fn (Content $copy) => [(int) $copy->meta['translation_of'] => $copy->id]);
+
+        foreach ($copies as $copy) {
+            $related = $copy->meta['related'] ?? [];
+            // A link whose copy does not exist yet keeps the Turkish number, so a later run can move it.
+            $moved = array_map(fn ($id) => isset($turkish[(int) $id]) ? ($ids[(int) $id] ?? $id) : $id, $related);
+            if ($moved !== $related) {
+                $copy->update(['meta' => array_replace($copy->meta, ['related' => $moved])]);
+            }
+        }
+    }
+
+    /** Titles and descriptions of the pages that are not content records; panel entries are kept. */
+    private static function searchTexts(string $locale, array $memory): void
+    {
+        $row = SiteSetting::firstOrCreate(['key' => SiteSeo::settingKey($locale)], ['value' => []]);
+        $values = $row->value ?? [];
+        foreach (SiteSeo::staticValues('tr') ?: SiteSeo::staticSeo() as $path => $turkish) {
+            $title = self::line((string) ($turkish['seo_title'] ?? ''), $memory);
+            $description = self::line((string) ($turkish['seo_description'] ?? ''), $memory);
+            if (empty($values[$path]) && filled($title) && filled($description)) {
+                $values[$path] = ['seo_title' => $title, 'seo_description' => $description];
+            }
+        }
+        $row->update(['value' => $values]);
     }
 
     /** @return array<string,string> Turkish sentence => translation */

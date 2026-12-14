@@ -362,7 +362,12 @@ $menu = Content::create(['type' => 'menu', 'locale' => 'tr', 'slug' => 'ceviri-d
     'meta' => ['link' => '/', 'alt' => 'Avantajlar', 'og_title' => 'Anasayfa'], 'status' => 'published']);
 Content::create(['type' => 'menu', 'locale' => 'tr', 'slug' => 'cevirisiz-deneme', 'title' => 'Bu cümlenin çevirisi yok', 'status' => 'published']);
 SiteSetting::updateOrCreate(['key' => SiteLanguages::SETTING], ['value' => ['de' => ['description' => 'Panelde yazıldı']]]);
+$linked = Content::create(['type' => 'menu', 'locale' => 'tr', 'slug' => 'ceviri-baglantili', 'title' => 'Anasayfa',
+    'meta' => ['related' => [$menu->id]], 'status' => 'published']);
+SiteSetting::updateOrCreate(['key' => 'seo_pages'], ['value' => ['/' => ['seo_title' => 'Anasayfa', 'seo_description' => 'Avantajlar']]]);
 check(Artisan::call('kristal:translate') === 0, 'Translation command runs');
+$english = fn (string $slug) => Content::where(['type' => 'menu', 'locale' => 'en', 'slug' => $slug])->firstOrFail();
+check($english('ceviri-baglantili')->meta['related'] === [$english('ceviri-denemesi')->id], 'Related links point to the copy in the same language');
 $copy = Content::where(['type' => 'menu', 'locale' => 'en', 'slug' => 'ceviri-denemesi'])->first();
 check($copy && $copy->title === 'Home' && $copy->meta === ['translation_of' => $menu->id, 'link' => '/', 'alt' => 'Advantages'],
     'A complete record is translated with its links kept and search wording dropped');
@@ -371,6 +376,8 @@ check(! SiteLanguages::all()['en']['enabled'], 'Languages stay closed without th
 $copy->update(['title' => 'Start page']);
 check(Artisan::call('kristal:translate', ['--enable' => true]) === 0 && $copy->fresh()->title === 'Start page'
     && Content::where(['type' => 'menu', 'slug' => 'ceviri-denemesi'])->count() === 5, 'A repeat run keeps edits and adds no duplicates');
+check(SiteSetting::where('key', 'seo_pages_en')->value('value')['/'] === ['seo_title' => 'Home', 'seo_description' => 'Advantages'],
+    'The home page search title and description are translated');
 $opened = SiteLanguages::all();
 check($opened['en']['enabled'] && $opened['ar']['forms'] && $opened['de']['description'] === 'Panelde yazıldı',
     'The switch opens the languages and keeps a description typed in the panel');

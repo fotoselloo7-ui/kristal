@@ -1488,3 +1488,21 @@
 1488	Yetkili kalite sorumlusu
 1489	Parti verisi ve karar tutanağı
 1490	Endüstriyel soğutma ve iklimlendirme için projelendirme, ekipman ve uygulama çözümleri.
+1491	Endüstriyel Soğutma Sistemleri ve Soğuk Oda
+1492	Kristal Group; soğuk oda, soğuk hava deposu, soğutma makine sistemleri ve iklimlendirme için projelendirme, ekipman ve uygulama çözümleri sunar.
+1493	Kurumsal Bilgiler ve Yaklaşımımız
+1494	Kristal Group hakkında kurumsal bilgiler: hakkımızda, vizyon ve misyon, soğutma projelerinde kalite yaklaşımı ve belgeler.
+1495	Endüstriyel Soğutma Hizmetleri
+1496	Soğuk oda kurulumu, depolama, makine sistemleri, kondenser, iklimlendirme, şoklama ve anahtar teslim proje hizmetleri.
+1497	Soğuk Oda Ürünleri
+1498	Soğuk oda panelleri, soğuk oda kapıları, raf sistemleri ve LED aydınlatma için seçim bilgileri ve teklif talebi.
+1499	Soğutma Uygulama Alanları
+1500	Gıda ve tarım depolama, soğuk zincir, et ve süt tesislerinde soğutma ihtiyaçlarını ve çözüm yaklaşımını inceleyin.
+1501	Endüstriyel Soğutma Blogu
+1502	Soğuk oda, depolama, enerji verimliliği, bakım ve soğuk zincir konularında kaynakları belirtilen Türkçe rehber yazılar.
+1503	İletişim ve Konum
+1504	Kristal Group telefon, WhatsApp, e-posta ve harita konum bilgileri. Sorunuzu iletişim formuyla doğrudan gönderebilirsiniz.
+1505	Soğutma Projesi İçin Teklif Alın
+1506	Soğuk oda, depo veya soğutma sistemi projenizin bilgilerini iletin; teknik değerlendirme ve teklif talebi oluşturun.
+1507	Site Haritası ve Tüm Sayfalar
+1508	Kristal Group web sitesindeki hizmet, ürün, uygulama alanı, blog yazısı ve kurumsal sayfaların tamamının listesi.
