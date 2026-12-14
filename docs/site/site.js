@@ -369,6 +369,16 @@ for (const box of document.querySelectorAll('[data-reviews]')) {
     document.body.classList.add('has-app-nav');
 })();
 
+/* The interactive Google frame is only for wide screens; phones show the still street map. */
+(() => {
+    const frame = document.querySelector('.map-frame iframe[data-src]');
+    if (!frame) return;
+    const wide = window.matchMedia('(min-width:800px)');
+    const load = () => { if (wide.matches && !frame.getAttribute('src')) frame.src = frame.dataset.src; };
+    wide.addEventListener?.('change', load);
+    load();
+})();
+
 /* The floating WhatsApp button must not cover the business name on the map. */
 (() => {
     const map = document.querySelector('.map-frame');

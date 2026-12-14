@@ -59,6 +59,7 @@ Yönetim paneli revizyonlarında [design/ADMIN-DESIGN.md](design/ADMIN-DESIGN.md
 - Butonlar kompakttır: 36 px (mobil 38 px) yükseklik, yanlarda 13–18 px iç boşluk, 13 px yazı; yazısı kadar yer kaplar, satırı doldurmaz (form gönder butonu 42 px). Dar ekranda sığmazsa alt satıra geçer.
 - Telefonda bölüm boşluğu 44 px'ten az olmaz; metinler 14 px civarındadır. Ürün şeridinde kart içi ok yoktur; telefonda yan oklar yerine sonraki kartın ucu görünür.
 - Footer menüleri her zaman açıktır; telefonda her liste tek sütunda, alt alta durur. Tablolar dar telefonda satır satır okunur.
-- Hareket: fotoğraflar açılarak belirir ve üzerine gelince çerçeve içinde yakınlaşır, başlık kelimeleri yükselir, hizmet kartları numaralıdır, hizmet adları kayan şerittir. Hareket azaltma tercihinde kapalıdır; uydurma sayaç eklenmez.
+- Telefonda (799 px ve altı) harita Google çerçevesi yerine OpenStreetMap sokak görüntüsüdür; dokununca Google Haritalar açılır, atıf yazısı kaldırılmaz. Geniş ekranda Google haritası kalır.
+- Hareket: fotoğraflar açılarak belirir ve üzerine gelince çerçeve içinde yakınlaşır, başlık kelimeleri yükselir, hizmet kartlarında sıra numarası gösterilmez, hizmet adları kayan şerittir. Hareket azaltma tercihinde kapalıdır; uydurma sayaç eklenmez.
 - Ana sayfa dahil fotoğraflı kartlarda başlık fotoğrafın altındadır. Hizmet kartlarında ikon dairesi görselin üstünde kalır; hover ve odak çerçevesi görsele uygulanır. Bu madde, önceki kart içi başlık tarifinin yerine geçer.
 

@@ -58,7 +58,7 @@ return [
     'map_open' => 'In Google Maps öffnen',
     'map_directions' => 'Route berechnen',
     'map_fallback' => 'Falls die Karte nicht erscheint, öffnen Sie den Standort in Google Maps.',
-    'map_privacy' => 'Die Karte wird von Google bereitgestellt; beim Anzeigen kann Google Daten nach eigenen Datenschutzbedingungen verarbeiten.',
+    'map_privacy' => 'Die Karte stammt am Computer von Google und auf dem Telefon von OpenStreetMap; beim Anzeigen können diese Dienste Daten nach eigenen Datenschutzbedingungen verarbeiten.',
     'reviews_all' => 'Alle Google-Bewertungen ansehen',
     'reviews_loading' => 'Bewertungen werden geladen…',
     'reviews_rating' => 'Gesamtbewertung bei Google Maps',

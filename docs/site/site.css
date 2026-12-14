@@ -766,3 +766,15 @@ main .quote-home-panel,main .location-info{padding:0;border:0;border-radius:0;ba
     .home-page :is(.card-grid,.product-track)>.content-card .card-caption h3{font-size:14px}
 }
 
+/* Telefonda Google çerçevesi yerine sabit sokak haritası; dokununca Google Haritalar açılır. */
+.map-still,.map-credit,.map-frame iframe[data-src]:not([src]){display:none}
+@media(max-width:799px){
+    .map-frame iframe[data-src]{display:none}
+    .map-still{display:block;position:absolute;inset:0;overflow:hidden;background:#e8e4dc}
+    .map-still img{position:absolute;width:256px;height:256px;max-width:none}
+    .map-marker{position:absolute;left:50%;top:50%;width:0;height:0}
+    .map-marker .icon{position:absolute;left:-19px;top:-36px;width:38px;height:38px;color:#b3261e;fill:#ea4335}
+    .map-marker b{position:absolute;left:18px;top:-30px;white-space:nowrap;padding:3px 9px;border-radius:6px;background:#0b1a26;color:#fff;font-size:13px;font-weight:600}
+    .map-credit{display:block;position:absolute;right:0;bottom:0;padding:1px 6px;background:#ffffffd9;color:#1b2a36;font-size:10px}
+}
+

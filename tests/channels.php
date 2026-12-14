@@ -76,8 +76,8 @@ check(str_contains($call('/urunler/evaporatorler')->getContent(), rawurlencode('
 $positions = array_map(fn (string $id) => strpos($home, 'id="'.$id.'"'), ['bilgi-merkezi', 'yorumlar', 'teklif-formu', 'konum']);
 check(! in_array(false, $positions, true) && $positions === array_values(Illuminate\Support\Arr::sort($positions)), 'Blog, reviews, quote form and location appear in order');
 check(str_contains($home, 'name="source" value="home"') && str_contains($home, 'value="endustriyel-sogutma"') && ! str_contains($home, 'data-reviews='), 'Homepage form lists published services and hides unavailable reviews');
-check(substr_count($home, 'google.com/maps/embed?pb=') === 1 && str_contains($home, 'loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"'), 'Homepage map uses the verified embed');
-check(substr_count($call('/iletisim')->getContent(), 'google.com/maps/embed?pb=') === 1, 'Contact page map');
+check(substr_count($home, 'data-src="https://www.google.com/maps/embed?pb=') === 1 && substr_count($home, 'google.com/maps/embed?pb=') === 2 && str_contains($home, 'loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"'), 'Homepage map uses the verified embed');
+check(substr_count($call('/iletisim')->getContent(), 'data-src="https://www.google.com/maps/embed?pb=') === 1, 'Contact page map');
 $identity = SiteSetting::where('key', 'identity')->firstOrFail();
 $identity->update(['value' => array_replace($identity->value, ['phone' => '0555 000 11 22', 'whatsapp_enabled' => false])]);
 $changed = $call('/')->getContent();
@@ -190,6 +190,9 @@ check(! App\Filament\Resources\SupportInquiryResource::canViewAny() && ! auth()-
 auth()->logout();
 
 // Map validation.
+$still = view('site.map', ['site' => new Site(path: '/')])->render();
+check(str_contains($still, 'data-src="https://www.google.com/maps/embed') && str_contains($still, 'https://tile.openstreetmap.org/16/') && str_contains($still, '© OpenStreetMap'),
+    'Phones get a still street map with credit; the Google frame waits for wide screens');
 SiteSetting::updateOrCreate(['key' => MapSettings::KEY], ['value' => ['embed_url' => 'https://evil.example/embed', 'business_url' => 'javascript:alert(1)']]);
 $map = MapSettings::current();
 check($map['embed_url'] === null && str_starts_with($map['business_url'], 'https://www.google.com/maps?cid=')

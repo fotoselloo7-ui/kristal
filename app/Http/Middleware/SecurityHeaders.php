@@ -28,7 +28,7 @@ final class SecurityHeaders
             "default-src 'self'",
             "script-src 'self'".$google,
             "style-src 'self' 'unsafe-inline'",
-            "img-src 'self' data: https://*.googleusercontent.com".$google,
+            "img-src 'self' data: https://*.googleusercontent.com https://tile.openstreetmap.org".$google,
             "font-src 'self'",
             "connect-src 'self'".$google,
             'frame-src https://www.google.com',

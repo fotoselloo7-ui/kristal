@@ -58,7 +58,7 @@ return [
     'map_open' => 'Open in Google Maps',
     'map_directions' => 'Get Directions',
     'map_fallback' => 'If the map does not appear, open the location in Google Maps.',
-    'map_privacy' => 'The map is provided by Google, which may process data under its own privacy terms when it is displayed.',
+    'map_privacy' => 'The map is provided by Google on computers and by OpenStreetMap on phones; these services may process data under their own privacy terms when it is displayed.',
     'reviews_all' => 'See All Google Reviews',
     'reviews_loading' => 'Loading reviews…',
     'reviews_rating' => 'Google Maps overall rating',

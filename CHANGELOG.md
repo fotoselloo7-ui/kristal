@@ -2,6 +2,7 @@
 
 ## 1.0.0 · 10 Aralık 2026
 
+- Telefonda harita OpenStreetMap sokak görüntüsü oldu; hizmet kartlarındaki sıra numaraları kaldırıldı (14 Aralık 2026).
 - Telefonda footer hızlı menüsü yeniden tek sütun (14 Aralık 2026).
 - Butonlar küçültüldü: daha alçak, dar iç boşluklu ve yazısı kadar geniş (14 Aralık 2026).
 - Buton, boşluk ve metin ölçüleri tasarım kaynaklarına göre yeniden kuruldu; footer menüleri açık; tablolar telefonda satır satır; kaydırma animasyonları eklendi (14 Aralık 2026).

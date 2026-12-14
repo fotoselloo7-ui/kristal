@@ -58,7 +58,7 @@ return [
     'map_open' => 'Google Haritalar\'da Aç',
     'map_directions' => 'Yol Tarifi Al',
     'map_fallback' => 'Harita görünmüyorsa konumu Google Haritalar üzerinde açın.',
-    'map_privacy' => 'Harita Google tarafından sunulur; görüntülendiğinde Google kendi gizlilik koşullarına göre veri işleyebilir.',
+    'map_privacy' => 'Harita bilgisayarda Google, telefonda OpenStreetMap tarafından sunulur; görüntülendiğinde bu hizmetler kendi gizlilik koşullarına göre veri işleyebilir.',
     'reviews_all' => 'Tüm Google Yorumlarını Gör',
     'reviews_loading' => 'Değerlendirmeler yükleniyor…',
     'reviews_rating' => 'Google Maps genel puanı',
