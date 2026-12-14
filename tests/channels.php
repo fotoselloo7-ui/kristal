@@ -193,6 +193,12 @@ auth()->logout();
 $still = view('site.map', ['site' => new Site(path: '/')])->render();
 check(str_contains($still, 'data-src="https://www.google.com/maps/embed') && str_contains($still, 'https://tile.openstreetmap.org/16/') && str_contains($still, '© OpenStreetMap'),
     'Phones get a still street map with credit; the Google frame waits for wide screens');
+$instagram = 'href="https://www.instagram.com/kristalgroups"';
+check(substr_count($home, $instagram) === 2 && str_contains($home, 'social-links header-social') && str_contains($home, 'social-links footer-social') && ! str_contains($home, 'aria-label="Facebook"'),
+    'Entered social accounts appear in the header and footer, the empty ones do not');
+SiteSetting::updateOrCreate(['key' => App\Support\SocialLinks::KEY], ['value' => ['instagram' => null, 'facebook' => 'https://evil.example/kristal', 'youtube' => 'javascript:alert(1)']]);
+check(App\Support\SocialLinks::current() === [] && ! str_contains($call('/iletisim')->getContent(), 'social-links'), 'Cleared or foreign social addresses show no icon');
+SiteSetting::where('key', App\Support\SocialLinks::KEY)->delete();
 SiteSetting::updateOrCreate(['key' => MapSettings::KEY], ['value' => ['embed_url' => 'https://evil.example/embed', 'business_url' => 'javascript:alert(1)']]);
 $map = MapSettings::current();
 check($map['embed_url'] === null && str_starts_with($map['business_url'], 'https://www.google.com/maps?cid=')

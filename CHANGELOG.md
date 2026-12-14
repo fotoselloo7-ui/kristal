@@ -2,6 +2,7 @@
 
 ## 1.0.0 · 10 Aralık 2026
 
+- Sosyal medya hesapları eklendi (Instagram): footer ve telefonda üst menü yanında ikonlar; panelde "Sosyal Medya" sayfası (14 Aralık 2026).
 - Telefonda harita OpenStreetMap sokak görüntüsü oldu; hizmet kartlarındaki sıra numaraları kaldırıldı (14 Aralık 2026).
 - Telefonda footer hızlı menüsü yeniden tek sütun (14 Aralık 2026).
 - Butonlar küçültüldü: daha alçak, dar iç boşluklu ve yazısı kadar geniş (14 Aralık 2026).

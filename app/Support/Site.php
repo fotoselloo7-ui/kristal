@@ -368,6 +368,11 @@ final class Site
         return MapSettings::current($this->preview);
     }
 
+    public function socialLinks(): array
+    {
+        return SocialLinks::current($this->preview);
+    }
+
     public function trackingIds(): array
     {
         if ($this->preview) {

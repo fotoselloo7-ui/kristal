@@ -60,6 +60,7 @@ Yönetim paneli revizyonlarında [design/ADMIN-DESIGN.md](design/ADMIN-DESIGN.md
 - Telefonda bölüm boşluğu 44 px'ten az olmaz; metinler 14 px civarındadır. Ürün şeridinde kart içi ok yoktur; telefonda yan oklar yerine sonraki kartın ucu görünür.
 - Footer menüleri her zaman açıktır; telefonda her liste tek sütunda, alt alta durur. Tablolar dar telefonda satır satır okunur.
 - Telefonda (799 px ve altı) harita Google çerçevesi yerine OpenStreetMap sokak görüntüsüdür; dokununca Google Haritalar açılır, atıf yazısı kaldırılmaz. Geniş ekranda Google haritası kalır.
+- Sosyal medya hesapları panelde "Sosyal Medya" sayfasından girilir; yalnız doldurulanlar footerda yan yana ikon, telefonda menü düğmesinin yanında aynı boyda ikon olarak görünür.
 - Hareket: fotoğraflar açılarak belirir ve üzerine gelince çerçeve içinde yakınlaşır, başlık kelimeleri yükselir, hizmet kartlarında sıra numarası gösterilmez, hizmet adları kayan şerittir. Hareket azaltma tercihinde kapalıdır; uydurma sayaç eklenmez.
 - Ana sayfa dahil fotoğraflı kartlarda başlık fotoğrafın altındadır. Hizmet kartlarında ikon dairesi görselin üstünde kalır; hover ve odak çerçevesi görsele uygulanır. Bu madde, önceki kart içi başlık tarifinin yerine geçer.
 

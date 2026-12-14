@@ -37,6 +37,7 @@
         <a class="brand" href="{{ $site->link('/') }}" aria-label="{{ $site->locale === 'tr' ? 'Kristal Group anasayfa' : 'Kristal Group · '.$site->text('home') }}">
             @include('site.brand-image', ['position' => 'header'])
         </a>
+        @include('site.social-links', ['class' => 'header-social'])
         <button class="menu-toggle" type="button" aria-label="{{ $site->text('nav_open') }}" @if($site->locale !== 'tr') data-open-label="{{ $site->text('nav_open') }}" data-close-label="{{ $site->text('nav_close') }}" @endif aria-expanded="false" aria-controls="main-navigation"><x-site-icon name="menu" /></button>
         <nav id="main-navigation" class="main-nav" aria-label="{{ $site->text('nav') }}">
             @foreach($menu as $item)

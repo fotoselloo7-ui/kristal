@@ -4,6 +4,7 @@
             <a class="brand" href="{{ $site->link('/') }}">@include('site.brand-image', ['position' => 'footer'])</a>
             <p>{{ $site->setting('company') }}</p>
             <p>{{ $site->setting('description') }}</p>
+            @include('site.social-links', ['class' => 'footer-social'])
         </div>
         <nav aria-label="{{ $site->locale === 'tr' ? 'Hızlı menü' : $site->text('quick') }}">
             <h2>{{ $site->text('quick') }}</h2>
